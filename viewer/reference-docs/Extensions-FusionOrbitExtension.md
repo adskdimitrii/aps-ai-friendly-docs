@@ -8,21 +8,11 @@ Autodesk.Viewing.Extensions
 
 # FusionOrbitExtension
 
-## [new FusionOrbitExtension(viewer, options)](#new-fusionorbitextension-viewer-options)
-
 Provides a customization to the orbit tool.
 
 The extension id is: `Autodesk.Viewing.FusionOrbit`
 
-### Parameters
-
-| viewer*   [Viewer3D](Viewing-Viewer3D.md) | Viewer instance |
-| --- | --- |
-| options*   object | Configurations for the extension |
-
-* Required
-
-### Examples
+## [Examples](#examples)
 
 ```
 viewer.loadExtension('Autodesk.Viewing.FusionOrbit')
@@ -33,15 +23,13 @@ viewer.loadExtension('Autodesk.Viewing.FusionOrbit')
 
 # Methods
 
-## [activate(mode)](#activate-mode)
-
 Activates the extension’s tool.
 
-### Parameters
+## [Parameters](#parameters)
 
 | mode   string | Either ‘fusionorbit’ (default) or ‘fusionfreeorbit’. |
 | --- | --- |
 
-## [deactivate()](#deactivate)
+### deactivate()
 
 Deactivates the extension’s tool.

@@ -1,36 +1,28 @@
-# buckets/:bucketKey/objects/batchsigneds3download
+# oss/v2/buckets/{bucketKey}/objects/batchsigneds3download
 
 Source: https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-batchsigneds3download-POST/
 
 ---
 
-Objects
+Generate Signed S3 Download URLs (Batch)
 
 POST
 
-# buckets/:bucketKey/objects/batchsigneds3download
+# oss/v2/buckets/{bucketKey}/objects/batchsigneds3download
 
-Gets one or more short-lived signed URL at which you can download an object directly from S3, bypassing OSS servers.
+Generates signed URLs to download a set of objects directly from S3. These signed URLs expire in 2 minutes by default, but you can change this duration if needed. You must start downloading the objects before the signed URLs expire. The download itself can take longer.
 
-The signed URL(s) returned by this endpoint will expire after 2 minutes as default (** longer expiration times can be set using the minutesExpiration param up to 60 minutes). This is the time at which S3 receives the request, not the time at which the data transfer completes.
+Additionally:
 
-As long as S3 receives the request before 2 minutes expires, the subsequent download stream can take much longer.
+- **Failed downloads**: If a download fails after the signed URL expires, you can call this operation again to obtain fresh signed URLs.
 
-If your download request to S3 fails after 2 minutes elapses, you can call this endpoint again to request a new S3 signed URL.
-
-This call will return one or more URLs. Each URL requires object read access for the object.
-
-Note that resumable uploads store each chunk individually. After upload completes, an async process merges all the chunks and creates the definitive OSS file. This async process can take time. If you request an S3 download URL before the async process completes, the response returns a map of S3 URLs, one per chunk where the key is the corresponding range bytes. In case you don’t want multiple URLs in the response, you can use [OSS signed URL functionality](http-buckets--bucketKey-objects--objectKey-signed-POST.md) , with the `public-resource-fallback` query parameter set to `true`.
-
-**Note:** While this endpoint does not support range headers, the returned URL(s) can be used for ranged downloads. This way, downloads can be parallelized using multiple ranges for maximum speed.
-
-** DISCLAIMER When generating signed URLs, it’s important to use the smallest possible expiration time, in order to avoid longer access in case of exposure of the URL.
+**Important**: Only the application that owns the bucket can call this operation. All other applications will receive a “403 Forbidden” error.
 
 ## [Resource Information](#resource-information)
 
-| Method and URI | POST https://developer.api.autodesk.com/oss/v2/buckets/:bucketKey/objects/batchsigneds3download |
+| Method and URI | POST https://developer.api.autodesk.com/oss/v2/buckets/{bucketKey}/objects/batchsigneds3download |
 | --- | --- |
-| Authentication Context | user context optional |
+| Authentication Context | App only |
 | Required OAuth Scopes | `data:read` |
 | Data Format | JSON |
 
@@ -38,9 +30,9 @@ Note that resumable uploads store each chunk individually. After upload complete
 
 ## [Headers](#headers)
 
-| Authorization*   string | Must be “Bearer `<token>`”, where `<token>` is obtained via [POST token](../../oauth/http-docs/http-gettoken-POST.md). |
+| Authorization*   string | Must be `Bearer <token>`, where `<token>` is a two-legged access token obtained via a [Client Credentials Grant flow](../../oauth/how-to-docs/get-2-legged-token.md). |
 | --- | --- |
-| Content-Type*   string | Must be `application/json`. |
+| Content-Type*   string | Must be `application/json` |
 
 * Required
 
@@ -48,32 +40,33 @@ Note that resumable uploads store each chunk individually. After upload complete
 
 ## [URI Parameters](#uri-parameters)
 
-| bucketKey*   string | URL-encoded bucket key |
+| bucketKey   string | The unique ID of the bucket that contains the objects you are operating on. `bucketKey` must be URL-encoded. |
 | --- | --- |
-
-* Required
 
 ### Request
 
 ## [Query String Parameters](#query-string-parameters)
 
-| public-resource-fallback   boolean | Allows to fallback to [OSS signed URLs](http-buckets--bucketKey-objects--objectKey-signed-POST.md) in case of unmerged resumable uploads. |
+| public-resource-fallback   boolean | Determines how OSS returns the signed URLs when chunk assembly is not yet complete. Possible values: <br>`true` : Returns a single signed OSS URL.`false` : (Default) Returns multiple signed S3 URLs, where each URL points to a chunk. |
 | --- | --- |
-| useCdn   boolean | Will generate a CloudFront URL for the S3 object. |
-| minutesExpiration   integer | The custom expiration time within the 1 to 60 minutes range, if not specified, default is 2 minutes. |
+| minutesExpiration   int | The time window (in minutes) the signed URL will remain usable. Acceptable values = 1-60 minutes. Default = 2 minutes. <br>**Tip:** Use the smallest possible time window to minimize exposure of the signed URL. |
 
 ### Request
 
 ## [Body Structure](#body-structure)
 
-| requests*   array | An array of objects representing each request to get an S3 URL to download from. |
+An array of objects representing each request for a signed download URL.
+
+Expand all
+
+| requests*   array: object | An array where each element is an object containing information needed to generate a signed S3 download URL. |
 | --- | --- |
-| objectKey*   string | Object key to create a download S3 signed URL for |
-| response-content-type   string | Value of the Content-Type header that the client expects to receive. If this attribute is not provided, it defaults to the value corresponding to the object. |
-| response-content-disposition   string | Value of the Content Disposition header the client expects to receive. If this attribute is not provided, it defaults to the value corresponding to the object. |
-| response-cache-control   string | Value of the Cache-Control header that the client expects to receive. If this attribute is not provided, it defaults to the value corresponding to the object. |
-| If-None-Match   string | The value of this attribute is compared to the ETAG of the object. If they match, the response body will show the status of this item as “skipped” with the reason as “Not modified”. |
-| If-Modified-Since   string | If the requested object has not been modified since the time specified in this attribute, the response body will show the status of this item as “skipped” with the reason as “Not modified”. |
+| objectKey   string | The URL-encoded human friendly name of the object to download. |
+| response-content-type   string | The value of the Content-Type header you want to receive when you download the object using the signed URL. If you do not specify a value, the Content-Type header defaults to the value stored with OSS. |
+| response-content-disposition   string | The value of the Content-Disposition header you want to receive when you download the object using the signed URL. If you do not specify a value, the Content-Disposition header defaults to the value stored with OSS. |
+| response-cache-control   string | The value of the Cache-Control header you want to receive when you download the object using the signed URL. If you do not specify a value, the Cache-Control header defaults to the value stored with OSS. |
+| If-None-Match   string | The last known `sha1` value of the object. OSS returns the signed URL only if the `If-None-Match` header differs from the `sha1` value of the object on S3. If not, it returns a 304 “Not Modified” HTTP status. |
+| If-Modified-Since   string | A timestamp in the HTTP date format (Mon, DD Month YYYY HH:MM:SS GMT). A signed URL is returned only if the object has been modified since the specified timestamp. If not, a 304 (Not Modified) HTTP status is returned. |
 
 * Required
 
@@ -81,26 +74,29 @@ Note that resumable uploads store each chunk individually. After upload complete
 
 ## [HTTP Status Code Summary](#http-status-code-summary)
 
-| 200   OK |  |
+| 200   OK | The request was successfully processed. The response body will contain objects that indicate the outcome for each object signed URLs were requested for. Objects corresponding to successful request will contain signed URLs. Objects corresponding to failed requests will contain details of the failure. |
 | --- | --- |
-| 400   BAD REQUEST | The request could not be understood by the server due to malformed syntax or missing request headers. The client SHOULD NOT repeat the request without modifications. The response body may give an indication of what is wrong with the request. |
-| 401   UNAUTHORIZED | The supplied Authorization header was not valid or the supplied token scope was not acceptable. Verify Authentication and try again. |
-| 403   FORBIDDEN | The Authorization was successfully validated but permission is not granted. Don’t try again unless you solve permissions first. |
-| 500   INTERNAL SERVER ERROR | Internal failure while processing the request, reason depends on error |
+| 400   Bad Request | The request could not be processed due to missing or malformed parameters. |
+| 401   Unauthorized | The supplied authorization header was not valid or the supplied token scope was not acceptable. Verify authentication and try again. |
+| 403   Forbidden | The request was successfully validated but lacking the required permissions. Verify your credentials and permissions before you send this request again. |
+| 404   Not Found | The specified object or bucket does not exist. |
+| 500   Internal Server Error | An unexpected error occurred on the server, preventing it from completing your request. Please try again later. If the issue persists, contact the support team for assistance. |
 
 ### Response
 
 ## [Body Structure (200)](#body-structure-200)
 
-| results   object | Indicates the list of returned results, where each key correspond to the object key. |
+Expand all
+
+| results   object | A map of the returned results; each key in the map corresponds to an object key in the batch, and the value includes the results for that object. |
 | --- | --- |
-| status   enum:string | Indicates the status of the object. Possible values are:       - `complete` - raw uploads or merged resumable uploads   - `chunked` - unmerged resumable uploads and `public-resource-fallback = false`   - `fallback` - unmerged resumable uploads and `public-resource-fallback = true`   - `skipped` - whenever the request specifies `If-None-Match` or `If-Modified-Since` parameters and a NOT MODIFIED response is get   - `error` - whenever an error occurs getting the URL due to invalid content-type/content-disposition params or object or bucket not found |
-| url   string | The S3 signed URL to download from. This attribute is returned when the value of the `status` attribute is `complete` or `fallback` (in which case the URL is an OSS Signed URL instead of an S3 signed URL). |
-| urls   object | A map of S3 signed URLs where each key correspond to a specific byte range chunk. This attribute is returned when the value of the `status` attribute is `chunked`. |
-| params   object | The values for the updatable params that were used in the creation of the returned S3 signed URL (`Content-Type`, `Content-Disposition` & `Cache-Control`). |
-| size   integer | The object size in bytes. |
-| sha1   string | The calculated sha1 of the object if available. |
-| reason   string | The reason for not getting the requested signed URL, this attribute returned if the value of the `status` attribute is `skipped` or `error` |
+| *   object | An object that represents the response to a Batch Generate Signed S3 Download URLs operation. <br>**Note**: `objectKeyN` is a placeholder for the first object key for which the client requested a download signed URL. The attributes within contain the success data / error information for the request for that object. results will contain one such attribute for each requested object in the batch. |
+| status   enum:string | Indicates the current state of the object requested for download. Possible values are: <br>`complete` - The object is ready to be downloaded.`chunked` - The object was uploaded in chunks, but assembly of chunks into the final object is still pending. Returned when `public-resource-fallback` = `false` in the request.`fallback` - The object was uploaded in chunks, but assembly of chunks into the final object is still pending. Will return an OSS Signed URL instead of a S3 signed URL because `public-resource-fallback` was set to `true` in the request.`skipped` - The server has evaluated an `If-None-Match` or `If-Modified-Since` parameter in the request and determined that the cached version of the object is still up-to-date.`error` - There was an error in the request. Review and verify the requested `bucketKey`, `content-type`, and `content-disposition` before you try again. |
+| url   string | A S3 signed URL with which to download the object. This attribute is returned when `status` is `complete` or `fallback`; in the latter case, this will return an OSS signed URL, not an S3 signed URL. |
+| urls   object | A map of S3 signed URLs, one for each chunk of an unmerged resumable upload. This attribute is returned when `status` is `chunked`. The key of each entry is the byte range of the total file which the chunk comprises. |
+| params   object | The values that were requested for the following parameters when requesting the S3 signed URL. <br>`Content-Type``Content-Disposition``Cache-Control`. |
+| size   int | The total amount of storage space occupied by the object, in bytes. |
+| sha1   string | A hash value computed from the data of the object, if available. |
 
 ## [Example 1](#example-1)
 

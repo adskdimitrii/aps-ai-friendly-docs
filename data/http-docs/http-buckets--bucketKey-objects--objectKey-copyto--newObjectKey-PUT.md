@@ -1,30 +1,30 @@
-# buckets/:bucketKey/objects/:objectKey/copyto/:newObjectKey
+# oss/v2/buckets/{bucketKey}/objects/{objectKey}/copyto/{newObjName}
 
 Source: https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-copyto-:newObjectKey-PUT/
 
 ---
 
-Objects
+Copy Object
 
 PUT
 
-# buckets/:bucketKey/objects/:objectKey/copyto/:newObjectKey
+# oss/v2/buckets/{bucketKey}/objects/{objectKey}/copyto/{newObjName}
 
-Copies an object to another object key in the same bucket.
+Creates a copy of the specified object within the bucket.
 
 ## [Resource Information](#resource-information)
 
-| Method and URI | PUT https://developer.api.autodesk.com/oss/v2/buckets/:bucketKey/objects/:objectKey/copyto/:newObjectKey |
+| Method and URI | PUT https://developer.api.autodesk.com/oss/v2/buckets/{bucketKey}/objects/{objectKey}/copyto/{newObjName} |
 | --- | --- |
-| Authentication Context | app-only |
-| Required OAuth Scopes | `data:write` or `data:create` (`data:write` allows overwriting existing objects) |
+| Authentication Context | App only |
+| Required OAuth Scopes | `data:write` `data:create` |
 | Data Format | JSON |
 
 ### Request
 
 ## [Headers](#headers)
 
-| Authorization*   string | Must be “Bearer `<token>`”, where `<token>` is obtained via [POST token](../../oauth/http-docs/http-gettoken-POST.md). |
+| Authorization*   string | Must be `Bearer <token>`, where `<token>` is a two-legged access token obtained via a [Client Credentials Grant flow](../../oauth/how-to-docs/get-2-legged-token.md). |
 | --- | --- |
 
 * Required
@@ -33,70 +33,35 @@ Copies an object to another object key in the same bucket.
 
 ## [URI Parameters](#uri-parameters)
 
-| bucketKey*   string | URL-encoded bucket key where object was uploaded into |
+| bucketKey   string | The unique ID of the bucket that contains the objects you are operating on. `bucketKey` must be URL-encoded. |
 | --- | --- |
-| objectKey*   string | URL-encoded object key to be use as the copy source |
-| newObjectKey*   string | URL-encoded object key to use as the destination |
-
-* Required
+| objectKey   string | The URL-encoded human friendly name of the object. |
+| newObjName   string | A URL-encoded human friendly name to identify the copied object. |
 
 ### Response
 
 ## [HTTP Status Code Summary](#http-status-code-summary)
 
-| 200   OK | Successful copy operation. |
+| 200   OK | The object was successfully copied. |
 | --- | --- |
-| 400   BAD REQUEST | The request could not be understood by the server due to malformed syntax or missing request headers. The client SHOULD NOT repeat the request without modifications. The response body may give an indication of what is wrong with the request. |
-| 401   UNAUTHORIZED | The supplied Authorization header was not valid or the supplied token scope was not acceptable. Verify Authentication and try again. |
-| 403   FORBIDDEN | The Authorization was successfully validated but permission is not granted. Don’t try again unless you solve permissions first. |
-| 404   NOT FOUND | The specified bucket does not exist. |
-| 500   INTERNAL SERVER ERROR | Internal failure while processing the request, reason depends on error. |
+| 400   Bad Request | OSS was unable to process the request. The syntax of the request is malformed or the request is missing a required header. Do not repeat the request without fixing the issue. The response body may indicate what is wrong with the request |
+| 401   Unauthorized | The supplied authorization header was not valid or the supplied token scope was not acceptable. Verify authentication and try again. |
+| 403   Forbidden | The request was successfully validated but lacking the required permissions. Verify your credentials and permissions before you send this request again. |
+| 404   Not Found | The requested resource could not be found. Verify the IDs of the resources you requested before you send this request again. |
+| 500   Internal Server Error | An unexpected error occurred on the server, preventing it from completing your request. Please try again later. If the issue persists, contact the support team for assistance. |
 
 ### Response
 
 ## [Body Structure (200)](#body-structure-200)
 
-```
-{
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "type": "object",
-  "properties": {
-    "bucketKey": {
-      "type": "string"
-    },
-    "objectId": {
-      "type": "string"
-    },
-    "objectKey": {
-      "type": "string"
-    },
-    "sha1": {
-      "type": "string"
-    },
-    "size": {
-      "type": "integer"
-    },
-    "contentType": {
-      "type": "string"
-    },
-    "location": {
-      "type": "string"
-    }
-  }
-}
-
-```
-
-Show More
-
-| bucketKey   string | Bucket Key |
+| bucketKey   string | The bucket key of the bucket that contains the object. |
 | --- | --- |
-| objectId   string | Object URN |
-| objectKey   string | Object Key |
-| sha1   string | Object SHA1 |
-| size   integer | Object size |
-| contentType   string | Object content-type |
-| location   string | URL to download the object |
+| objectId   string | An identifier (URN) that uniquely and persistently identifies the object. |
+| objectKey   string | A URL-encoded human-friendly name that identifies the object. |
+| sha1   string | A hash value computed from the data of the object. |
+| size   int | The total amount of storage space occupied by the object, in bytes. |
+| contentType   string | The format of the data stored within the object, expressed as a MIME type. |
+| location   string | A URL that points to the actual location of the object. |
 
 ## [Example](#example)
 

@@ -8,7 +8,7 @@ Objects
 
 # ParamRange
 
-[](#)
+[](https://graphql.org/)
 
 Represents the Parameter Range.
 

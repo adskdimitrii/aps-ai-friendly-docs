@@ -8,7 +8,7 @@ Objects
 
 # ElementGroupDifference
 
-[](#)
+[](https://graphql.org/)
 
 Contains a list of ElementDifferences returned in response to a query.
 

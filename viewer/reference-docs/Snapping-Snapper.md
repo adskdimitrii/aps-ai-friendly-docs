@@ -67,41 +67,6 @@ Checks whether the tool’s last update resulted on a snap.
 
 * Required
 
-## [extractLineGeometry(edge, geometry)](#extractlinegeometry-edge-geometry)
-
-Get Edge geometry for the case that the hittest result contained a 3D lines. For this case, we have no Face3, so that faceSnapping and edgeSnapping don’t work.
-
-### Parameters
-
-| edge*   Object | {a, b} with vertex indices a,b of lineStart/lineEnd vertex |
-| --- | --- |
-| geometry*   GeometryBuffer |  |
-
-* Required
-
-### Returns
-
-| type | description |
-| --- | --- |
-| THREE.Geometry, THREE.BufferGeometry | Geometry with simple line |
-
-## [faceIsCurved(face)](#faceiscurved-face)
-
-Checks if the given geometry is curved
-
-### Parameters
-
-| face*   THREE.BufferGeometry | The geometry |
-| --- | --- |
-
-* Required
-
-### Returns
-
-| type | description |
-| --- | --- |
-| boolean | True if the any of the faces composing the geometry is curved |
-
 ## [snapping2D(hitResult, options)](#snapping2d-hitresult-options)
 
 Snap to a 2D model.

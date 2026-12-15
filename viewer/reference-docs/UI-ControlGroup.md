@@ -7,7 +7,7 @@ Source: https://aps.autodesk.com/en/docs/viewer/v7/reference/UI/ControlGroup/
 Autodesk.Viewing.UI
 
 # ControlGroup
-> Extends [`Autodesk.Viewing.UI.Control`_](#id36)
+> Extends [Autodesk.Viewing.UI.Control](UI-Control.md)
 
 ## [new ControlGroup(id, options)](#new-controlgroup-id-options)
 
@@ -32,7 +32,7 @@ Adds a control to this control group.
 
 Expand all
 
-| control*   [Autodesk.Viewing.UI.Control](UI-Control.md) | The control to add. |
+| control*   [Control](UI-Control.md) | The control to add. |
 | --- | --- |
 | options   object | An option dictionary of options. |
 | index   object | The index to insert the control at. |
@@ -51,7 +51,7 @@ Returns the index of a control in this group. -1 if the item isn’t found.
 
 ### Parameters
 
-| control*   string, [Autodesk.Viewing.UI.Control](UI-Control.md) | The control ID or control instance to find. |
+| control*   string, [Control](UI-Control.md) | The control ID or control instance to find. |
 | --- | --- |
 
 * Required
@@ -68,7 +68,7 @@ Removes a control from this control group.
 
 ### Parameters
 
-| control*   string, [Autodesk.Viewing.UI.Control](UI-Control.md) | The control ID or control instance to remove. |
+| control*   string, [Control](UI-Control.md) | The control ID or control instance to remove. |
 | --- | --- |
 
 * Required
@@ -94,7 +94,7 @@ Returns the control with the corresponding ID if it is in this control group.
 
 | type | description |
 | --- | --- |
-| [Autodesk.Viewing.UI.Control](UI-Control.md) | The control or null if it doesn’t exist. |
+| [Control](UI-Control.md) | The control or null if it doesn’t exist. |
 
 ## [getControlId(index)](#getcontrolid-index)
 

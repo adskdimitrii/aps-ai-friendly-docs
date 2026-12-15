@@ -8,7 +8,7 @@ Objects
 
 # ElementGroupVersion
 
-[](#)
+[](https://graphql.org/)
 
 Represents a single version of an ElementGroup.
 

@@ -140,7 +140,7 @@ Successfully create a new version of an AppBundle.
 ```
 curl -v 'https://developer.api.autodesk.com/da/us-east/v3/appbundles/ChangeParams/versions' \
   -X 'POST' \
-  -H 'Authorization: Bearer AuIPTf4KYLTYGVnOHQ0cuolwCW2a' \
+  -H 'Authorization: Bearer <YOUR_ACCESS_TOKEN>' \
   -H 'Content-Type: application/json' \
   -d '{
         "engine": "Autodesk.Inventor+23",

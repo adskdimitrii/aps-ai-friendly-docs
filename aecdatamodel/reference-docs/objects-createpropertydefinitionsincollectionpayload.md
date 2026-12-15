@@ -8,7 +8,7 @@ Objects
 
 # CreatePropertyDefinitionsInCollectionPayload
 
-[](#)
+[](https://graphql.org/)
 
 Response of `create` property definitions operation.
 

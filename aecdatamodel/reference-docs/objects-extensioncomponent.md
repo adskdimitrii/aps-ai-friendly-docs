@@ -8,7 +8,7 @@ Objects
 
 # ExtensionComponent
 
-[](#)
+[](https://graphql.org/)
 
 Component that links an extension to the entity it is extending.
 

@@ -62,7 +62,7 @@ Successfully get the details of an Activity’s alias.
 
 ```
 curl -v 'https://developer.api.autodesk.com/da/us-east/v3/activities/:id/aliases/:aliasId' \
-  -H 'Authorization: Bearer AuIPTf4KYLTYGVnOHQ0cuolwCW2a'
+  -H 'Authorization: Bearer <YOUR_ACCESS_TOKEN>'
 
 ```
 

@@ -6,13 +6,14 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=est
 
 # estimates Schema Description
 
-**Documentation Updated:** 2025-10-21  
+**Documentation Updated:** 2026-11-02  
 
 - [cost_markup_formula_bond_levels](#cost_markup_formula_bond_levels)
 - [cost_markup_formula_items](#cost_markup_formula_items)
 - [cost_markup_formula_sections](#cost_markup_formula_sections)
 - [cost_markup_formulas](#cost_markup_formulas)
 - [equipment_cost_calculations](#equipment_cost_calculations)
+- [estimation_instance_classifications](#estimation_instance_classifications)
 - [estimation_instances](#estimation_instances)
 - [labor_cost_calculations](#labor_cost_calculations)
 - [material_cost_calculations](#material_cost_calculations)
@@ -104,6 +105,19 @@ Table for equipment cost calculations
 | 9 | created_at | timestamp: SQL |  | UTC timestamp when the row was created. |
 | 10 | updated_at | timestamp: SQL |  | UTC timestamp when the row was last updated. |
 
+## estimation_instance_classifications
+
+Table for estimation instance classifications
+
+| ordinal_position | column_name | data_type | constraints | notes |
+| --- | --- | --- | --- | --- |
+| 1 | bim360_account_id | string: UUID |  | BIM 360 HQ Account ID. |
+| 2 | bim360_project_id | string: UUID |  | BIM 360 HQ Project ID. |
+| 3 | estimation_instance_id | string: UUID |  | Foreign Key: Table: estimation_instances Column: id |
+| 4 | classification_tree_id | string: UUID |  | Foreign Key: Table: nodes Column: tree_id (classifications) |
+| 5 | classification_node_id | string: UUID |  | Foreign Key: Table: nodes Column: id (classifications) |
+| 6 | classification_display_order | number |  | The sequential display order of the assigned classification tree within the project (Starting at 1) |
+
 ## estimation_instances
 
 Table for estimation instances
@@ -131,13 +145,19 @@ Table for estimation instances
 | 19 | subcontractor_cost_total | number |  | Total subcontractor cost for his instance. This column is nullable. If the value is null, it means the total cost is not available. If it is not null, then the valid range for the value is: 0 <=x <= 100000000 |
 | 20 | total_cost | number |  | Total cost for the instance. This column is nullable. If the value is null, it means the total cost is not available. |
 | 21 | markup_total | number |  | Total markup applied for this specific instance. This column is nullable. If the value is null, it means the instance specific markup is not available. |
-| 22 | classification1_id | string: UUID |  | Foreign Key: Table: classifications Column: id (takeoff) |
-| 23 | classification2_id | string: UUID |  | Foreign Key: Table: classifications Column: id (takeoff) |
-| 24 | content_lineage_id | string: UUID |  | Foreign Key: Table: classifications Column: id (takeoff) |
+| 22 | classification1_id | string: UUID | nullable | Foreign Key: Table: classifications Column: id (takeoff) -- DEPRECATED. Projects will be migrating their Takeoff Classifications to Forma Classifications. After a project's classifications are migrated |
+| 23 | classification2_id | string: UUID | nullable | Foreign Key: Table: classifications Column: id (takeoff) -- DEPRECATED (see preceding note) |
+| 24 | content_lineage_id | string: UUID |  | Foreign Key: Table: content_lineages Column: id (takeoff) |
 | 25 | package_id | string: UUID |  | Foreign Key: Table: packages Column: id (takeoff) |
 | 26 | location_id | string: UUID |  | Foreign Key: Table: locations_id (locations) Column: |
 | 27 | created_at | timestamp: SQL |  | UTC timestamp when the row was created. |
 | 28 | updated_at | timestamp: SQL |  | UTC timestamp when the row was last updated. |
+| 29 | classification1_node_id | string: UUID | nullable | Assigned Forma Classification ID (1) DEPRECATED: use estimation_instance_classifications as replacement. To be removed in v2 |
+| 30 | classification2_node_id | string: UUID | nullable | Assigned Forma Classification ID (2) DEPRECATED: use estimation_instance_classifications as replacement. To be removed in v2 |
+| 31 | classification3_node_id | string: UUID | nullable | Assigned Forma Classification ID (3) DEPRECATED: use estimation_instance_classifications as replacement. To be removed in v2 |
+| 32 | classification4_node_id | string: UUID | nullable | Assigned Forma Classification ID (4) DEPRECATED: use estimation_instance_classifications as replacement. To be removed in v2 |
+| 33 | classification5_node_id | string: UUID | nullable | Assigned Forma Classification ID (5) DEPRECATED: use estimation_instance_classifications as replacement. To be removed in v2 |
+| 34 | bid_package_id | string: null |  | Bid package Id |
 
 ## labor_cost_calculations
 
@@ -186,5 +206,6 @@ Table for estimate settings
 | 4 | currency | enum: string | Possible Values: USD AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BOV BRL BSD BTN BWP BYN BYR BZD CAD CDF CHE CHF CHW CLF CLP CNY COP COU CRC CUC CUP CVE CZK DJF DKK DOP DZD EEK EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HRK HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LSL LTL LVL LYD MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN MXV MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLE SLL SOS SRD SSP STN SVC SYP SZL THB TRL TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USN UYI UYU UYW UZS VED VES VND VUV WST XAF XAG XAU XBA XBB XBC XBD XCD XDR XOF XPD XPF XPT XSU XTS XUA XXX YER ZAR ZMW ZWL | The project currency code in ISO 4217 format. This column is nullable. If the value is null, it means the currency code for the project has not been configured. |
 | 5 | created_at | timestamp: SQL |  | UTC timestamp when the row was created. |
 | 6 | updated_at | timestamp: SQL |  | UTC timestamp when the row was last updated. |
+| 7 | forma_classifications | boolean |  | True if the project has had it's Takeoff Classifications migrated to Forma Classifications. False if the project is still using Takeoff Classifications. |
 
 © Copyright 2026 Autodesk Inc. | [Autodesk Forma](https://construction.autodesk.com/) | [About Autodesk](https://www.autodesk.com/company)

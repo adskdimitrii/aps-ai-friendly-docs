@@ -18,5 +18,5 @@ Object that is returned by the ray cast and hit test methods for each scene obje
 | face   THREE.Face3 | THREE.Face3 object representing the triangular mesh face that has been intersected. |
 | faceIndex   number | Index of the intersected face, if available. |
 | fragId   number | ID of Viewer SDK fragment that was intersected. |
-| point   THREE.Vector3 | THREE.Vector3 point of intersection. |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | Model instance the dbId belongs to. |
+| point   [Vector3](Math-Vector3.md) | Point of intersection. |
+| model   [Model](Viewing-Model.md) | Model instance the dbId belongs to. |

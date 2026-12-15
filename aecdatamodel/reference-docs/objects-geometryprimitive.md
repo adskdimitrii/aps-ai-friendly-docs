@@ -8,7 +8,7 @@ Objects
 
 # GeometryPrimitive
 
-[](#)
+[](https://graphql.org/)
 
 Represents a Geometry Primitive which can be a Curve or a Point.
 

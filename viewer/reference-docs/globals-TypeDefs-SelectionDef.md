@@ -10,7 +10,7 @@ Type Definitions
 
 # Properties
 
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | The model from which to select |
+| model   [Model](Viewing-Model.md) | The model from which to select |
 | --- | --- |
 | ids   Array.<number> | array of ids to select |
 | selectionType   number | a member of `Autodesk.Viewing.SelectionType` |

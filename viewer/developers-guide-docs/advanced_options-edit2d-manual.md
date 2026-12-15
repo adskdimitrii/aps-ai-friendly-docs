@@ -283,7 +283,7 @@ function showSvgPopup() {
     const height = 400;
 
     // define pixel-scope as box2
-    const pixelBox = new THREE.Box2();
+    const pixelBox = new Autodesk.Viewing.Math.Box2();
     pixelBox.min.set(0, 0);
     pixelBox.max.set(width, height);
 

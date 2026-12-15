@@ -1,106 +1,91 @@
-# signedresources/:id/resumable
+# oss/v2/signedresources/{hash}/resumable
 
 Source: https://aps.autodesk.com/en/docs/data/v2/reference/http/signedresources-:id-resumable-PUT/
 
 ---
 
-Objects
+Upload Object Using Signed URL
 
 PUT
 
-# signedresources/:id/resumable
+# oss/v2/signedresources/{hash}/resumable
 
-Resumable upload for signed URLs.
+Uploads an object using an OSS signed URL with resumable upload capability. Use this operation to upload an object in chunks.
 
-Conditions to call this operation:
-
-- Session is available
-- Expiration period is valid
-- Signed URL should be created with `write` or `readwrite` access.
-- If you set the URL to expire after it is used the first time, it will expire when the session is complete.
+**Note:** The signed URL returned by [Generate Signed OSS URL](http-signedresources--id-GET.md) contains the `hash` as a URI parameter.
 
 ## [Resource Information](#resource-information)
 
-| Method and URI | PUT https://developer.api.autodesk.com/oss/v2/signedresources/:id/resumable |
+| Method and URI | PUT https://developer.api.autodesk.com/oss/v2/signedresources/{hash}/resumable |
 | --- | --- |
-| Authentication Context | *none* |
+| Authentication Context | App only |
+| Required OAuth Scopes | `data:write` |
 | Data Format | JSON |
 
 ### Request
 
 ## [Headers](#headers)
 
-| Content-Disposition   string | The Content-Disposition header specified here during upload will be echoed back during download. |
+| Authorization*   string | Must be `Bearer <token>`, where `<token>` is a two-legged access token obtained via a [Client Credentials Grant flow](../../oauth/how-to-docs/get-2-legged-token.md). |
 | --- | --- |
-| Content-Range*   string | Byte range of a segment being uploaded. |
-| Content-Type   string | Can be omitted, but we encourage adding it.   Accepts any content-type except `multipart/form-data`. For a missing content-type some applications will add `application/stream` by default. |
-| Session-Id*   string | Unique identifier of a session of a file being uploaded. |
-| x-ads-region   enum | Route the request to the specified region.   Acceptable values:       - `US` - Data center for the US region.   - `EMEA` - Data center for the Europe, Middle East, and Africa regions.   - `AUS` - (Beta) Data center for the Australia region.   - `CAN` - Data centre for the Canada region.   - `DEU` - Data centre for the Germany region.   - `IND` - Data centre for the India region.   - `JPN` - Data centre for the Japan region.   - `GBR` - Data centre for the United Kingdom region.       **Note**:       - Beta features are subject to change. Please avoid using them in production environments. |
+| Content-Range*   string | The byte range to upload, specified in the form `bytes=<START_BYTE>-<END_BYTE>`. |
+| Content-Disposition   string | The suggested file name to use when this object is downloaded as a file. |
+| x-ads-region   string | Specifies where the bucket containing the object is stored. Possible values are: <br>`US` - (Default) Data center for the US region.`EMEA` - Data center for the European Union, Middle East, and Africa.`AUS` - Data center for Australia.`CAN` - Data center for the Canada region.`DEU` - Data center for the Germany region.`IND` - Data center for the India region.`JPN` - Data center for the Japan region.`GBR` - Data center for the United Kingdom region. |
+| Session-Id*   string | An ID to uniquely identify the file upload session. |
+| Content-Type*   string | Must be `application/x-www-form-urlencoded` |
 
 * Required
 
 ### Request
 
+## [URI Parameters](#uri-parameters)
+
+| hash   string | The ID component of the signed URL. <br>**Note:** The signed URL returned by [Generate Signed OSS URL](http-signedresources--id-GET.md) contains `hash` as a URI parameter. |
+| --- | --- |
+
+### Request
+
 ## [Body Structure](#body-structure)
 
-<Contents of the file to upload>
+| body*   string | The chunk to upload. |
+| --- | --- |
+
+* Required
 
 ### Response
 
 ## [HTTP Status Code Summary](#http-status-code-summary)
 
-| 200   OK | Response immediately after the upload stream is completed   No Synchronous waiting for the merge No SHA information will be returned |
+| 200   OK | The object was successfully uploaded. |
 | --- | --- |
-| 202   ACCEPTED | Server acknowledges reception of segment |
-| 400   BAD REQUEST | The request could not be understood by the server due to malformed syntax or missing request headers. The client SHOULD NOT repeat the request without modifications. The response body may give an indication of what is wrong with the request. |
-| 401   UNAUTHORIZED | The supplied Authorization header was not valid or the supplied token scope was not acceptable. Verify Authentication and try again. |
-| 403   FORBIDDEN | The Authorization was successfully validated but permission is not granted. Don’t try again unless you solve permissions first. |
-| 404   NOT FOUND | The specified bucket does not exist. |
-| 409   CONFLICT | Unable to persist data |
-| 416   REQUEST RANGE NOT SATISFIABLE | Missing Content-Range header |
-| 500   INTERNAL SERVER ERROR | Internal failure while processing the request, reason depends on error. |
+| 202   Accepted | The upload request was accepted but processing is not yet complete. Call this operation iteratively until a 200 is returned. |
+| 400   Bad Request | OSS was unable to process the request. The syntax of the request is malformed or the request is missing a required header. Do not repeat the request without fixing the issue. The response body may indicate what is wrong with the request |
+| 401   Unauthorized | The supplied authorization header was not valid or the supplied token scope was not acceptable. Verify authentication and try again. |
+| 403   Forbidden | The request was successfully validated but lacking the required permissions. Verify your credentials and permissions before you send this request again. |
+| 404   Not Found | The requested resource could not be found. Verify the IDs of the resources you requested before you send this request again. |
+| 409   Conflict | CONFLICT, The specified bucket key already exists. |
+| 416 | REQUEST RANGE NOT SATISFIABLE, Missing Content-Range header. |
+| 500   Internal Server Error | An unexpected error occurred on the server, preventing it from completing your request. Please try again later. If the issue persists, contact the support team for assistance. |
 
 ### Response
 
 ## [Body Structure (200)](#body-structure-200)
 
-```
-{
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "type": "object",
-  "properties": {
-    "bucketKey": {
-        "type": "string"
-    },
-    "objectId": {
-        "type": "string"
-    },
-    "objectKey": {
-        "type": "string"
-    },
-    "size": {
-        "type": "integer"
-    },
-    "contentType": {
-        "type": "string"
-    },
-    "location": {
-        "type": "string"
-    }
-  }
-}
-
-```
-
-Show More
-
-| bucketKey   string | Bucket Key |
+| bucketKey   string | The bucket key of the bucket that contains the object. |
 | --- | --- |
-| objectId   string | Object URN |
-| objectKey   string | Object Key |
-| size   integer | Object size |
-| contentType   string | Object content-type |
-| location   string | URL to download the object |
+| objectId   string | An identifier (URN) that uniquely and persistently identifies the object. |
+| objectKey   string | A URL-encoded human-friendly name that identifies the object. |
+| sha1   string | A hash value computed from the data of the object. |
+| size   int | The total amount of storage space occupied by the object, in bytes. |
+| contentType   string | The format of the data stored within the object, expressed as a MIME type. |
+| location   string | A URL that points to the actual location of the object. |
+
+### Response
+
+## [Body Structure (202)](#body-structure-202)
+
+| result   string | A human friendly description of the state of processing. |
+| --- | --- |
 
 ## [Example 1](#example-1)
 

@@ -8,7 +8,7 @@ Inputs
 
 # ElementPropertyFilterInput
 
-[](#)
+[](https://graphql.org/)
 
 Query input for filtering Elements by their properties
 

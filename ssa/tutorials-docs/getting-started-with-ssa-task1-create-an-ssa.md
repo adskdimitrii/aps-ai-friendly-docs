@@ -95,7 +95,7 @@ Call the [Create Service Account](../http-docs/http-ssa-create-service-account-P
 **Notes:**
 
 - Use the access token obtained in [Step 1 - Get an Access Token](getting-started-with-ssa-task1-create-an-ssa.md).
-- Base the SSA name on the guidelines provided in the [Naming Guidelines](../developers-guide-docs/naming-guidelines.md) Developer’s Guide topic.
+- Base the SSA name on the [Naming Conventions](../developers-guide-docs/best-practices.md#naming-conventions/) section of the Best Practices Developer’s Guide topic.
 
 ### Request
 

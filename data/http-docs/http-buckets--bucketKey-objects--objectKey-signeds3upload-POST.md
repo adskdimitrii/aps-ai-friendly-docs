@@ -1,24 +1,22 @@
-# buckets/:bucketKey/objects/:objectKey/signeds3upload
+# oss/v2/buckets/{bucketKey}/objects/{objectKey}/signeds3upload
 
 Source: https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-signeds3upload-POST/
 
 ---
 
-Objects
+Complete Upload to S3 Signed URL
 
 POST
 
-# buckets/:bucketKey/objects/:objectKey/signeds3upload
+# oss/v2/buckets/{bucketKey}/objects/{objectKey}/signeds3upload
 
-Instructs OSS to complete the object creation process after the bytes have been uploaded directly to S3.
-
-An object will not be accessible until this endpoint is called. This endpoint must be called within 24 hours of the upload beginning, otherwise the object will be discarded, and the upload must begin again from scratch.
+Completes the upload to the S3 signed URL by assembling and reconstituting the object from uploaded chunks. You must call this operation only after all parts/chunks of the object have been uploaded. This operation must be performed even if only 1 chunk was uploaded.
 
 ## [Resource Information](#resource-information)
 
-| Method and URI | POST https://developer.api.autodesk.com/oss/v2/buckets/:bucketKey/objects/:objectKey/signeds3upload |
+| Method and URI | POST https://developer.api.autodesk.com/oss/v2/buckets/{bucketKey}/objects/{objectKey}/signeds3upload |
 | --- | --- |
-| Authentication Context | user context optional |
+| Authentication Context | App only |
 | Required OAuth Scopes | `data:write` `data:create` |
 | Data Format | JSON |
 
@@ -26,13 +24,14 @@ An object will not be accessible until this endpoint is called. This endpoint mu
 
 ## [Headers](#headers)
 
-| Authorization*   string | Must be “Bearer `<token>`”, where `<token>` is obtained via [POST token](../../oauth/http-docs/http-gettoken-POST.md). |
+| Authorization*   string | Must be `Bearer <token>`, where `<token>` is a two-legged access token obtained via a [Client Credentials Grant flow](../../oauth/how-to-docs/get-2-legged-token.md). |
 | --- | --- |
-| Content-Type*   string | Must be exactly “application/json”. |
-| x-ads-meta-Content-Type   string | The Content-Type value that OSS will store in the record for the uploaded object. |
-| x-ads-meta-Content-Disposition   string | The Content-Disposition value that OSS will store in the record for the uploaded object. |
-| x-ads-meta-Content-Encoding   string | The Content-Encoding value that OSS will store in the record for the uploaded object. |
-| x-ads-meta-Cache-Control   string | The Cache-Control value that OSS will store in the record for the uploaded object. |
+| x-ads-meta-Content-Type   string | The Content-Type value for the uploaded object to record within OSS. |
+| x-ads-meta-Content-Disposition   string | The Content-Disposition value for the uploaded object to record within OSS. |
+| x-ads-meta-Content-Encoding   string | The Content-Encoding value for the uploaded object to record within OSS. |
+| x-ads-meta-Cache-Control   string | The Cache-Control value for the uploaded object to record within OSS. |
+| x-ads-user-defined-metadata   string | Custom metadata to be stored with the object, which can be retrieved later on download or when retrieving object details. Must be a JSON object that is less than 100 bytes. |
+| Content-Type*   string | Must be `application/json` |
 
 * Required
 
@@ -40,20 +39,18 @@ An object will not be accessible until this endpoint is called. This endpoint mu
 
 ## [URI Parameters](#uri-parameters)
 
-| bucketKey*   string | URL-encoded bucket key |
+| bucketKey   string | The unique ID of the bucket that contains the objects you are operating on. `bucketKey` must be URL-encoded. |
 | --- | --- |
-| objectKey*   string | URL-encoded object key to create signed URL for |
-
-* Required
+| objectKey   string | The URL-encoded human friendly name of the object. |
 
 ### Request
 
 ## [Body Structure](#body-structure)
 
-| uploadKey*   string | The identifier of the upload session, which was provided by OSS in the response to the Get Upload URL/s request. |
+| uploadKey*   string | The ID uniquely identifying the upload session that was returned when you called [Get S3 Signed Upload URL](http-buckets--bucketKey-objects--objectKey-signeds3upload-GET.md). |
 | --- | --- |
-| size   integer | The expected size of the uploaded object. If provided, OSS will check this against the blob in S3 and return an error if the size does not match. |
-| eTags   array: string | An array of eTags. S3 returns an eTag to each upload request, be it for a chunk or an entire file. For a single-part upload, this array contains the expected eTag of the entire object. For a multipart upload, this array contains the expected eTag of each part of the upload; the index of an eTag in the array corresponds to its part number in the upload. If provided, OSS will validate these eTags against the content in S3, and return an error if the eTags do not match (indicating some form of data corruption). |
+| size   int | The expected size of the object, in bytes. If specified, OSS compares this value against the actual size of the object in S3. |
+| eTags   array: string | An array of eTags. S3 returns an eTag to each upload request, be it for a chunk or an entire file. For a single-part upload, this array contains the expected eTag of the entire object. For a multipart upload, this array contains the expected eTag of each part of the upload; the index of an eTag in the array corresponds to its part number in the upload. If specified, OSS validates these eTags against the content in S3. |
 
 * Required
 
@@ -61,48 +58,48 @@ An object will not be accessible until this endpoint is called. This endpoint mu
 
 ## [HTTP Status Code Summary](#http-status-code-summary)
 
-| 200   OK |  |
+| 200   OK | The upload operation completed. <br>The response body depends on whether the request includes the size and/or eTags properties. If these properties are omitted, the response contains the completed object’s details. If either property is specified, the response contains the results of validating the uploaded object. |
 | --- | --- |
-| 400   BAD REQUEST | The request could not be understood by the server due to malformed syntax or missing request headers. The client SHOULD NOT repeat the request without modifications.   The response body may give an indication of what is wrong with the request. |
-| 401   UNAUTHORIZED | The supplied Authorization header was not valid or the supplied token scope was not acceptable. Verify Authentication and try again. |
-| 403   FORBIDDEN | The Authorization was successfully validated but permission is not granted. Don’t try again unless you solve permissions first. |
-| 404   NOT FOUND | Bucket does not exist |
-| 429   RATE-LIMIT EXCEEDED | The maximum number of API calls that an app can make per minute was exceeded. |
-| 500   INTERNAL SERVER ERROR | Internal failure while processing the request, reason depends on error |
+| 400   Bad Request | OSS was unable to process the request. The syntax of the request is malformed or the request is missing a required header. Do not repeat the request without fixing the issue. The response body may indicate what is wrong with the request |
+| 401   Unauthorized | The supplied authorization header was not valid or the supplied token scope was not acceptable. Verify authentication and try again. |
+| 403   Forbidden | The request was successfully validated but lacking the required permissions. Verify your credentials and permissions before you send this request again. |
+| 404   Not Found | The specified object or bucket does not exist. |
+| 500   Internal Server Error | An unexpected error occurred on the server, preventing it from completing your request. Please try again later. If the issue persists, contact the support team for assistance. |
 
 ### Response
 
 ## [Body Structure (200)](#body-structure-200)
 
-| bucketKey   string | The key of the bucket into which the object has been uploaded. |
+Expand all
+
+| oneOf   one of |  |
 | --- | --- |
-| objectId   string | The full OSS URN of the object. |
-| objectKey   string | The name of the object provided by the client. |
-| size   integer | The size of the object in bytes. |
-| contentType   integer | The Content-Type of the object, specified in the request. |
-| location   string | The URL at which to download the object. |
-
-## [Error Body Structure](#error-body-structure)
-
-| reason   string | Any top-level details about why the request was rejected. |
-| --- | --- |
-| uploadKey   string | The identifier of the upload the user attempted to complete, if one was provided. |
-| size   object | See size object structure. |
-| parts   object | See parts object structure. |
-
-## [Size object Structure](#size-object-structure)
-
-| expected   integer | The expected object size provided in the request. |
-| --- | --- |
-| detected   integer | The actual size of the object in S3, in bytes. |
-
-## [Parts object Structure](#parts-object-structure)
-
-| part   integer | The index of the part in the multipart upload. |
-| --- | --- |
-| status   string | Indicates whether this particular part uploaded to S3 is valid. Possible values are:   - Pending: no part has been uploaded to S3 for this index.   - Unexpected: the eTag of the part in S3 does not match the one provided in the request.   - TooSmall: the chunk uploaded to S3 is smaller than 5MB, for any chunk except the final one.   - Unexpected+TooSmall: the chunk is both too small and has an eTag mismatch.   - Ok: The chunk has no issues. |
-| size   integer | The size of the corresponding part detected in S3. |
-| eTag   string | The eTag of the detected part in S3. |
+| 0   object | The response body returned when the request does not include `size` or `eTags`. |
+| bucketKey   string | The bucket key of the bucket the object was uploaded to. |
+| objectId   string | An identifier (URN) that uniquely and persistently identifies the object. |
+| objectKey   string | A URL-encoded human-friendly name that identifies the object. |
+| size   int | The total amount of storage space occupied by the object, in bytes. |
+| contentType   string | The format of the data stored within the object, expressed as a MIME type. |
+| location   string | A URL that points to the actual location of the object. |
+| 1   object | The response body returned when the request includes `size` and/or `eTags` to validate the uploaded object. |
+| uploadKey   string | The ID uniquely identifying the upload session that was returned when you called [Get S3 Signed Upload URL](http-buckets--bucketKey-objects--objectKey-signeds3upload-GET.md). |
+| status   string | The overall validation outcome for the upload. If this attribute is not returned, validation succeeded. |
+| reason   string | The reason for the failure, when validation fails. |
+| bucketKey   string | The bucket key of the bucket the object was uploaded to. Returned when validation succeeds. |
+| objectId   string | An identifier (URN) that uniquely and persistently identifies the object. Returned when validation succeeds. |
+| objectKey   string | A URL-encoded human-friendly name that identifies the object. Returned when validation succeeds. |
+| contentType   string | The format of the data stored within the object, expressed as a MIME type. Returned when validation succeeds. |
+| location   string | A URL that points to the actual location of the object. Returned when validation succeeds. |
+| size   one of | The object size, in bytes. Returned as an integer when validation succeeds or when only `eTags` was specified in the request. Returned as the requested and detected object sizes when `size` was specified in the request and size validation fails. |
+| 0   int | The total amount of storage space occupied by the object, in bytes. Returned when validation succeeds or when only `eTags` was specified in the request. |
+| 1   object | Contains the object size specified in the request compared with the size detected in S3. Returned when validation fails. |
+| expected   int | The object size specified in the request, in bytes. |
+| detected   int | The object size detected in S3, in bytes. |
+| parts   array: object | An array of objects where each object represents the validation status of an uploaded part. |
+| part   int | The part number in the multipart upload. |
+| size   int | The size of the part detected in S3, in bytes. |
+| eTag   string | The eTag of the part detected in S3. |
+| status   enum:string | Indicates whether this particular part uploaded to S3 is valid. Possible values are: <br>`Pending` - No such part was uploaded to S3 for this index.`Unexpected` - The eTag of the part in S3 does not match the one provided in the request.`TooSmall` - A chunk uploaded to S3 is smaller than 5MB. Only the final chunk can be smaller than 5MB.`Unexpected+TooSmall` - The chunk is both too small and has an eTag mismatch.`Ok` - The chunk has no issues.’ |
 
 ## [Example 1](#example-1)
 
@@ -128,8 +125,8 @@ Show More
 
 ```
 {
-  "bucketKey": "sampleosstestbucket20210722",
-  "objectId": "urn:adsk.objects:os.object:sampleosstestbucket20210722/random_file.bin",
+  "bucketKey": "apptestbucket",
+  "objectId": "urn:adsk.objects:os.object:apptestbucket/random_file.bin",
   "objectKey": "random_file.bin",
   "size": 12582912,
   "contentType": "application/octet-stream",

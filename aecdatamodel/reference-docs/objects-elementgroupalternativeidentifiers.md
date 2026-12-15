@@ -8,7 +8,7 @@ Objects
 
 # ElementGroupAlternativeIdentifiers
 
-[](#)
+[](https://graphql.org/)
 
 Contains alternative identifiers for an AEC elementGroup
 

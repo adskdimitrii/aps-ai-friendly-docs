@@ -1,4 +1,4 @@
-# OverlayManager
+# OverlayManager (Deprecated)
 
 Source: https://aps.autodesk.com/en/docs/viewer/v7/reference/Viewing/OverlayManager/
 
@@ -6,7 +6,9 @@ Source: https://aps.autodesk.com/en/docs/viewer/v7/reference/Viewing/OverlayMana
 
 Autodesk.Viewing
 
-# OverlayManager
+# OverlayManager (Deprecated)
+
+**Deprecated.** Port the functionality to render layers, see [Viewer3D#getRenderLayers](Viewing-Viewer3D.md#getRenderLayers/).
 
 Provides a mechanism for adding custom meshes. These meshes are added into their own overlay scenes, which are always rendered after the main scene.
 
@@ -99,7 +101,7 @@ Inserts one or more custom THREE.Mesh into an existing scene.
 ```
 // Create a new mesh
    const geometry = new THREE.SphereGeometry(10, 8, 8);
-   const material = new THREE.MeshBasicMaterial({ color: 0x336699 });
+   const material = new Autodesk.Viewing.Scene.UnlitMaterial({ color: 0x336699 });
    const mesh = new THREE.Mesh(geometry, material);
    mesh.position.x = 1.0; mesh.position.y = 2.0; mesh.position.z = 3.0;
    // Add scene and mesh

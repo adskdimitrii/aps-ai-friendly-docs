@@ -8,7 +8,7 @@ Inputs
 
 # CreatePropertyDefinitionCollectionInHubInput
 
-[](#)
+[](https://graphql.org/)
 
 Input required for creating property definitions collection in hub
 

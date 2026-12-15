@@ -69,7 +69,7 @@ For this exercise, we request all elements instances with
 >
 >
 >
-> > - In the Query Variables Pane, replace the value of the `projectId` variable with the project ID that you used in [Navigate to Elementgroups](https://aps.autodesk.com/en/docs/aecdatamodel/v1/tutorials/tutorial-01/nav-elements/).
+> > - In the Query Variables Pane, replace the value of the `projectId` variable with the project ID that you used in [Navigate to Elementgroups](tutorial01-nav-elements.md).
 > > - In the Query Variables Pane, replace the value of the `propertyFilter` with the property filter of your choice.
 > > **Note**: To know the list of supported metadata filtering options, refer to the [Advanced Filtering Capabilities](https://aps.autodesk.com/en/docs/aecdatamodel/v1/developers_guide/filtering/advanced-filtering/) page.
 > >

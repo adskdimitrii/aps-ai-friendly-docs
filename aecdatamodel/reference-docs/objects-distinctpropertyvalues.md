@@ -8,7 +8,7 @@ Objects
 
 # DistinctPropertyValues
 
-[](#)
+[](https://graphql.org/)
 
 Contains a list of DistinctPropertyValue returned in response to a query.
 

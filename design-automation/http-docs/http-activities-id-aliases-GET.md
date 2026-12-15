@@ -73,7 +73,7 @@ Successfully list all aliases for an Activity.
 
 ```
 curl -v 'https://developer.api.autodesk.com/da/us-east/v3/activities/:id/aliases' \
-  -H 'Authorization: Bearer AuIPTf4KYLTYGVnOHQ0cuolwCW2a'
+  -H 'Authorization: Bearer <YOUR_ACCESS_TOKEN>'
 
 ```
 

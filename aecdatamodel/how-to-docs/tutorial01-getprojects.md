@@ -50,7 +50,7 @@ The [projects](../reference-docs/queries-projects.md) query returns a [Projects]
 > > ```
 > > Show More
 >
-> 2. In the Query Variables Pane, enter the value of the `hubId` obtained from [Get Hubs](https://aps.autodesk.com/en/docs/aecdatamodel/v1/tutorials/tutorial-01/gethubs/) topic.
+> 2. In the Query Variables Pane, enter the value of the `hubId` obtained from [Get Hubs](tutorial01-gethubs.md) topic.
 >
 >
 >

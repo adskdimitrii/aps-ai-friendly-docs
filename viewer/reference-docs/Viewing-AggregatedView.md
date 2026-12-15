@@ -41,7 +41,7 @@ await view.init(viewerElement, options);
 
 ## [init(parentDiv, options)](#init-parentdiv-options)
 
-Initializes the AggregatedView and loads the following predefined extensions: `Autodesk.CrossFadeEffects`, `Autodesk.AEC.LevelsExtension`, `Autodesk.ModelStructure`, `Autodesk.AEC.HyperlinkExtension`, `Autodesk.AEC.Minimap3DExtension`, `Autodesk.AEC.CanvasBookmarkExtension` and `Autodesk.AEC.DropMeExtension` The initialization can also be customized with the options object.
+Initializes the AggregatedView and loads the following predefined extensions: `Autodesk.CrossFadeEffects` (deprecated, not loaded in v8), `Autodesk.AEC.LevelsExtension`, `Autodesk.ModelStructure`, `Autodesk.AEC.HyperlinkExtension`, `Autodesk.AEC.Minimap3DExtension`, `Autodesk.AEC.CanvasBookmarkExtension` and `Autodesk.AEC.DropMeExtension` The initialization can also be customized with the options object.
 
 To initialize the viewer without loading the specified extension please reference [initViewerInstance](Viewing-AggregatedView.md#initViewerInstance/).
 
@@ -52,7 +52,7 @@ Expand all
 | parentDiv*   HTMLDivElement | The div element in which the viewer will be initialized |
 | --- | --- |
 | options   Object | Configuration options for aggregated view |
-| viewerConfig   Object | Used for initializing GuiViewer3D. This is the options object that is passed into either av.Viewer3D or av.GuiViewer3D |
+| viewerConfig   Object | Used for initializing GuiViewer3D. This is the options object that is passed into either Viewer3D or GuiViewer3D |
 | disableBookmarks   boolean | Disable display of visual bookmarks |
 | clusterfck   Object | Dependency-Injection of clusterfck library (enables clustering of Bookmark icons) |
 | viewerStartOptions   Object | Options passed to the viewer initialization process |
@@ -62,10 +62,10 @@ Expand all
 | cameraValidator   boolean | Called with a (camera, model) when using a model camera as start or home camera. This allows for clients to apply optional custom repairs for models with messy camera data |
 | propagateInputEventTypes   Array.<string> | By default, LMV ToolController “eats” all handled events so that they don’t reach any other widgets. Specify an array of event types that you want this behaviour disabled for. For example [‘mouseup’, ‘mousedown’] allows alloy to detect mouse outside clicks to close pending dropdown menus |
 | createModelAlignmentService*   function | Factory function to create AlignmentService implementation for loading/saving model transforms. See AlignmentServices above for details |
-| getCustomLoadOptions   function | Allows for applying custom options to be used for all model loading. The callback returns an options object that is applied by default in all model-load calls. The signature should look like: function(av.BubbleNode)=>Object |
+| getCustomLoadOptions   function | Allows for applying custom options to be used for all model loading. The callback returns an options object that is applied by default in all model-load calls. The signature should look like: function(BubbleNode)=>Object |
 | viewerUnits   string | If specified, all models are re-scaled from model units to this unit. Must be a GNU unit format string, e.g. “m”. |
 | forceWorldUpDirection   Array.<number> | If specified, the world up direction is forced to the given vector. Models with different world up directions in the manifest are rotated to align with the given vector. Must be an array of three numbers, e.g. [0, 1, 0]. |
-| multiViewerFactory   Autodesk.Viewing.MultiViewerFactory | Optional multi viewer factory. Used to create multiple viewers with shared resources |
+| multiViewerFactory   MultiViewerFactory | Optional multi viewer factory. Used to create multiple viewers with shared resources |
 | useConsolidation   boolean | Optional flag to enable / disable mesh consolidation. Defaults to true. |
 
 * Required
@@ -96,11 +96,11 @@ Resets tools, UI, camera, and refPoint. This method should be called when an exp
 
 ## [getModel(node)](#getmodel-node)
 
-Finds a model for the given bubbleNode or key. To get multiple models reference [getModels](#fixMe/). To make sure that the model is loaded reference [getModelAndWait](Viewing-AggregatedView.md#getModelAndWait/).
+Finds a model for the given bubbleNode or key. To get all visible models, use [viewer.getVisibleModels()](Viewing-Viewer3D.md#getVisibleModels/). To make sure that the model is loaded reference [getModelAndWait](Viewing-AggregatedView.md#getModelAndWait/).
 
 ### Parameters
 
-| node*   [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | The Bubble node to use to get the model |
+| node*   [BubbleNode](Viewing-BubbleNode.md) | The Bubble node to use to get the model |
 | --- | --- |
 
 * Required
@@ -109,7 +109,7 @@ Finds a model for the given bubbleNode or key. To get multiple models reference 
 
 | type | description |
 | --- | --- |
-| [Autodesk.Viewing.Model](Viewing-Model.md) | The model that corresponds to the bubbleNode |
+| [Model](Viewing-Model.md) | The model that corresponds to the bubbleNode |
 
 ### Examples
 
@@ -128,7 +128,7 @@ Find a model for given bubbleNode or key. If the model is not available yet, wai
 
 ### Parameters
 
-| node*   [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | The Bubble node to use to get the model |
+| node*   [BubbleNode](Viewing-BubbleNode.md) | The Bubble node to use to get the model |
 | --- | --- |
 | checkIfVisible   Boolean | If true, will wait until model is also visible |
 
@@ -163,11 +163,11 @@ Returns true if there are no visible bubble nodes.
 
 Makes sure that a model is loaded and shown
 
-To get the bubbleNode from a URN please reference [Document#load](#fixMe/).
+To get the bubbleNode from a URN please reference [Document.load](Viewing-Document.md#load/).
 
 ### Parameters
 
-| bubbleNode*   [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | The node to load and show in the viewer |
+| bubbleNode*   [BubbleNode](Viewing-BubbleNode.md) | The node to load and show in the viewer |
 | --- | --- |
 | customLoadOptions   Object | Optional extra loadOptions to override/extend the default ones |
 
@@ -205,7 +205,7 @@ To show the model reference [show](Viewing-AggregatedView.md#show/).
 
 ### Parameters
 
-| bubbleNode*   [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | The node to hide in the viewer |
+| bubbleNode*   [BubbleNode](Viewing-BubbleNode.md) | The node to hide in the viewer |
 | --- | --- |
 
 * Required
@@ -225,7 +225,7 @@ Returns true if the supplied bubble node is currently visible.
 
 ### Parameters
 
-| bubbleNode*   [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | The BubbleNode to check the visibility of |
+| bubbleNode*   [BubbleNode](Viewing-BubbleNode.md) | The BubbleNode to check the visibility of |
 | --- | --- |
 
 * Required
@@ -248,7 +248,7 @@ Returns all of the visible bubble nodes.
 
 | type | description |
 | --- | --- |
-| Array.<Autodesk.Viewing.BubbleNode> | An array of all of the visible nodes |
+| Array.<BubbleNode> | An array of all of the visible nodes |
 
 ## [areAllNodes2D()](#areallnodes2d)
 
@@ -266,7 +266,7 @@ Checks if the Otg manifest for a 3D viewable is available and complete. If not, 
 
 ### Parameters
 
-| bubbleNode*   [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | The BubbleNode |
+| bubbleNode*   [BubbleNode](Viewing-BubbleNode.md) | The BubbleNode |
 | --- | --- |
 
 * Required
@@ -283,7 +283,7 @@ Loads the model that is specified by the passed in bubbleNode parameter. Note th
 
 ### Parameters
 
-| bubbleNode*   [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | The BubbleNode |
+| bubbleNode*   [BubbleNode](Viewing-BubbleNode.md) | The BubbleNode |
 | --- | --- |
 | customLoadOptions   Object | Optional extra loadOptions to override/extend the default ones |
 
@@ -301,7 +301,7 @@ Unload the model that corresponds with the passed in bubbleNode.
 
 ### Parameters
 
-| bubbleNode*   [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | The BubbleNode to unload |
+| bubbleNode*   [BubbleNode](Viewing-BubbleNode.md) | The BubbleNode to unload |
 | --- | --- |
 
 * Required
@@ -349,8 +349,11 @@ Set camera in global coords.
 
 ### Parameters
 
-| camera*   THREE.Camera | Camera instance that will be used to apply to global camera |
+Expand all
+
+| camera*   [Camera](Viewing-Camera.md), [ViewParams](globals-TypeDefs-ViewParams.md) | Camera view in global coordinates. |
 | --- | --- |
+| ignoreGlobalOffset   boolean | If true, the current global offset is not subtracted. |
 
 * Required
 
@@ -360,7 +363,7 @@ Set the view from the passed in camera.
 
 ### Parameters
 
-| camera*   THREE.Camera | Camera instance |
+| camera*   [Camera](Viewing-Camera.md), [ViewParams](globals-TypeDefs-ViewParams.md) | Camera view to apply. Note that the passed object may be modified. |
 | --- | --- |
 
 * Required
@@ -391,7 +394,7 @@ Use this for explicit view switches. See [setNodes()](Viewing-AggregatedView.md#
 
 ### Parameters
 
-| bubbleNodes*   [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md), Array.<Autodesk.Viewing.BubbleNode> | The nodes to be shown |
+| bubbleNodes*   [BubbleNode](Viewing-BubbleNode.md), Array.<BubbleNode> | The nodes to be shown |
 | --- | --- |
 | diffConfig   Object | see the setNodes method for the diffConfig parameter |
 
@@ -407,19 +410,19 @@ Use this for explicit view switches. See [setNodes()](Viewing-AggregatedView.md#
 
 Load/Unload models so that the currently loaded models matches with the given list of svfs.
 
-Note: Use [switchView()](Viewing-AggregatedView.md#switchView/) to do an explicit view switch (including resetting tools/camera). Use [setModels()](#fixMe/) to reconfiguring which models are visible in the current view.
+Note: Use [switchView()](Viewing-AggregatedView.md#switchView/) to do an explicit view switch (including resetting tools/camera). Use [setNodes()](Viewing-AggregatedView.md#setNodes/) to reconfigure which models are visible in the current view.
 
 ### Parameters
 
 Expand all
 
-| bubbleNodes*   [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md), Array.<Autodesk.Viewing.BubbleNode> | The nodes to be shown |
+| bubbleNodes*   [BubbleNode](Viewing-BubbleNode.md), Array.<BubbleNode> | The nodes to be shown |
 | --- | --- |
 | diffConfig   Object | Options to activate diff views. |
-| primaryBubbles   Array.<Autodesk.Viewing.BubbleNode> | A subset of ‘bubbleNodes’ that participates in the diff. If ‘bubbleNodes’ contains more, these will be ghosted. These nodes represent the current/as-is state |
-| diffBubbles   Array.<Autodesk.Viewing.BubbleNode> | Length must match primaryBubbles. For each node primaryBubbles[i], diffBubbles[i] provides the corresponding “before” state to compare against |
-| diff   [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | If svfs are sheet nodes, diff.supportModels must provide the bubbleNodes for the corresponding 3D support models. { diff, primary } |
-| primary   [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | Primary bubble node to do the diff comparison on |
+| primaryBubbles   Array.<BubbleNode> | A subset of ‘bubbleNodes’ that participates in the diff. If ‘bubbleNodes’ contains more, these will be ghosted. These nodes represent the current/as-is state |
+| diffBubbles   Array.<BubbleNode> | Length must match primaryBubbles. For each node primaryBubbles[i], diffBubbles[i] provides the corresponding “before” state to compare against |
+| diff   [BubbleNode](Viewing-BubbleNode.md) | If svfs are sheet nodes, diff.supportModels must provide the bubbleNodes for the corresponding 3D support models. { diff, primary } |
+| primary   [BubbleNode](Viewing-BubbleNode.md) | Primary bubble node to do the diff comparison on |
 | autoDetect   boolean | If true, support models are automatically found - works for Revit models with master views |
 
 * Required
@@ -446,7 +449,7 @@ Reference [waitForLoadDone](Viewing-AggregatedView.md#waitForLoadDone/).
 | --- | --- |
 | Boolean | Returns true if all of the models in the view are fully loaded, false otherwise. |
 
-## [waitForLoadDone()](#id46)
+## [waitForLoadDone()](#id49)
 
 Returns a promise that resolves when [isLoadDone()](Viewing-AggregatedView.md#isLoadDone/) returns true.
 
@@ -464,7 +467,7 @@ Given a bubble node referring to a 2D sheet node, this function returns the bubb
 
 ### Parameters
 
-| sheetNode*   [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | A 2d bubble node |
+| sheetNode*   [BubbleNode](Viewing-BubbleNode.md) | A 2d bubble node |
 | --- | --- |
 
 * Required
@@ -473,7 +476,7 @@ Given a bubble node referring to a 2D sheet node, this function returns the bubb
 
 | type | description |
 | --- | --- |
-| [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | the coresponding 3d bubble node |
+| [BubbleNode](Viewing-BubbleNode.md) | the coresponding 3d bubble node |
 
 ## [findDiffSupportModels(diffConfig)](#finddiffsupportmodels-diffconfig)
 

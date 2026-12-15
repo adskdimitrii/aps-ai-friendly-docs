@@ -6,14 +6,18 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=cdc
 
 # cdcschedule Schema Description
 
-**Documentation Updated:** 2026-03-11  
+**Documentation Updated:** 2026-11-04  
 
 - [activities](#activities)
 - [activity_codes](#activity_codes)
 - [comments](#comments)
 - [dependencies](#dependencies)
 - [plan_commitments](#plan_commitments)
+- [plan_gates](#plan_gates)
 - [plan_handoffs](#plan_handoffs)
+- [plan_plan_locations](#plan_plan_locations)
+- [plan_plan_types](#plan_plan_types)
+- [plan_plan_wbs](#plan_plan_wbs)
 - [plan_plans](#plan_plans)
 - [plan_project_settings](#plan_project_settings)
 - [plan_task_comments](#plan_task_comments)
@@ -154,6 +158,30 @@ The Workplan commitments in ACC Build  Date Range Extractions Supported
 | 27 | deleted_at | timestamp: SQL |  | Timestamp when the row was deleted Column used for filtering Date Range Extraction requests |
 | 28 | adsk_row_id | string |  | Unique row identifier to be used in CDC operations |
 
+## plan_gates
+
+The Workplan task gates in ACC Build  Date Range Extractions Supported
+
+| ordinal_position | column_name | data_type | constraints | notes |
+| --- | --- | --- | --- | --- |
+| 1 | id | string: UUID |  | The required documentation ID |
+| 2 | plan_id | string: UUID |  | The plan ID this required documentation belongs to Foreign Key: Table: plans Column: id |
+| 3 | bim360_account_id | string: UUID |  | BIM 360 HQ Account ID. |
+| 4 | bim360_project_id | string: UUID |  | BIM 360 HQ Project ID. |
+| 5 | task_id | string: UUID |  | The task ID this required documentation belongs to Foreign Key: Table: tasks Column: id |
+| 6 | target_entity_type | string |  | The type of required documentation that should satisfy the gate conditions. Example: formObject |
+| 7 | target_entity_id | string: null |  | The linked required documentation ID; NULL if not yet provided |
+| 8 | condition_tree | string |  | JSON rule defining what the linked required documentation must satisfy |
+| 9 | condition_schema_version | number |  | Schema version for condition_tree evaluation |
+| 10 | last_validation_result | boolean |  | Whether the linked required documentation met the conditions on the last evaluation; Values: true/false/null |
+| 11 | last_validated_at | timestamp: SQL |  | Timestamp of last gate condition evaluation |
+| 12 | created_by | string |  | The user who created the gate |
+| 13 | created_at | timestamp: SQL |  | Creation time of the gate |
+| 14 | updated_by | string |  | The user who last updated the gate |
+| 15 | updated_at | timestamp: SQL |  | Last update time of the gate |
+| 16 | deleted_at | timestamp: SQL |  | Timestamp when the row was deleted Column used for filtering Date Range Extraction requests |
+| 17 | adsk_row_id | string |  | Unique row identifier to be used in CDC operations |
+
 ## plan_handoffs
 
 The Workplan task handoffs in ACC Build  Date Range Extractions Supported
@@ -173,6 +201,59 @@ The Workplan task handoffs in ACC Build  Date Range Extractions Supported
 | 11 | deleted_at | timestamp: SQL |  | Timestamp when the dependencie was deleted Column used for filtering Date Range Extraction requests |
 | 12 | adsk_row_id | string |  | Unique row identifier to be used in CDC operations |
 
+## plan_plan_locations
+
+The locations assigned to Workplan plans in ACC Build  Date Range Extractions Supported
+
+| ordinal_position | column_name | data_type | constraints | notes |
+| --- | --- | --- | --- | --- |
+| 1 | plan_id | string: UUID |  | Foreign Key: Table: plan_plans Column: id; The plan ID |
+| 2 | bim360_account_id | string: UUID |  | BIM 360 HQ Account ID. |
+| 3 | bim360_project_id | string: UUID |  | BIM 360 HQ Project ID. This column is added to enable simple data extraction by the Data Connector |
+| 4 | location_id | string: UUID |  | The location ID assigned to the plan |
+| 5 | location_name | string |  | The location name assigned to the plan |
+| 6 | created_at | timestamp: SQL |  | Creation time of the location assigned to the plan |
+| 7 | updated_at | timestamp: SQL |  | Last update time of the location assigned to plan |
+| 8 | deleted_at | timestamp: SQL |  | Timestamp when the location was deleted Column used for filtering Date Range Extraction requests |
+| 9 | adsk_row_id | string |  | Unique row identifier to be used in CDC operations |
+
+## plan_plan_types
+
+The Workplan types in ACC Build  Date Range Extractions Supported
+
+| ordinal_position | column_name | data_type | constraints | notes |
+| --- | --- | --- | --- | --- |
+| 1 | id | string: UUID |  | The plan type ID |
+| 2 | bim360_account_id | string: UUID |  | BIM 360 HQ Account ID. |
+| 3 | bim360_project_id | string: UUID |  | BIM 360 HQ Project ID. |
+| 4 | title | string | Max length: 255 | The plan type title |
+| 5 | description | string: null | Max length: 1000 | The plan type description |
+| 6 | available_views | string |  | The views available for plans of this type, as {list,swimlane} |
+| 7 | default_view | enum: string | Possible Values: list swimlane | The default view for plans of this type |
+| 8 | is_default | boolean |  | Is this the default plan type of the project |
+| 9 | created_by | string: null |  | The user who created the plan type. Can also be 'project creator', an app client ID, or NULL for backfilled rows |
+| 10 | updated_by | string: null |  | The user who last updated the plan type. Can also be 'project creator', an app client ID, or NULL for backfilled rows |
+| 11 | created_at | timestamp: SQL |  | Creation time of the plan type |
+| 12 | updated_at | timestamp: SQL |  | Last update time of the plan type |
+| 13 | deleted_at | timestamp: SQL | NULL if not deleted | Deletion time of the plan type |
+| 14 | adsk_row_id | string |  | Unique row identifier to be used in CDC operations |
+
+## plan_plan_wbs
+
+The WBS items assigned to Workplan plans in ACC Build  Date Range Extractions Supported
+
+| ordinal_position | column_name | data_type | constraints | notes |
+| --- | --- | --- | --- | --- |
+| 1 | plan_id | string: UUID |  | Foreign Key: Table: plan_plans Column: id; The plan ID |
+| 2 | bim360_account_id | string: UUID |  | BIM 360 HQ Account ID. This column is added to enable simple data extraction by the Data Connector |
+| 3 | bim360_project_id | string: UUID |  | BIM 360 HQ Project ID. This column is added to enable simple data extraction by the Data Connector |
+| 4 | wbs_id | string: UUID |  | The WBS item ID assigned to the plan |
+| 5 | wbs_name | string |  | The WBS item name assigned to the plan |
+| 6 | created_at | timestamp: SQL |  | Creation time of the WBS item assigned to the plan |
+| 7 | updated_at | timestamp: SQL |  | Last update time of the WBS item assigned to plan |
+| 8 | deleted_at | timestamp: SQL |  | Timestamp when the WBS item was deleted Column used for filtering Date Range Extraction requests |
+| 9 | adsk_row_id | string |  | Unique row identifier to be used in CDC operations |
+
 ## plan_plans
 
 The Workplan plans in ACC Build  Date Range Extractions Supported
@@ -190,6 +271,12 @@ The Workplan plans in ACC Build  Date Range Extractions Supported
 | 9 | updated_at | timestamp: SQL |  | Last update time of the plan |
 | 10 | deleted_at | timestamp: SQL |  | Timestamp when the dependencie was deleted Column used for filtering Date Range Extraction requests |
 | 11 | adsk_row_id | string |  | Unique row identifier to be used in CDC operations |
+| 12 | description | string |  | The plan description |
+| 13 | status | string |  | The plan status of lifecycle |
+| 14 | plan_owner_id | string |  | The ID of the plan owner (see plan_owner_type) |
+| 15 | plan_owner_type | string |  | The type of the plan owner |
+| 16 | template_id | string: UUID |  | The ID of the template the plan was created from (NULL if not created from a template) |
+| 17 | plan_type_id | string: UUID |  | Foreign Key: Table: plan_plan_types Column: id; The plan type ID of the plan |
 
 ## plan_project_settings
 
@@ -267,6 +354,11 @@ The Workplan tasks in ACC Build  Date Range Extractions Supported
 | 31 | archived_at | timestamp: SQL |  | Timestamp when the schedule was archived |
 | 32 | deleted_at | timestamp: SQL |  | Timestamp when the schedule was deleted Column used for filtering Date Range Extraction requests |
 | 33 | adsk_row_id | string |  | Unique row identifier to be used in CDC operations |
+| 34 | required_documentation_asked | number |  | Number of required documentation asked to be provided in the plan task |
+| 35 | required_documentation_provided | number |  | Number of required documentation provided in the plan task |
+| 36 | acceptance_criteria | string: null |  | The acceptance criteria code of the task |
+| 37 | frequency | string: null |  | The frequency code of the task |
+| 38 | inspection_code | string: null |  | The inspection code of the task |
 
 ## resources
 

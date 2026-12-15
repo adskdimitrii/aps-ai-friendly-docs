@@ -8,7 +8,7 @@ Inputs
 
 # ExtensionPropertyInput
 
-[](#)
+[](https://graphql.org/)
 
 Input specifying a property and the value it should have.
 

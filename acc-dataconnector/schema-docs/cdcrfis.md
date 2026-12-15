@@ -6,7 +6,7 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=cdc
 
 # cdcrfis Schema Description
 
-**Documentation Updated:** 2025-11-21  
+**Documentation Updated:** 2026-11-05  
 
 - [acc_attachments](#acc_attachments)
 - [attachments](#attachments)
@@ -251,6 +251,9 @@ The responses associated with the RFIs. - This is the Change Data Capture (CDC) 
 | 12 | deleted_at | timestamp: SQL |  | The timestamp of the date and time the response was deleted This is only relevant for deleted responses. Column used for filtering Date Range Extraction requests |
 | 13 | state | enum: string | Possible Values: submitted draft | The response state |
 | 14 | adsk_row_id | string |  | Unique row identifier to be used in CDC operations |
+| 15 | on_behalf_entity_id | string |  | Id of the entity of the user assignee |
+| 16 | on_behalf_entity_type | string |  | Type of the entity of the user assignee |
+| 17 | reviewer_type | string |  | Type of the reviewer. e.g. required, optional |
 
 ## rfi_reviewers
 
@@ -344,5 +347,8 @@ Information about all the BIM 360 RFIs (requests for information) in a project, 
 | 34 | bridged_target | boolean |  | Is the RFI was a target of a bridge action |
 | 35 | deleted_at | timestamp: SQL |  | Timestamp when the rfi was deleted Column used for filtering Date Range Extraction requests |
 | 36 | adsk_row_id | string |  | Unique row identifier to be used in CDC operations |
+| 37 | manager_type | string |  | Type of manager ID: user, role or company |
+| 38 | construction_manager_id | string |  | ID for the construction manager |
+| 39 | construction_manager_type | string |  | Type of the construction manager |
 
 © Copyright 2026 Autodesk Inc. | [Autodesk Forma](https://construction.autodesk.com/) | [About Autodesk](https://www.autodesk.com/company)

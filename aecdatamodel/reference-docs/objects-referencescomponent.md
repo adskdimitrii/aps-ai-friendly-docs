@@ -8,7 +8,7 @@ Objects
 
 # ReferencesComponent
 
-[](#)
+[](https://graphql.org/)
 
 Component that contains references of an entity
 

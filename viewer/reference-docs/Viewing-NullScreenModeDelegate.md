@@ -15,7 +15,7 @@ Screen mode delegate with no full screen functionality.
 
 ### Parameters
 
-| viewer*   [Autodesk.Viewing.Viewer3D](Viewing-Viewer3D.md) | Viewer instance. |
+| viewer*   [Viewer3D](Viewing-Viewer3D.md) | Viewer instance. |
 | --- | --- |
 
 * Required

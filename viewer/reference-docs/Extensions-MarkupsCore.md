@@ -8,21 +8,7 @@ Autodesk.Viewing.Extensions
 
 # MarkupsCore
 
-## [new MarkupsCore(viewer, options)](#new-markupscore-viewer-options)
-
 Extension that allows end users to draw 2D markups on top of 2D and 3D models.
-
-### Parameters
-
-Expand all
-
-| viewer*   [Autodesk.Viewing.Viewer3D](Viewing-Viewer3D.md) | Viewer instance used to operate on. |
-| --- | --- |
-| options*   object | Same Dictionary object passed into [Viewer3D](Viewing-Viewer3D.md)’s constructor. |
-| markupDisableHotkeys   boolean | Disables hotkeys for copy, cut, paste, duplicate, undo, redo and deselect. |
-| markupToolClass   [Autodesk.Viewing.ToolInterface](Viewing-ToolInterface.md) | Class override for input handling. Use it to override/extend default hotkeys and/or mouse/gesture input. |
-
-* Required
 
 # Methods
 
@@ -47,7 +33,7 @@ See also [show()](Extensions-MarkupsCore.md#show/)
 | --- | --- |
 | boolean | Returns true if editMode is active |
 
-## [leaveEditMode()](#id2)
+## [leaveEditMode()](#id1)
 
 Exits Edit mode.
 
@@ -63,7 +49,7 @@ See also [enterEditMode()](Extensions-MarkupsCore.md#entereditmode-layerid/).
 
 Toggle between visible markups, i.e., show() and hidden markups, i.e., hide().
 
-## [show()](#id4)
+## [show()](#id3)
 
 Enables loading of previously saved markups. Exit Edit mode by calling [hide()](Extensions-MarkupsCore.md#hide/).
 
@@ -75,7 +61,7 @@ See also [enterEditMode()](Extensions-MarkupsCore.md#entereditmode-layerid/).
 | --- | --- |
 | boolean | Whether it successfully entered view mode or not. |
 
-## [hide()](#id7)
+## [hide()](#id6)
 
 Removes any markup currently overlaid on the viewer. It exits Edit mode if it is active.
 
@@ -166,12 +152,12 @@ Sets mouse interactions and mobile device gestures with markups. Only applicable
 Standard copy operation. Applies to any selected markup.
 See also [cut()](Extensions-MarkupsCore.md#cut-1/) and [paste()](Extensions-MarkupsCore.md#paste-2/).
 
-## [cut()](#id19)
+## [cut()](#id18)
 
 Standard cut operation. Applies to any selected markup, which gets removed from the screen at call time.
 See also [copy()](Extensions-MarkupsCore.md#copy/) and [paste()](Extensions-MarkupsCore.md#paste-2/).
 
-## [paste()](#id22)
+## [paste()](#id21)
 
 Standard paste operation. This function will paste any previously copied or cut markup. Can be called repeatedly after a single copy or cut operation.
 See also [copy()](Extensions-MarkupsCore.md#copy/) and [cut()](Extensions-MarkupsCore.md#cut-1/).
@@ -182,12 +168,12 @@ Will undo the previous operation.
 The Undo/Redo stacks will track any change done to the existing markups.
 See also [redo()](Extensions-MarkupsCore.md#redo-1/) and [isUndoStackEmpty()](Extensions-MarkupsCore.md#isUndoStackEmpty/).
 
-## [redo()](#id25)
+## [redo()](#id24)
 
 Will redo any previously undo operation.
 See also [undo()](Extensions-MarkupsCore.md#undo/), [isRedoStackEmpty()](Extensions-MarkupsCore.md#isRedoStackEmpty/).
 
-## [isUndoStackEmpty()](#id27)
+## [isUndoStackEmpty()](#id26)
 
 Returns true when [undo()](Extensions-MarkupsCore.md#undo/) produces no changes.
 
@@ -197,7 +183,7 @@ Returns true when [undo()](Extensions-MarkupsCore.md#undo/) produces no changes.
 | --- | --- |
 | boolean | true if there are no changes to undo; false if there are changes to undo. |
 
-## [isRedoStackEmpty()](#id30)
+## [isRedoStackEmpty()](#id29)
 
 Returns true when [redo()](Extensions-MarkupsCore.md#redo-1/) produces no changes.
 
@@ -247,7 +233,7 @@ See also [getMarkup()](Extensions-MarkupsCore.md#getmarkup-id/).
 
 * Required
 
-## [getSelection()](#id37)
+## [getSelection()](#id36)
 
 Returns the currently selected markup. A selected markup has a custom UI overlayed that allows you to perform resizing, rotations and translations.
 See also [selectMarkup()](Extensions-MarkupsCore.md#selectmarkup-markup/).
@@ -328,7 +314,7 @@ See also [loadMarkups()](Extensions-MarkupsCore.md#loadmarkups-markupstring-laye
 | --- | --- |
 | boolean | Whether the operation succeeded or not. |
 
-## [unloadMarkupsAllLayers()](#id54)
+## [unloadMarkupsAllLayers()](#id53)
 
 Removes all markups loaded so far. Great for freeing up memory.
 
@@ -355,7 +341,7 @@ See also [showMarkups()](Extensions-MarkupsCore.md#showmarkups-layerid/), [unloa
 
 ## [showMarkups(layerId)](#showmarkups-layerid)
 
-Unhides a layer of hidden markups ([hideMarkups()](#fixMe/)).
+Unhides a layer of hidden markups ([hideMarkups()](Extensions-MarkupsCore.md#hidemarkups-layerid/)).
 
 ### Parameters
 

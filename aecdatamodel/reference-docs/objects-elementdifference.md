@@ -8,7 +8,7 @@ Objects
 
 # ElementDifference
 
-[](#)
+[](https://graphql.org/)
 
 Represents an Element Difference type
 

@@ -157,7 +157,7 @@ Successfully create a new verison of an Activity.
 ```
 curl -v 'https://developer.api.autodesk.com/da/us-east/v3/activities/SampleActivity/versions' \
   -X 'POST' \
-  -H 'Authorization: Bearer AuIPTf4KYLTYGVnOHQ0cuolwCW2a' \
+  -H 'Authorization: Bearer <YOUR_ACCESS_TOKEN>' \
   -H 'Content-Type: application/json' \
   -d '{
         "commandLine": [

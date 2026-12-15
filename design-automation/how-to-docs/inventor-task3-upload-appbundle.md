@@ -95,6 +95,11 @@ curl -X POST \
 
 Show More
 
+| Attribute | Description |
+| --- | --- |
+| `id` | The name given to the AppBundle. |
+| `engine` | The engine that the AppBundle must be loaded on; Inventor 2024 in this case.   For more information on engine aliases, see the Additional Notes section at the bottom of this page. |
+
 ### Response
 
 ```

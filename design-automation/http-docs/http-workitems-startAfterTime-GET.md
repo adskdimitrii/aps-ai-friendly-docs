@@ -69,7 +69,7 @@ Successfully get the WorkItem ids updated after a specified time in the epoch se
 
 ```
 curl -v 'https://developer.api.autodesk.com/da/us-east/v3/workitems?startAfterTime=1709780574000' \
-  -H 'Authorization: Bearer AuIPTf4KYLTYGVnOHQ0cuolwCW2a'
+  -H 'Authorization: Bearer <YOUR_ACCESS_TOKEN>'
 
 ```
 
@@ -114,7 +114,7 @@ Successfully get the WorkItem Ids updated after a specified time in the addition
 
 ```
 curl -v 'https://developer.api.autodesk.com/da/us-east/v3/workitems?startAfterTime=1709780574000&page=eyJTdGFydEFmdGVyVGltZSI6' \
-  -H 'Authorization: Bearer AuIPTf4KYLTYGVnOHQ0cuolwCW2a'
+  -H 'Authorization: Bearer <YOUR_ACCESS_TOKEN>'
 
 ```
 

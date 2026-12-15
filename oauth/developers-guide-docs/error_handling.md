@@ -35,6 +35,9 @@ Authentication errors are typically indicated by a 4xx HTTP status code in the r
 | ERR-001 | Rate limit of this API request is exceeded. Retry after some time. |
 | ERR-003 | Generic internal server error. |
 | ERR-004 | Your trial period has expired. |
+| Auth-001 | The `client_id` is not authorized to access the specified API. |
+| Auth-006 | The access token is invalid. |
+| Auth-010 | Token does not have the privilege for this request. |
 | ID-AUTH-005 | The token has been rejected. The given ID does not match the User’s ID that authorized the token. |
 | ID-GE-004 | The application encountered an unexpected error. |
 | ID-GE-005 | Unsupported media type. |

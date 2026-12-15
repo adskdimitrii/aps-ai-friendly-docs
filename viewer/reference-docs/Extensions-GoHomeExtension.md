@@ -8,21 +8,11 @@ Autodesk.Viewing.Extensions
 
 # GoHomeExtension
 
-## [new GoHomeExtension(viewer, options)](#new-gohomeextension-viewer-options)
-
 Use its `activate()` method to animate the camera back to its default, home view. The extension doesn’t provide any UI.
 
 The extension id is: `Autodesk.GoHome`
 
-### Parameters
-
-| viewer*   [Viewer3D](Viewing-Viewer3D.md) | Viewer instance |
-| --- | --- |
-| options*   object | Configurations for the extension |
-
-* Required
-
-### Examples
+## [Examples](#examples)
 
 ```
 viewer.loadExtension('Autodesk.GoHome')
@@ -33,10 +23,6 @@ viewer.loadExtension('Autodesk.GoHome')
 
 # Methods
 
-## [activate()](#activate)
-
 Animates the camera back to its home location.
-
-## [activate()](#id1)
 
 It doesn’t do anything.

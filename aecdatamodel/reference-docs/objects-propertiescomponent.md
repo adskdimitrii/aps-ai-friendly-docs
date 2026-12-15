@@ -8,7 +8,7 @@ Objects
 
 # PropertiesComponent
 
-[](#)
+[](https://graphql.org/)
 
 Component that contains properties of an entity
 

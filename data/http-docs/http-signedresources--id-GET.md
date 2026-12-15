@@ -1,69 +1,81 @@
-# signedresources/:id
+# oss/v2/signedresources/{hash}
 
 Source: https://aps.autodesk.com/en/docs/data/v2/reference/http/signedresources-:id-GET/
 
 ---
 
-Objects
+Download Object Using Signed URL
 
 GET
 
-# signedresources/:id
+# oss/v2/signedresources/{hash}
 
-Download an object using a signed URL.
-If you set the URL to expire after it is used the first time, it will expire when the download is complete.
+Downloads an object using an OSS signed URL.
+
+**Note:** The signed URL returned by [Generate Signed OSS URL](http-signedresources--id-GET.md) contains the `hash` URI parameter.
 
 ## [Resource Information](#resource-information)
 
-| Method and URI | GET https://developer.api.autodesk.com/oss/v2/signedresources/:id |
+| Method and URI | GET https://developer.api.autodesk.com/oss/v2/signedresources/{hash} |
 | --- | --- |
-| Authentication Context | *none* |
+| Authentication Context | App only |
+| Required OAuth Scopes | `data:read` |
 | Data Format | JSON |
 
 ### Request
 
 ## [Headers](#headers)
 
-| Range   byte range | A range of bytes to download from the specified object. |
+| Authorization*   string | Must be `Bearer <token>`, where `<token>` is a two-legged access token obtained via a [Client Credentials Grant flow](../../oauth/how-to-docs/get-2-legged-token.md). |
 | --- | --- |
-| If-None-Match   string | The value of this header is compared to the ETAG of the object. If they match, the body will not be included in the response. Only the object information will be included. |
-| If-Modified-Since   HTTP date | If the requested object has not been modified since the time specified in this field, an entity will not be returned from the server; instead, a 304 (not modified) response will be returned without any message-body. |
-| Accept-Encoding   string | When gzip is specified, a gzip compressed stream of the object’s bytes will be returned in the response. Cannot use “Accept-Encoding:gzip” with Range header containing an end byte range. End byte range will not be honored if “Accept-Encoding: gzip” header is used. |
-
-### Request
-
-## [URI Parameters](#uri-parameters)
-
-| id*   string | ID of signed resource |
-| --- | --- |
+| Range   string | The byte range to download, specified in the form `bytes=<START_BYTE>-<END_BYTE>`. |
+| If-None-Match   string | The last known `sha1` value of the object. OSS returns the requested data only if the `If-None-Match` header differs from the `sha1` value of the object on OSS, which indicates that the object on OSS is newer. If not, it returns a 304 “Not Modified” HTTP status. |
+| If-Modified-Since   string | A timestamp in the HTTP date format (Mon, DD Month YYYY HH:MM:SS GMT). The requested data is returned only if the object has been modified since the specified timestamp. If not, a 304 (Not Modified) HTTP status is returned. |
+| Accept-Encoding   string | The compression format you prefer to receive the data. Possible values are: <br>`gzip` - Use the gzip format<br>**Note:** You cannot use `Accept-Encoding:gzip` with a Range header containing an end byte range. OSS will not honor the End byte range if `Accept-Encoding: gzip` header is used. |
 
 * Required
 
 ### Request
 
+## [URI Parameters](#uri-parameters)
+
+| hash   string | The ID component of the signed URL. <br>**Note:** The signed URL returned by [Generate Signed OSS URL](http-signedresources--id-GET.md) contains `hash` as a URI parameter. |
+| --- | --- |
+
+### Request
+
 ## [Query String Parameters](#query-string-parameters)
 
-| region   enum | The region where the bucket resides   Acceptable values: `US`, `EMEA` Default: `US` |
+| region   enum:string | Specifies where the bucket containing the object is stored. Possible values are: <br>`US` - (Default) Data center for the US region.`EMEA` - Data center for the European Union, Middle East, and Africa.`AUS` - Data center for Australia.`CAN` - Data center for the Canada region.`DEU` - Data center for the Germany region.`IND` - Data center for the India region.`JPN` - Data center for the Japan region.`GBR` - Data center for the United Kingdom region. |
 | --- | --- |
+| response-content-disposition   string | The value of the Content-Disposition header you want to receive when you download the object using the signed URL. If you do not specify a value, the Content-Disposition header defaults to the value stored with OSS. |
+| response-content-type   string | The value of the Content-Type header you want to receive when you download the object using the signed URL. If you do not specify a value, the Content-Type header defaults to the value stored with OSS. |
 
 ### Response
 
 ## [HTTP Status Code Summary](#http-status-code-summary)
 
-| 200   OK | Successful operation |
+| 200   OK | The object content was successfully downloaded. |
 | --- | --- |
-| 400   BAD REQUEST | The request could not be understood by the server due to malformed syntax or missing request headers. The client SHOULD NOT repeat the request without modifications. The response body may give an indication of what is wrong with the request. |
-| 401   UNAUTHORIZED | The supplied authorization header was not valid or the supplied token scope was not acceptable. Verify authentication and try again. |
-| 403   FORBIDDEN | The authorization was successfully validated but permission is not granted. Don’t try again unless permission is resolved first. |
-| 404   NOT FOUND | The specified resource does not exist. |
-| 412   PRECONDITION FAILED |  |
-| 500   INTERNAL SERVER ERROR | Internal failure while processing the request, reason depends on error. |
+| 206 | Partial content of the object was returned as requested. |
+| 400   Bad Request | OSS was unable to process the request. The syntax of the request is malformed or the request is missing a required header. Do not repeat the request without fixing the issue. The response body may indicate what is wrong with the request |
+| 401   Unauthorized | The supplied authorization header was not valid or the supplied token scope was not acceptable. Verify authentication and try again. |
+| 403   Forbidden | The request was successfully validated but lacking the required permissions. Verify your credentials and permissions before you send this request again. |
+| 404   Not Found | The requested resource could not be found. Verify the IDs of the resources you requested before you send this request again. |
+| 416 | The requested range is not valid for this object. |
+| 500   Internal Server Error | An unexpected error occurred on the server, preventing it from completing your request. Please try again later. If the issue persists, contact the support team for assistance. |
 
 ### Response
 
 ## [Body Structure (200)](#body-structure-200)
 
-Raw bytes
+Response for 200 has no body.
+
+### Response
+
+## [Body Structure (206)](#body-structure-206)
+
+Response for 206 has no body.
 
 ## [Example](#example)
 

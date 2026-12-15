@@ -16,7 +16,7 @@ Derive from this class and use it to allow viewer to go full screen.
 
 ### Parameters
 
-| viewer*   [Autodesk.Viewing.Viewer3D](Viewing-Viewer3D.md) | Viewer instance. |
+| viewer*   [Viewer3D](Viewing-Viewer3D.md) | Viewer instance. |
 | --- | --- |
 
 * Required

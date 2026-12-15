@@ -8,7 +8,7 @@ Queries
 
 # hubs
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves all hubs that match the specified criteria.
 

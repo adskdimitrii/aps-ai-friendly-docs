@@ -8,7 +8,7 @@ Objects
 
 # BinaryData
 
-[](#)
+[](https://graphql.org/)
 
 Represents binary geometry data.
 

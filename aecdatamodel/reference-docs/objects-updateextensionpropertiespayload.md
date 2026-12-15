@@ -8,7 +8,7 @@ Objects
 
 # UpdateExtensionPropertiesPayload
 
-[](#)
+[](https://graphql.org/)
 
 Payload for updating extension properties on elements.
 

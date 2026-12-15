@@ -8,7 +8,7 @@ Objects
 
 # Projects
 
-[](#)
+[](https://graphql.org/)
 
 Contains a list of projects returned in response to a query.
 

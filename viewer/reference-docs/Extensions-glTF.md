@@ -14,22 +14,7 @@ The glTF extension lets you view glTF 2.0 models in the Viewer. This extension l
 
 The extension id is: ‘Autodesk.glTF’
 
-## [new glTF(viewer, options)](#new-gltf-viewer-options)
-
-Autodesk.glTFExtension constructor
-
-### Parameters
-
-Expand all
-
-| viewer*   [Autodesk.Viewing.Viewer3D](Viewing-Viewer3D.md) | Viewer instance. |
-| --- | --- |
-| options   Object | Options for the glTFExtension |
-| someOption   boolean | This is how options should be documented |
-
-* Required
-
-### Examples
+## [Examples](#examples)
 
 ```
  // Use this viewer option to load the glTF extension
@@ -45,26 +30,24 @@ Expand all
 
 # Methods
 
-## [activate(mode)](#activate-mode)
-
 Override the activate method to enable the functionality of the extension.
 
-### Parameters
+## [Parameters](#parameters)
 
 | mode | An optional mode that indicates a different way the extension can function. |
 | --- | --- |
 
-### Returns
+## [Returns](#returns)
 
 | type | description |
 | --- | --- |
 | boolean | True if the extension activation was successful. |
 
-## [deactivate()](#deactivate)
+### deactivate()
 
 Override the deactivate method to disable the functionality of the extension.
 
-### Returns
+## [Returns](#id1)
 
 | type | description |
 | --- | --- |

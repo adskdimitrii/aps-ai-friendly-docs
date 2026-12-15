@@ -8,7 +8,7 @@ Queries
 
 # elementsByFolder
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves elements from given folder, using additional RSQL filters if provided.
 

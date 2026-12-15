@@ -118,7 +118,7 @@ Viewer error: wrong or forbidden usage of the viewer
 
 ## [WEBGL_LOST_CONTEXT](#webgl-lost-context)
 
-WebGL error while loading a model, typically due to IE11 limitations
+WebGL context lost while loading or rendering a model
 
 | type |
 | --- |

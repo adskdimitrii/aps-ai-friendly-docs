@@ -8,7 +8,7 @@ Objects
 
 # Point
 
-[](#)
+[](https://graphql.org/)
 
 Represents a point in 3D space.
 

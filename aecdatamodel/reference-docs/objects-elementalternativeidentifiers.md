@@ -8,7 +8,7 @@ Objects
 
 # ElementAlternativeIdentifiers
 
-[](#)
+[](https://graphql.org/)
 
 Contains alternative identifiers for an element
 

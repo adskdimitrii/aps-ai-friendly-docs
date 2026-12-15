@@ -12,9 +12,7 @@ Adds a toolbar button that opens a Panel displaying all models and views availab
 
 The extension id is: `Autodesk.DocumentBrowser`
 
-## [new DocumentBrowser()](#new-documentbrowser)
-
-### Examples
+## [Examples](#examples)
 
 ```
 viewer.loadExtension('Autodesk.DocumentBrowser')
@@ -25,21 +23,19 @@ viewer.loadExtension('Autodesk.DocumentBrowser')
 
 # Methods
 
-## [loadNextModel(viewerConfig, loadOptions)](#loadnextmodel-viewerconfig-loadoptions)
-
 Unloads the current model and then loads the next model in the Document. It may reload the same model if the Document contains only 1 model.
 
-### Parameters
+## [Parameters](#parameters)
 
 | viewerConfig   object |  |
 | --- | --- |
 | loadOptions   object |  |
 
-## [loadPrevModel(viewerConfig, loadOptions)](#loadprevmodel-viewerconfig-loadoptions)
+### loadPrevModel(viewerConfig, loadOptions)
 
 Unloads the current model and then loads the previous model in the Document. It may reload the same model if the Document contains only 1 model.
 
-### Parameters
+## [Parameters](#id1)
 
 | viewerConfig   object |  |
 | --- | --- |

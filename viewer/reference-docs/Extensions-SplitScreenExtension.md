@@ -8,8 +8,6 @@ Autodesk.Viewing.Extensions
 
 # SplitScreenExtension
 
-## [new SplitScreenExtension(viewer, options)](#new-splitscreenextension-viewer-options)
-
 This extension subdivides the LMV canvas into between 2 and 4 (inclusive) separate subcanvases.
 
 The extension id is: `Autodesk.SplitScreen`
@@ -27,18 +25,7 @@ Limitations: Most core features of LMV keep working (2D/3D render, mouse-over, s
 - GroundReflection in SplitScreen is not supported yet.
 - We currently use only a single background for both. This is hardly noticeable for discreet backgrounds like the AEC default or fixed colors, but may disturb when using more detailed environments.
 
-### Parameters
-
-Expand all
-
-| viewer*   [Viewer3D](Viewing-Viewer3D.md) | Viewer instance |
-| --- | --- |
-| options   object |  |
-| viewports   Array.<?Autodesk.Viewing.Extensions.SplitScreenExtension~modelFilterFunction> | Filter functions that returns true for models to be rendered for the viewport at that index. Falsy values render everything. |
-
-* Required
-
-### Examples
+## [Examples](#examples)
 
 ```
 var options = {

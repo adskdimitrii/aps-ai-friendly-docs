@@ -65,7 +65,7 @@ Converts viewer coordinates (obtained with something like `viewer.clientToWorld(
 
 ### Parameters
 
-| lmvPoint*   THREE.Vector3 | 3D point in the scene |
+| lmvPoint*   [Autodesk.Viewing.Math.Vector3](Math-Vector3.md) | 3D point in the scene |
 | --- | --- |
 
 * Required
@@ -74,7 +74,7 @@ Converts viewer coordinates (obtained with something like `viewer.clientToWorld(
 
 | type | description |
 | --- | --- |
-| THREE.Vector3 | GPS coordinate in WGS-84 format: { x: Longitude, y: Latitude, z: Height } |
+| [Autodesk.Viewing.Math.Vector3](Math-Vector3.md) | GPS coordinate in WGS-84 format: { x: Longitude, y: Latitude, z: Height } |
 
 ## [lonLatToLmv(lonLat)](#lonlattolmv-lonlat)
 
@@ -82,7 +82,7 @@ Converts coordinates from { x: Longitude, y: Latitude, z: Height (meters) } in W
 
 ### Parameters
 
-| lonLat*   THREE.Vector3 | GPS coordinate in WGS-84 format: { x: Longitude, y: Latitude, z: Height } |
+| lonLat*   [Autodesk.Viewing.Math.Vector3](Math-Vector3.md) | GPS coordinate in WGS-84 format: { x: Longitude, y: Latitude, z: Height } |
 | --- | --- |
 
 * Required
@@ -91,7 +91,7 @@ Converts coordinates from { x: Longitude, y: Latitude, z: Height (meters) } in W
 
 | type | description |
 | --- | --- |
-| THREE.Vector3 | 3D point in the scene |
+| [Autodesk.Viewing.Math.Vector3](Math-Vector3.md) | 3D point in the scene |
 
 ## [openGoogleMaps(pointLL84)](#opengooglemaps-pointll84)
 
@@ -99,7 +99,7 @@ Returns a Google Maps URL with a PIN on the specified GPS location. When no argu
 
 ### Parameters
 
-| pointLL84   THREE.Vector3 | GPS location in WGS-84 format: { x: Longitude, y: Latitude }. Height is ignored. |
+| pointLL84   [Autodesk.Viewing.Math.Vector3](Math-Vector3.md) | GPS location in WGS-84 format: { x: Longitude, y: Latitude }. Height is ignored. |
 | --- | --- |
 
 ## [getCurrentPositionLmv()](#getcurrentpositionlmv)
@@ -110,4 +110,4 @@ Returns a Promise that resolves with a position in Viewer-space coordinates base
 
 | type | description |
 | --- | --- |
-| Promise | that resolves with a THREE.Vector3 containing Viewer-space coordinates. It rejects if device’s real world GPS position is not available. |
+| Promise | that resolves with a Autodesk.Viewing.Math.Vector3 containing Viewer-space coordinates. It rejects if device’s real world GPS position is not available. |

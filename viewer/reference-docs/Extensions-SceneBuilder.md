@@ -1,4 +1,4 @@
-# SceneBuilder
+# SceneBuilder (Deprecated)
 
 Source: https://aps.autodesk.com/en/docs/viewer/v7/reference/Extensions/SceneBuilder/
 
@@ -6,7 +6,9 @@ Source: https://aps.autodesk.com/en/docs/viewer/v7/reference/Extensions/SceneBui
 
 Autodesk.Viewing.Extensions
 
-# SceneBuilder
+# SceneBuilder (Deprecated)
+
+**Deprecated.** This extension is deprecated and will be removed in a future release. Use Scene API instead.
 
 Scene Builder extension provides an API for building scenes without loading them from a URL.
 
@@ -21,7 +23,7 @@ Expand all
 | viewer*   [Autodesk.Viewing.Viewer3D](Viewing-Viewer3D.md) | The viewer instance loading the extension |
 | --- | --- |
 | options   object | Default options used when calling addNewModel |
-| conserveMemory   boolean | Set to true to turn on memory conservation mode. In this mode [addMesh()]`Autodesk.Viewing.Extensions.SceneBuilder#addMesh <#fixMe/>`_ is not available because a single mesh is shared among all of the fragments in the model. |
+| conserveMemory   boolean | Set to true to turn on memory conservation mode. In this mode [addMesh()](Extensions-ModelBuilder.md#addMesh/) is not available because a single mesh is shared among all of the fragments in the model. |
 
 * Required
 
@@ -48,7 +50,7 @@ Extension interface method - loads the extension
 
 ## [unload()](#unload)
 
-Extension interface method - unloads the extension Method [Autodesk.Viewing.Extensions.SceneBuilder#addNewModel](Extensions-SceneBuilder.md#addNewModel/) will fail if the extension is unloaded.
+Extension interface method - unloads the extension Method [SceneBuilder#addNewModel](Extensions-SceneBuilder.md#addNewModel/) will fail if the extension is unloaded.
 
 ## [addNewModel(options)](#addnewmodel-options)
 
@@ -60,7 +62,7 @@ Expand all
 
 | options   object | Options combined with the options used when the extension is loaded with loadExtension(). The combined options are put in the loadOptions property in the object returned by model.getData(). |
 | --- | --- |
-| conserveMemory   boolean | Set to true to turn on memory conservation mode. In this mode [addMesh()]`Autodesk.Viewing.Extensions.SceneBuilder#addMesh <#fixMe/>`_ is not available because a single mesh is shared among all of the fragments in the model. |
+| conserveMemory   boolean | Set to true to turn on memory conservation mode. In this mode [addMesh()](Extensions-ModelBuilder.md#addMesh/) is not available because a single mesh is shared among all of the fragments in the model. |
 | createWireframe   boolean | Set to true to turn on edge generation for geometry. |
 
 ### Returns

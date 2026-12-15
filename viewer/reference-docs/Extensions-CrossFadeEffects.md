@@ -1,4 +1,4 @@
-# CrossFadeEffects
+# CrossFadeEffects (Deprecated)
 
 Source: https://aps.autodesk.com/en/docs/viewer/v7/reference/Extensions/CrossFadeEffects/
 
@@ -6,7 +6,9 @@ Source: https://aps.autodesk.com/en/docs/viewer/v7/reference/Extensions/CrossFad
 
 Autodesk.Viewing.Extensions
 
-# CrossFadeEffects
+# CrossFadeEffects (Deprecated)
+
+**Deprecated.** This extension is deprecated and will be removed in a future release.
 
 CrossFadeEffects extension provides API for implementing smooth fading effects in LMV, e.g.
 
@@ -20,9 +22,7 @@ Note:
 - Note that CrossFadeEffects require 2 extra RenderTargets. So, they should only be used for optional effects that can be skipped on weak devices.
 - CrossFade effects can only be used for one purpose at a time. When using them for a new feature, you have to make sure that they don’t conflict with existing features.
 
-## [new CrossFadeEffects()](#new-crossfadeeffects)
-
-### Examples
+## [Examples](#examples)
 
 ```
 viewer.loadExtension('Autodesk.CrossFadeEffects')
@@ -33,15 +33,9 @@ viewer.loadExtension('Autodesk.CrossFadeEffects')
 
 # Methods
 
-## [load()](#load)
-
 Enables cross frade effects.
 
-## [unload()](#unload)
-
 Disables cross frade effects.
-
-## [acquireControl(clientId, onClientChanged)](#acquirecontrol-clientid-onclientchanged)
 
 Fading targets may be used by different clients for different purposes. That’s okay as long as it does not happen concurrently.
 
@@ -51,7 +45,7 @@ If you start an effect using this extension, always call this function to notify
 
 Example: If start a fading effect while the ghost floors of the LevelsExtension are fading out, the LevelsExtension will be notified to skip the fade-out anim to avoid conflicts.
 
-### Parameters
+## [Parameters](#parameters)
 
 | clientId*   string | Some identifier unique for the code component using the effect, e.g. the name of an extension. |
 | --- | --- |
@@ -59,11 +53,11 @@ Example: If start a fading effect while the ghost floors of the LevelsExtension 
 
 * Required
 
-## [setModelTargetIndex(modelId, targetIndex)](#setmodeltargetindex-modelid-targetindex)
+### setModelTargetIndex(modelId, targetIndex)
 
 Only allowed if modelCrossFade is enabled. Determines to which target a RenderModel will be rendered.
 
-### Parameters
+## [Parameters](#id1)
 
 | modelId*   number | The model id |
 | --- | --- |
@@ -71,22 +65,22 @@ Only allowed if modelCrossFade is enabled. Determines to which target a RenderMo
 
 * Required
 
-## [setModelTargetIndexForAll(index)](#setmodeltargetindexforall-index)
+### setModelTargetIndexForAll(index)
 
 Only allowed if modelCrossFade is enabled. Determines to which target a RenderModel will be rendered.
 
-### Parameters
+## [Parameters](#id2)
 
 | index*   undefined, 0, 1 | index of the crossFade target or undefined (default) to use default color buffer |
 | --- | --- |
 
 * Required
 
-## [setCrossFadeOpacity(targetIndex, opacity)](#setcrossfadeopacity-targetindex-opacity)
+### setCrossFadeOpacity(targetIndex, opacity)
 
 Only allowed if modelCrossFade is enabled. Assigns a blending opacity to a cross-fading extra target.
 
-### Parameters
+## [Parameters](#id3)
 
 | targetIndex*   number | must be >0 |
 | --- | --- |
@@ -94,22 +88,22 @@ Only allowed if modelCrossFade is enabled. Assigns a blending opacity to a cross
 
 * Required
 
-## [setCrossFadeEnabled(enable)](#setcrossfadeenabled-enable)
+### setCrossFadeEnabled(enable)
 
 Enable/Disable model cross-fading. Must be enabled in order to render models to different render targets for cross-fading effects (see below). If no cross-fading effects are used, it should be disabled to save GPU memory and performance.
 
-### Parameters
+## [Parameters](#id4)
 
 | enable*   boolean | Whether to enable(true) or disable(false) cross fade effects. |
 | --- | --- |
 
 * Required
 
-## [fadeTarget(targetIndex, startOpacity, endOpacity, duration, onFinished)](#fadetarget-targetindex-startopacity-endopacity-duration-onfinished)
+### fadeTarget(targetIndex, startOpacity, endOpacity, duration, onFinished)
 
 Runs a fading-animation on a cross-fading target.
 
-### Parameters
+## [Parameters](#id5)
 
 | targetIndex*   number | see setModelTargetIndex() |
 | --- | --- |
@@ -120,17 +114,17 @@ Runs a fading-animation on a cross-fading target.
 
 * Required
 
-### Returns
+## [Returns](#returns)
 
 | type | description |
 | --- | --- |
 | object | AnimControl instance |
 
-## [fadeToViewerState(applyState, duration)](#fadetoviewerstate-applystate-duration)
+### fadeToViewerState(applyState, duration)
 
 Runs a static image fade between the current view and a modified view. (e.g. with changed model/fragment visiblity, ghosting etc.) The modified view is specified via function applyState.
 
-### Parameters
+## [Parameters](#id6)
 
 | applyState*   function | applied after rendering the fading start image. |
 | --- | --- |

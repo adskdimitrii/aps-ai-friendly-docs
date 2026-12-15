@@ -6,7 +6,7 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=act
 
 # Activities Data Set Verb Descriptions: Assets
 
-The Activities data set is more complex than the average ACC Data Schema data set due to the variable nature of payloads associated with the various "Activity Verbs" which define the particular activity
+The Activities data set is more complex than the average Forma Data Schema data set due to the variable nature of payloads associated with the various "Activity Verbs" which define the particular activity
 taken in the system. For the Activities schema, there are several tables defined (one for each service) and for each of these table definitions, there are common columns
 and then many unique columns based on the particular service. The common columns included for all tables are:
 

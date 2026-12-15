@@ -8,7 +8,7 @@ Objects
 
 # ReferenceProperties
 
-[](#)
+[](https://graphql.org/)
 
 Reference properties.
 

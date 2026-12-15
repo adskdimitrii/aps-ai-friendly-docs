@@ -95,7 +95,7 @@ Successfully get the details of an AppBundle’s version.
 
 ```
 curl -v 'https://developer.api.autodesk.com/da/us-east/v3/appbundles/:id/versions/:version' \
-  -H 'Authorization: Bearer AuIPTf4KYLTYGVnOHQ0cuolwCW2a'
+  -H 'Authorization: Bearer <YOUR_ACCESS_TOKEN>'
 
 ```
 

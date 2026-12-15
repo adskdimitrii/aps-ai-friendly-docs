@@ -6,7 +6,7 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=rfi
 
 # rfis Schema Description
 
-**Documentation Updated:** 2025-01-29  
+**Documentation Updated:** 2026-11-05  
 
 - [acc_attachments](#acc_attachments)
 - [attachments](#attachments)
@@ -208,6 +208,9 @@ The responses associated with the RFIs.
 | 11 | updated_at | timestamp: SQL |  | The last time the response attributes were updated |
 | 12 | deleted_at | timestamp: SQL |  | The timestamp of the date and time the response was deleted This is only relevant for deleted responses. |
 | 13 | state | enum: string | Possible Values: submitted draft | The response state |
+| 14 | on_behalf_entity_id | string |  | Id of the entity of the user assignee |
+| 15 | on_behalf_entity_type | string |  | Type of the entity of the user assignee |
+| 16 | reviewer_type | string |  | Type of the reviewer. e.g. required, optional |
 
 ## rfi_reviewers
 
@@ -288,5 +291,8 @@ Information about all the BIM 360 RFIs (requests for information) in a project, 
 | 32 | rfi_type | string: UUID |  | The type of the RFI |
 | 33 | bridged_source | boolean |  | Is the RFI was a source of a bridge action |
 | 34 | bridged_target | boolean |  | Is the RFI was a target of a bridge action |
+| 35 | manager_type | string |  | Type of manager ID: user, role or company |
+| 36 | construction_manager_id | string |  | ID for the construction manager |
+| 37 | construction_manager_type | string |  | Type of the construction manager |
 
 © Copyright 2026 Autodesk Inc. | [Autodesk Forma](https://construction.autodesk.com/) | [About Autodesk](https://www.autodesk.com/company)

@@ -12,9 +12,7 @@ Provides the ability of rendering the model in wireframe mode. The method implem
 
 The extension id is: `Autodesk.Viewing.Wireframes`
 
-## [new WireframesExtension()](#new-wireframesextension)
-
-### Examples
+## [Examples](#examples)
 
 ```
 viewer.loadExtension('Autodesk.Viewing.Wireframes')
@@ -25,63 +23,57 @@ viewer.loadExtension('Autodesk.Viewing.Wireframes')
 
 # Methods
 
-## [activate()](#activate)
-
 Enters wireframe mode.
-
-## [deactivate()](#deactivate)
 
 Exits wireframe mode.
 
-## [showSolidMaterial(show)](#showsolidmaterial-show)
-
 Whether to replace the standard materials with a solid one, or not.
 
-### Parameters
+## [Parameters](#parameters)
 
 | show*   boolean |  |
 | --- | --- |
 
 * Required
 
-## [showLines(show)](#showlines-show)
+### showLines(show)
 
 Whether to render line edges or not.
 
-### Parameters
+## [Parameters](#id1)
 
 | show*   boolean |  |
 | --- | --- |
 
 * Required
 
-## [setSolidMaterial(material)](#setsolidmaterial-material)
+### setSolidMaterial(material)
 
 Replaces the solid material.
 
-### Parameters
+## [Parameters](#id2)
 
-| material*   THREE.Material |  |
+| material*   [StandardMaterial](Scene-StandardMaterial.md), [UnlitMaterial](Scene-UnlitMaterial.md) |  |
 | --- | --- |
 
 * Required
 
-## [setLinesMaterial(material)](#setlinesmaterial-material)
+### setLinesMaterial(material)
 
 Replaces the line material.
 
-### Parameters
+## [Parameters](#id3)
 
-| material*   THREE.Material |  |
+| material*   [LineMaterial](Scene-LineMaterial.md) |  |
 | --- | --- |
 
 * Required
 
-## [setLightPreset(name)](#setlightpreset-name)
+### setLightPreset(name)
 
 Specifies the light preset to use when wireframe mode is activated.
 
-### Parameters
+## [Parameters](#id4)
 
 | name*   string | the name of the light preset |
 | --- | --- |

@@ -8,7 +8,7 @@ Queries
 
 # elementGroupExtractionStatusAtTip
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves the extraction status of the given elementGroup for the latest version.
 

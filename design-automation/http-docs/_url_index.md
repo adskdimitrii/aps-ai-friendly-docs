@@ -35,6 +35,7 @@ Config source: https://developer.doc.config.autodesk.com/bPlouYTd/design-automat
 - https://aps.autodesk.com/en/docs/design-automation/v3/reference/http/forgeapps-id-GET/
 - https://aps.autodesk.com/en/docs/design-automation/v3/reference/http/forgeapps-id-PATCH/
 - https://aps.autodesk.com/en/docs/design-automation/v3/reference/http/health-engine-GET/
+- https://aps.autodesk.com/en/docs/design-automation/v3/reference/http/health-engine-stats-GET/
 - https://aps.autodesk.com/en/docs/design-automation/v3/reference/http/servicelimits-owner-GET/
 - https://aps.autodesk.com/en/docs/design-automation/v3/reference/http/servicelimits-owner-PUT/
 - https://aps.autodesk.com/en/docs/design-automation/v3/reference/http/shares-GET/

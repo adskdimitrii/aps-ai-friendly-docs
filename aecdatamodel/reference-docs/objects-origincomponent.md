@@ -8,7 +8,7 @@ Objects
 
 # OriginComponent
 
-[](#)
+[](https://graphql.org/)
 
 Represents the Origin Component which contains the origin point of the element.
 

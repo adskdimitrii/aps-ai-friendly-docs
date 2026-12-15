@@ -8,7 +8,7 @@ Objects
 
 # ElementGroupVersionHistory
 
-[](#)
+[](https://graphql.org/)
 
 Information related to versions of an elementGroup.
 

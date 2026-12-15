@@ -81,3 +81,24 @@ Show More
 **Notes:**
 
 - Jot down the `id` in the response. This is the id that identifies your WorkItem. You will use this id in [Task 6](3dsmax-task6-download-results.md).
+
+## [Additional notes](#additional-notes)
+
+`(Beta)` Priority Pass is coming soon for 3ds Max during the public beta. Until then, a `P1` request for 3ds Max is rejected with an error. To check whether it is available, call [GET engines/:id](../http-docs/http-engines-id-GET.md) and look for `"priorityPass": true`.
+
+The optional WorkItem attribute `priority` places a WorkItem in a priority queue. Priority affects the position of the WorkItem in the queue; it is not a commitment on queue time, processing time or completion time. During the beta, each client ID can have one `P1` WorkItem. A second `P1` request is rejected with an error that includes the reason.
+
+**Process a priority WorkItem**
+
+To use a priority queue, add `"priority": "P1"` to the WorkItem payload. Supported values are `P1` and `P3`, case-insensitive. `P3` is equivalent to leaving it out.
+
+```
+{
+  "activityId": "<YOUR_NICKNAME>.ExecuteMaxscript+tutorial",
+  "arguments": { ... },
+  "priority": "P1"
+}
+
+```
+
+For when to use Priority Pass, the beta limits and the beta terms, see [High Memory, GPU and Priority Pass (Beta)](https://aps.autodesk.com/en/docs/design-automation/v3/developers_guide/beta-compute-options/). Send feedback and questions about the beta at [feedback.autodesk.com/flexiblecompute](https://feedback.autodesk.com/flexiblecompute).

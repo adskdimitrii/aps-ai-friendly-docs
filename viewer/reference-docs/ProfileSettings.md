@@ -10,7 +10,7 @@ Autodesk.Viewing
 
 ProfileSettings are used to set the viewer’s profile.
 
-To generate a profile from the supplied profile settings, please reference [Autodesk.Viewing.Profile](Viewing-Profile.md). To set the viewer’s profile, use [viewer.setProfile(profile)](Viewing-Viewer3D.md#setProfile/).
+To generate a profile from the supplied profile settings, please reference [Profile](Viewing-Profile.md). To set the viewer’s profile, use [viewer.setProfile(profile)](Viewing-Viewer3D.md#setProfile/).
 
 # Properties
 
@@ -21,7 +21,7 @@ To generate a profile from the supplied profile settings, please reference [Auto
 
 ## [Default](#default)
 
-Default profile settings. It uses the preferences described in [Autodesk.Viewing.DefaultSettings](https://aps.autodesk.com/en/docs/viewer/v7/reference/Viewing/#DefaultSettings/). The following preferences will be persisted: alwaysUsePivot, zoomTowardsPivot, reverseHorizontalLookDirection, reverseVerticalLookDirection, orbitPastWorldPoles, clickToSetCOI, ghosting, optimizeNavigation, ambientShadows, antialiasing, groundShadows, groundReflections, bimWalkToolPopup, swapBlackAndWhite, openPropertiesOnSelect, reverseMouseZoomDir, leftHandedMouseSetup, wheelSetsPivot
+Default profile settings. It uses the preferences described in [DefaultSettings](https://aps.autodesk.com/en/docs/viewer/v7/reference/Viewing/#DefaultSettings/). The following preferences will be persisted: alwaysUsePivot, zoomTowardsPivot, reverseHorizontalLookDirection, reverseVerticalLookDirection, orbitPastWorldPoles, clickToSetCOI, ghosting, optimizeNavigation, ambientShadows, antialiasing, groundShadows, groundReflections, bimWalkToolPopup, swapBlackAndWhite, openPropertiesOnSelect, reverseMouseZoomDir, leftHandedMouseSetup, wheelSetsPivot
 
 | type |
 | --- |
@@ -29,7 +29,7 @@ Default profile settings. It uses the preferences described in [Autodesk.Viewing
 
 ## [AEC](#aec)
 
-AEC profile settings. It inherits the settings from [Autodesk.Viewing.ProfileSettings.Default](ProfileSettings.md#Default/). The following preferences differ from the Default settings: { edgeRendering: true, // on desktop, false on mobile. lightPreset: ‘Boardwalk’, envMapBackground: true }
+AEC profile settings. It inherits the settings from [ProfileSettings.Default](ProfileSettings.md#Default/). The following preferences differ from the Default settings: { edgeRendering: true, // on desktop, false on mobile. lightPreset: ‘Boardwalk’, envMapBackground: true }
 
 | type |
 | --- |
@@ -37,7 +37,7 @@ AEC profile settings. It inherits the settings from [Autodesk.Viewing.ProfileSet
 
 ## [Fluent](#fluent)
 
-Design Collaboration profile settings. Inherits the settings from [Autodesk.Viewing.ProfileSettings.AEC](ProfileSettings.md#AEC/). The following preferences differ from the AEC settings: { reverseMouseZoomDir: true, wheelSetsPivot: true, alwaysUsePivot: true, enableCustomOrbitToolCursor: false }
+Design Collaboration profile settings. Inherits the settings from [ProfileSettings.AEC](ProfileSettings.md#AEC/). The following preferences differ from the AEC settings: { reverseMouseZoomDir: true, wheelSetsPivot: true, alwaysUsePivot: true, enableCustomOrbitToolCursor: false }
 
 | type |
 | --- |
@@ -45,7 +45,7 @@ Design Collaboration profile settings. Inherits the settings from [Autodesk.View
 
 ## [Navis](#navis)
 
-Navisworks profile settings. Inherits the settings from [Autodesk.Viewing.ProfileSettings.AEC](ProfileSettings.md#AEC/). The following preferences differ from the AEC settings: { bimWalkToolPopup: false, bimWalkNavigatorType: ‘aec’, defaultNavigationTool3D: ‘extractor_defined’ }
+Navisworks profile settings. Inherits the settings from [ProfileSettings.AEC](ProfileSettings.md#AEC/). The following preferences differ from the AEC settings: { bimWalkToolPopup: false, bimWalkNavigatorType: ‘aec’, defaultNavigationTool3D: ‘extractor_defined’ }
 
 | type |
 | --- |

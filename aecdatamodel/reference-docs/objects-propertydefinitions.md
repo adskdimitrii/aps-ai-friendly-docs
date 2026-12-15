@@ -8,7 +8,7 @@ Objects
 
 # PropertyDefinitions
 
-[](#)
+[](https://graphql.org/)
 
 List of property definitions.
 

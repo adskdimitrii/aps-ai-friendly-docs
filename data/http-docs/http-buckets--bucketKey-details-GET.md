@@ -1,30 +1,32 @@
-# buckets/:bucketKey/details
+# oss/v2/buckets/{bucketKey}/details
 
 Source: https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-details-GET/
 
 ---
 
-Buckets
+Get Bucket Details
 
 GET
 
-# buckets/:bucketKey/details
+# oss/v2/buckets/{bucketKey}/details
 
-Return bucket details in JSON format if the caller is the owner of the bucket. A request by any other application will result in a response of 403 Forbidden.
+Retrieves detailed information about the specified bucket.
+
+**Note:** Only the application that owns the bucket can call this operation. All other applications that call this operation will receive a “403 Forbidden” error.
 
 ## [Resource Information](#resource-information)
 
-| Method and URI | GET https://developer.api.autodesk.com/oss/v2/buckets/:bucketKey/details |
+| Method and URI | GET https://developer.api.autodesk.com/oss/v2/buckets/{bucketKey}/details |
 | --- | --- |
-| Authentication Context | app-only |
-| Required OAuth Scopes | `bucket:read` |
+| Authentication Context | App only |
+| Required OAuth Scopes | `bucket:read` `viewables:read` |
 | Data Format | JSON |
 
 ### Request
 
 ## [Headers](#headers)
 
-| Authorization*   string | Must be “Bearer `<token>`”, where `<token>` is obtained via [POST token](../../oauth/http-docs/http-gettoken-POST.md). |
+| Authorization*   string | Must be `Bearer <token>`, where `<token>` is a two-legged access token obtained via a [Client Credentials Grant flow](../../oauth/how-to-docs/get-2-legged-token.md). |
 | --- | --- |
 
 * Required
@@ -33,83 +35,35 @@ Return bucket details in JSON format if the caller is the owner of the bucket. A
 
 ## [URI Parameters](#uri-parameters)
 
-| bucketKey*   string | URL-encoded bucket key for which to get details |
+| bucketKey   string | The unique identifier of the bucket to retrieve details for. |
 | --- | --- |
-
-* Required
 
 ### Response
 
 ## [HTTP Status Code Summary](#http-status-code-summary)
 
-| 200   OK | Get bucket details was successful. |
+| 200   OK | The bucket details were successfully retrieved. |
 | --- | --- |
-| 400   BAD REQUEST | The request could not be understood by the server due to malformed syntax or missing request headers. The client SHOULD NOT repeat the request without modifications. The response body may give an indication of what is wrong with the request. |
-| 401   UNAUTHORIZED | The supplied Authorization header was not valid or the supplied token scope was not acceptable. Verify Authentication and try again. |
-| 403   FORBIDDEN | The Authorization was successfully validated but permission is not granted. Don’t try again unless you solve permissions first. |
-| 404   NOT FOUND | The specified bucket does not exist. |
-| 500   INTERNAL SERVER ERROR | Internal failure while processing the request, reason depends on error. |
+| 400   Bad Request | OSS was unable to process the request. The syntax of the request is malformed or the request is missing a required header. Do not repeat the request without fixing the issue. The response body may indicate what is wrong with the request |
+| 401   Unauthorized | The supplied authorization header was not valid or the supplied token scope was not acceptable. Verify authentication and try again. |
+| 403   Forbidden | The request was successfully validated but lacking the required permissions. Verify your credentials and permissions before you send this request again. |
+| 404   Not Found | The specified `bucketKey` does not exist. |
+| 500   Internal Server Error | An unexpected error occurred on the server, preventing it from completing your request. Please try again later. If the issue persists, contact the support team for assistance. |
 
 ### Response
 
 ## [Body Structure (200)](#body-structure-200)
 
-```
-{
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "type": "object",
-  "properties": {
-    "bucketKey": {
-      "required": true,
-      "type": "string"
-    },
-    "bucketOwner": {
-      "required": true,
-      "type": "string"
-    },
-    "createdDate": {
-      "required": true,
-      "type": "integer"
-    },
-    "permissions": {
-      "required": true,
-      "type": "array",
-      "items": {
-        "type": [
-          "object",
-          "null"
-        ],
-        "properties": {
-          "authId": {
-            "required": true,
-            "type": "string"
-          },
-          "access": {
-            "required": true,
-            "type": "string"
-          }
-        }
-      }
-    },
-    "policyKey": {
-      "required": true,
-      "type": "string"
-    }
-  }
-}
+Expand all
 
-```
-
-Show More
-
-| bucketKey   string | Bucket key |
+| bucketKey   string | Bucket key: An ID that uniquely identifies the bucket. |
 | --- | --- |
-| bucketOwner   string | Bucket owner |
-| createdDate   long | Timestamp in epoch time |
-| permissions   array | Representing applications with access granted at create time |
-| authId   string | Application to grant access to |
-| access   enum | Access values: `full`, `read` |
-| policyKey   string | Policy values: `transient`, `temporary`, `persisten` |
+| bucketOwner   string | The Client ID of the application that owns the bucket. |
+| createdDate   string | The time the bucket was created, represented as a Unix timestamp. |
+| permissions   array: object | An array of objects, where each object represents an application that can access the bucket. |
+| authId   string | The Client ID of the application. |
+| access   enum:string | Specifies the level of permission the application has. Regardless of the permission level, an application can only read, modify, or delete objects it has created. Possible values are: <br>`read` - Permission to download objects from the bucket.`write` - Permission to upload and replace objects in the bucket.`full` - Permission to download, upload, replace, and delete objects in the bucket. |
+| policyKey   enum:string | Specifies the retention policy for the objects stored in the bucket. Possible values are: <br>`transient` - Objects are retained for 24 hours.`temporary` - Objects are retained for 30 days.`persistent` - Objects are retained until they are deleted. |
 
 ## [Example 1](#example-1)
 

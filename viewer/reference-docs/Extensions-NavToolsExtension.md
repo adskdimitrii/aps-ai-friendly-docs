@@ -8,21 +8,11 @@ Autodesk.Viewing.Extensions
 
 # NavToolsExtension
 
-## [new NavToolsExtension(viewer, options)](#new-navtoolsextension-viewer-options)
-
 Adds toolbar buttons to Orbit, Pan and Dolly. It also adds camera interaction buttons for Fit to View, Focal Length and Roll
 
 The extension id is: `Autodesk.DefaultTools.NavTools`
 
-### Parameters
-
-| viewer*   [Viewer3D](Viewing-Viewer3D.md) | Viewer instance |
-| --- | --- |
-| options*   object | Configurations for the extension |
-
-* Required
-
-### Examples
+## [Examples](#examples)
 
 ```
 viewer.loadExtension('Autodesk.DefaultTools.NavTools')
@@ -33,39 +23,37 @@ viewer.loadExtension('Autodesk.DefaultTools.NavTools')
 
 # Methods
 
-## [activate(mode)](#activate-mode)
-
 Performs the corresponding button action.
 
-### Parameters
+## [Parameters](#parameters)
 
 | mode*   string | one of the supported modes, see getModes(). |
 | --- | --- |
 
 * Required
 
-## [deactivate()](#deactivate)
+### deactivate()
 
 Deactivates the current mode and activates the default viewer’s navigation tool.
 
-### Returns
+## [Returns](#returns)
 
 | type | description |
 | --- | --- |
 | boolean | true when deactivation is successful. |
 
-## [isActive(mode)](#isactive-mode)
+### isActive(mode)
 
 Checks whether a specific supported mode is currently active.
 
-### Parameters
+## [Parameters](#id1)
 
 | mode*   string | one of the supported modes. |
 | --- | --- |
 
 * Required
 
-### Returns
+## [Returns](#id2)
 
 | type | description |
 | --- | --- |

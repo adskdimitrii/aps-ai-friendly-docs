@@ -8,7 +8,7 @@ Queries
 
 # geometryDataByElements
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves geometry data for given elements.
 

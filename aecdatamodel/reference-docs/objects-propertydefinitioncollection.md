@@ -8,7 +8,7 @@ Objects
 
 # PropertyDefinitionCollection
 
-[](#)
+[](https://graphql.org/)
 
 Data object that represents property definition collection.
 

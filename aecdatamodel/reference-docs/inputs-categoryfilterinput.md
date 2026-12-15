@@ -8,7 +8,7 @@ Inputs
 
 # CategoryFilterInput
 
-[](#)
+[](https://graphql.org/)
 
 Filter input to target element categories
 

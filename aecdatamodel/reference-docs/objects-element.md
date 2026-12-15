@@ -8,7 +8,7 @@ Objects
 
 # Element
 
-[](#)
+[](https://graphql.org/)
 
 Represents an element type.
 

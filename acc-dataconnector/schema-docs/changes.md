@@ -22,12 +22,191 @@ The following describes the columns included for each schema change and the mean
 - **watermark**: watermark number for the change set - this can be used to see the changes that were grouped together in a release  
 *Note: the colors have no meaning other than to to help visually group changes*
 
+## November, 2026
+
+The following changes were made to the ACC Data Schema during the month of November, 2026
+
+| service_group | table | column | change_type | notes | watermark |
+| --- | --- | --- | --- | --- | --- |
+| reviews | reviews | next_action_optional_claimed_by | ADDED | Column added to the reviews table in the schema. | 1793838931 |
+| reviews | reviews | next_action_optional_candidates_companies | ADDED | Column added to the reviews table in the schema. | 1793838931 |
+| reviews | reviews | next_action_optional_candidates_roles | ADDED | Column added to the reviews table in the schema. | 1793838931 |
+| reviews | reviews | next_action_optional_candidates_users | ADDED | Column added to the reviews table in the schema. | 1793838931 |
+| reviews | reviews | next_action_key_claimed_by | ADDED | Column added to the reviews table in the schema. | 1793838931 |
+| reviews | reviews | next_action_key_candidates_companies | ADDED | Column added to the reviews table in the schema. | 1793838931 |
+| reviews | reviews | next_action_key_candidates_roles | ADDED | Column added to the reviews table in the schema. | 1793838931 |
+| reviews | reviews | next_action_key_candidates_users | ADDED | Column added to the reviews table in the schema. | 1793838931 |
+| rfis | rfis | construction_manager_type | ADDED | Column added to the rfis table in the schema. Added new column for construction manager Type | 1793838931 |
+| rfis | rfis | construction_manager_id | ADDED | Column added to the rfis table in the schema. Added new column for construction manager ID | 1793838931 |
+| rfis | rfis | manager_type | ADDED | Column added to the rfis table in the schema. Added new column for manager type | 1793838931 |
+| assets | asset_classification_values |  | ADDED | asset_classification_values table added to the schema. Added new table to track the classification nodes assigned to an Asset | 1793838931 |
+| cost | forecast_adjustments |  | ADDED | forecast_adjustments table added to the schema. Added table for forecast adjustments in cost management | 1793838931 |
+| cost | contracts | company_uid | ADDED | Column added to the contracts table in the schema. Uid of a supplier company managed by BIM 360 Admin | 1793838931 |
+| takeoff | quantity_definitions | classification5_node_id | MODIFIED | Updated documentation: DEPRECATED: use quantity_definition_classifications as replacement. To be removed in v2 | 1793838931 |
+| takeoff | quantity_definitions | classification4_node_id | MODIFIED | Updated documentation: DEPRECATED: use quantity_definition_classifications as replacement. To be removed in v2 | 1793838931 |
+| takeoff | quantity_definitions | classification3_node_id | MODIFIED | Updated documentation: DEPRECATED: use quantity_definition_classifications as replacement. To be removed in v2 | 1793838931 |
+| takeoff | quantity_definitions | classification2_node_id | MODIFIED | Updated documentation: DEPRECATED: use quantity_definition_classifications as replacement. To be removed in v2 | 1793838931 |
+| takeoff | quantity_definitions | classification1_node_id | MODIFIED | Updated documentation: DEPRECATED: use quantity_definition_classifications as replacement. To be removed in v2 | 1793838931 |
+| takeoff | quantity_definition_classifications |  | ADDED | quantity_definition_classifications table added to the schema. Added new table for quantity definition classifications | 1793838931 |
+| estimates | estimation_instances | bid_package_id | ADDED | Column added to the estimation_instances table in the schema. Added new column for bid package id | 1793838931 |
+| estimates | estimation_instances | classification5_node_id | MODIFIED | Updated documentation: DEPRECATED: use estimation_instance_classifications as replacement. To be removed in v2 | 1793838931 |
+| estimates | estimation_instances | classification4_node_id | MODIFIED | Updated documentation: DEPRECATED: use estimation_instance_classifications as replacement. To be removed in v2 | 1793838931 |
+| estimates | estimation_instances | classification3_node_id | MODIFIED | Updated documentation: DEPRECATED: use estimation_instance_classifications as replacement. To be removed in v2 | 1793838931 |
+| estimates | estimation_instances | classification2_node_id | MODIFIED | Updated documentation: DEPRECATED: use estimation_instance_classifications as replacement. To be removed in v2 | 1793838931 |
+| estimates | estimation_instances | classification1_node_id | MODIFIED | Updated documentation: DEPRECATED: use estimation_instance_classifications as replacement. To be removed in v2 | 1793838931 |
+| estimates | estimation_instance_classifications |  | ADDED | estimation_instance_classifications table added to the schema. Added new table for estimation instance classifications | 1793838931 |
+| submittalsacc | compliance_check |  | ADDED | compliance_check table added to the schema. Added new table for compliance check | 1793838931 |
+| schedule | plan_plans | plan_type_id | ADDED | Column added to the plan_plans table in the schema. Added new column for plan type ID. | 1793838931 |
+| schedule | plan_plan_types |  | ADDED | plan_plan_types table added to the schema. Added new table for plan types. | 1793838931 |
+| admin | projects | erp_integration | ADDED | Column added to the projects table in the schema. Added new column for a boolen flag representing ERP integration | 1793838931 |
+| admin | projects | erp_id | ADDED | Column added to the projects table in the schema. Added new column for ERP ID | 1793838931 |
+| admin | projects | description | ADDED | Column added to the projects table in the schema. Added new column for project description | 1793838931 |
+| admin | projects | client_company_id | ADDED | Column added to the projects table in the schema. Added new column for client company ID | 1793838931 |
+
+## October, 2026
+
+The following changes were made to the ACC Data Schema during the month of October, 2026
+
+| service_group | table | column | change_type | notes | watermark |
+| --- | --- | --- | --- | --- | --- |
+|  |
+| cdcschedule | plan_plans | template_id | ADDED | Column added to the plan_plans table in the schema. Added new column to track the ID of the template the plan was created from, NULL if not created from a template | 1791412933 |
+| cdcschedule | plan_plans | plan_owner_type | ADDED | Column added to the plan_plans table in the schema. Added new column for the type of the plan owner | 1791412933 |
+| cdcschedule | plan_plans | plan_owner_id | ADDED | Column added to the plan_plans table in the schema. Added new column for the ID of the plan owner | 1791412933 |
+| cdcschedule | plan_plans | status | ADDED | Column added to the plan_plans table in the schema. Added new column for status of the plan | 1791412933 |
+| cdcschedule | plan_plans | description | ADDED | Column added to the plan_plans table in the schema. Added new column for plan description | 1791412933 |
+| cdcschedule | plan_plan_wbs |  | ADDED | plan_plan_wbs table added to the schema. Added new table to track the WBS items assigned to Workplan plans in ACC Build | 1791412933 |
+| cdcschedule | plan_plan_locations |  | ADDED | plan_plan_locations table added to the schema. Added new table to track the locations assigned to Workplan plans in ACC Build | 1791412933 |
+| classifications | nodes | tree_name | ADDED | Column added to the nodes table in the schema. Added new column for the name of the parent tree | 1791412933 |
+| schedule | plan_plans | template_id | ADDED | Column added to the plan_plans table in the schema. Added new column to track the ID of the template the plan was created from, NULL if not created from a template | 1791412933 |
+| schedule | plan_plans | plan_owner_type | ADDED | Column added to the plan_plans table in the schema. Added new column for the type of the plan owner | 1791412933 |
+| schedule | plan_plans | plan_owner_id | ADDED | Column added to the plan_plans table in the schema. Added new column for the ID of the plan owner | 1791412933 |
+| schedule | plan_plans | status | ADDED | Column added to the plan_plans table in the schema. Added new column for status of the plan | 1791412933 |
+| schedule | plan_plans | description | ADDED | Column added to the plan_plans table in the schema. Added new column for plan description | 1791412933 |
+| schedule | plan_plan_wbs |  | ADDED | plan_plan_wbs table added to the schema. Added new table to track the WBS items assigned to Workplan plans in ACC Build | 1791412933 |
+| schedule | plan_plan_locations |  | ADDED | plan_plan_locations table added to the schema. Added new table to track the locations assigned to Workplan plans in ACC Build | 1791412933 |
+| assets | category_classification_structures |  | ADDED | category_classification_structures table added to the schema. Added new table to track progress values for assets-status mappings | 1791412933 |
+
+## September, 2026
+
+The following changes were made to the ACC Data Schema during the month of September, 2026
+
+| service_group | table | column | change_type | notes | watermark |
+| --- | --- | --- | --- | --- | --- |
+|  |
+| assets | asset_status_completion_tracking | entity_type | ADDED | Column added to the asset_status_completion_tracking table in the schema. MODIFIED: notes change from: [descriptor for value_numeric, provides context on tracked metric] | 1788445092 |
+| classifications | trees |  | ADDED | trees table added to the schema. List of trees on both account and project level | 1788389949 |
+| classifications | structures_project |  | ADDED | structures_project table added to the schema. List of structures on project level | 1788389949 |
+| classifications | structures_account |  | ADDED | structures_account table added to the schema. List of structures on account level | 1788389949 |
+| classifications | nodes_project |  | ADDED | nodes_project table added to the schema. List of nodes used in structures on project level, not linked to account level structures | 1788389949 |
+| classifications | nodes_library_used_in_project |  | ADDED | nodes_library_used_in_project table added to the schema. List of nodes used in structures on project level, linked to account structures | 1788389949 |
+| classifications | nodes_account |  | ADDED | nodes_account table added to the schema. List of nodes used in structures on account level | 1788389949 |
+| classifications | nodes |  | ADDED | nodes table added to the schema. List of trees on both account and project level | 1788389949 |
+| classifications |  |  | ADDED | New service group added to the ACC Data Schema. New schema added for classifications | 1788389949 |
+| cdcsubmittalsacc | task_revision |  | ADDED | task_revision table added to the schema. Historical snapshot of review tasks for a specific item revision | 1788389949 |
+| cdcsubmittalsacc | step_revision |  | ADDED | step_revision table added to the schema. Historical snapshot of review steps for a specific item revision | 1788389949 |
+| submittalsacc | task_revision |  | ADDED | task_revision table added to the schema. Historical snapshot of review tasks for a specific item revision | 1788389949 |
+| submittalsacc | step_revision |  | ADDED | step_revision table added to the schema. Historical snapshot of review steps for a specific item revision | 1788389949 |
+| cost | tracking_item_instances |  | ADDED | tracking_item_instances table added to the schema. Added new table for performance tracking item instances in cost management | 1788389949 |
+| assets | asset_status_completion_tracking |  | ADDED | asset_status_completion_tracking table added to the schema. Progress values for assets-status mappings | 1788389949 |
+| assets | asset_statuses | completion_tracking | ADDED | Column added to the asset_statuses table in the schema. | 1788389949 |
+
+## August, 2026
+
+The following changes were made to the ACC Data Schema during the month of August, 2026
+
+| service_group | table | column | change_type | notes | watermark |
+| --- | --- | --- | --- | --- | --- |
+|  |
+| estimates | settings | forma_classifications | ADDED | Column added to the settings table in the schema. | 1785975038 |
+| estimates | estimation_instances | classification5_node_id | ADDED | Column added to the estimation_instances table in the schema. | 1785975038 |
+| estimates | estimation_instances | classification4_node_id | ADDED | Column added to the estimation_instances table in the schema. | 1785975038 |
+| estimates | estimation_instances | classification3_node_id | ADDED | Column added to the estimation_instances table in the schema. | 1785975038 |
+| estimates | estimation_instances | classification2_node_id | ADDED | Column added to the estimation_instances table in the schema. | 1785975038 |
+| estimates | estimation_instances | classification1_node_id | ADDED | Column added to the estimation_instances table in the schema. | 1785975038 |
+| estimates | estimation_instances | classification2_id | DEPRECATED | DEPRECATED: See previous note | 1785975038 |
+| estimates | estimation_instances | classification1_id | DEPRECATED | DEPRECATED: Projects will be migrating their Takeoff Classifications to Forma Classifications. After a project's classifications are migrated, this field will always be NULL, with the new classification IDs being found in the 'classification1_node_id', etc, fields below. The 'settings.forma_classifications' field indicates whether a project has been migrated. | 1785975038 |
+| takeoff | settings | forma_classifications | ADDED | Column added to the settings table in the schema. | 1785975038 |
+| takeoff | quantity_definitions | classification5_node_id | ADDED | Column added to the quantity_definitions table in the schema. | 1785975038 |
+| takeoff | quantity_definitions | classification4_node_id | ADDED | Column added to the quantity_definitions table in the schema. | 1785975038 |
+| takeoff | quantity_definitions | classification3_node_id | ADDED | Column added to the quantity_definitions table in the schema. | 1785975038 |
+| takeoff | quantity_definitions | classification2_node_id | ADDED | Column added to the quantity_definitions table in the schema. | 1785975038 |
+| takeoff | quantity_definitions | classification1_node_id | ADDED | Column added to the quantity_definitions table in the schema. | 1785975038 |
+| takeoff | quantity_definitions | classification2_id | DEPRECATED | DEPRECATED: See previous note | 1785975038 |
+| takeoff | quantity_definitions | classification1_id | DEPRECATED | DEPRECATED: Projects will be migrating their Takeoff Classifications to Forma Classifications. After a project's classifications are migrated, this field will always be NULL, with the new classification IDs being found in the 'classification1_node_id', etc, fields below. The 'settings.forma_classifications' field indicates whether a project has been migrated. | 1785975038 |
+| rfis | rfi_responses | on_behalf_entity_id | ADDED | Column added to the rfi_responses table in the schema. | 1785975038 |
+| rfis | rfi_responses | reviewer_type | ADDED | Column added to the rfi_responses table in the schema. | 1785975038 |
+| rfis | rfi_responses | on_behalf_entity_type | ADDED | Column added to the rfi_responses table in the schema. | 1785975038 |
+| schedule | plan_gates |  | ADDED | plan_gates table added to the schema. Added new table | 1785975038 |
+| cdcschedule | plan_gates |  | ADDED | plan_gates table added to the schema. Added new table | 1785975038 |
+| schedule | plan_tasks | inspection_code | ADDED | Column added to the plan_tasks table in the schema. | 1785975038 |
+| schedule | plan_tasks | frequency | ADDED | Column added to the plan_tasks table in the schema. | 1785975038 |
+| schedule | plan_tasks | acceptance_criteria | ADDED | Column added to the plan_tasks table in the schema. | 1785975038 |
+| cdcschedule | plan_tasks | inspection_code | ADDED | Column added to the plan_tasks table in the schema. | 1785975038 |
+| cdcschedule | plan_tasks | frequency | ADDED | Column added to the plan_tasks table in the schema. | 1785975038 |
+| cdcschedule | plan_tasks | acceptance_criteria | ADDED | Column added to the plan_tasks table in the schema. | 1785975038 |
+| cost | cost_payment_items | materials_released | ADDED | Column added to the cost_payment_items table in the schema. | 1785975038 |
+| cost | cost_payment_items | materials_retention_percent | ADDED | Column added to the cost_payment_items table in the schema. | 1785975038 |
+| cost | cost_payment_items | previous_materials_billed | ADDED | Column added to the cost_payment_items table in the schema. | 1785975038 |
+| cost | cost_payment_items | materials_billed_unit_price | ADDED | Column added to the cost_payment_items table in the schema. | 1785975038 |
+| cost | cost_payment_items | materials_billed_qty | ADDED | Column added to the cost_payment_items table in the schema. | 1785975038 |
+| cost | cost_payment_items | materials_billed | ADDED | Column added to the cost_payment_items table in the schema. | 1785975038 |
+| cost | cost_payment_items | materials_on_store_released | MODIFIED | MODIFIED: Column description updated. | 1785975038 |
+| cost | cost_payment_items | materials_on_store_retention_percent | MODIFIED | MODIFIED: Column description updated. | 1785975038 |
+| cost | budget_payment_items | materials_released | ADDED | Column added to the budget_payment_items table in the schema. | 1785975038 |
+| cost | budget_payment_items | materials_retention_percent | ADDED | Column added to the budget_payment_items table in the schema. | 1785975038 |
+| cost | budget_payment_items | previous_materials_billed | ADDED | Column added to the budget_payment_items table in the schema. | 1785975038 |
+| cost | budget_payment_items | materials_billed_unit_price | ADDED | Column added to the budget_payment_items table in the schema. | 1785975038 |
+| cost | budget_payment_items | materials_billed_qty | ADDED | Column added to the budget_payment_items table in the schema. | 1785975038 |
+| cost | budget_payment_items | materials_billed | ADDED | Column added to the budget_payment_items table in the schema. | 1785975038 |
+| cost | budget_payment_items | materials_on_store_released | MODIFIED | MODIFIED: Column description updated. | 1785975038 |
+| cost | budget_payment_items | materials_on_store_retention_percent | MODIFIED | MODIFIED: Column description updated. | 1785975038 |
+| cost | budgets | scope | ADDED | Column added to the budgets table in the schema. | 1785975038 |
+
+## July, 2026
+
+The following changes were made to the ACC Data Schema during the month of July, 2026
+
+| service_group | table | column | change_type | notes | watermark |
+| --- | --- | --- | --- | --- | --- |
+|  |
+| reviews | reviews | approved_by | ADDED | Column added to the reviews table in the schema. | 1782929250 |
+| cdcschedule | plan_tasks | required_documentation_provided | ADDED | Column added to the plan_tasks table in the schema. | 1782929250 |
+| cdcschedule | plan_tasks | required_documentation_asked | ADDED | Column added to the plan_tasks table in the schema. | 1782929250 |
+| schedule | plan_tasks | required_documentation_asked | ADDED | Column added to the plan_tasks table in the schema. | 1782929250 |
+| schedule | plan_tasks | required_documentation_provided | ADDED | Column added to the plan_tasks table in the schema. | 1782929250 |
+| cost | contracts | custom_base_values | ADDED | Column added to the contracts table in the schema. | 1782929250 |
+| cost | budgets | custom_base_values | ADDED | Column added to the budgets table in the schema. | 1782929250 |
+
+## June, 2026
+
+The following changes were made to the ACC Data Schema during the month of June, 2026
+
+| service_group | table | column | change_type | notes | watermark |
+| --- | --- | --- | --- | --- | --- |
+|  |
+| cost | cost_payments | total_recoupment_amount | ADDED | Column added to the cost_payments table in the schema. | 1781639000 |
+| cost | cost_payments | total_advance_amount | ADDED | Column added to the cost_payments table in the schema. | 1781639000 |
+| cost | budget_payments | total_recoupment_amount | ADDED | Column added to the budget_payments table in the schema. | 1781639000 |
+| cost | budget_payments | total_advance_amount | ADDED | Column added to the budget_payments table in the schema. | 1781639000 |
+
+## May, 2026
+
+The following changes were made to the ACC Data Schema during the month of May, 2026
+
+| service_group | table | column | change_type | notes | watermark |
+| --- | --- | --- | --- | --- | --- |
+|  |
+| activities | cost_changes | changed_field | ADDED | Column added to the cost_changes table in the schema. | 1778093657 |
+| cost | contract_schedule_of_values |  | ADDED | contract_schedule_of_values table added to the schema. | 1778093657 |
+
 ## March, 2026
 
 The following changes were made to the ACC Data Schema during the month of March, 2026
 
 | service_group | table | column | change_type | notes | watermark |
 | --- | --- | --- | --- | --- | --- |
+|  |
 | cdcschedule | plan_tasks |  | ADDED | plan_tasks table added to the schema. | 1773188741 |
 | cdcschedule | plan_task_comments |  | ADDED | plan_task_comments table added to the schema. | 1773188741 |
 | cdcschedule | plan_project_settings |  | ADDED | plan_project_settings table added to the schema. | 1773188741 |

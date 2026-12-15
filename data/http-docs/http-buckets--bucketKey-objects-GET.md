@@ -1,22 +1,24 @@
-# buckets/:bucketKey/objects
+# oss/v2/buckets/{bucketKey}/objects
 
 Source: https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-GET/
 
 ---
 
-Objects
+List Objects
 
 GET
 
-# buckets/:bucketKey/objects
+# oss/v2/buckets/{bucketKey}/objects
 
-List objects in a bucket. It is only available to the bucket creator.
+Retrieves a list of objects in the specified bucket.
+
+Only the application that owns the bucket can call this operation. All other applications that call this operation will receive a “403 Forbidden” error.
 
 ## [Resource Information](#resource-information)
 
-| Method and URI | GET https://developer.api.autodesk.com/oss/v2/buckets/:bucketKey/objects |
+| Method and URI | GET https://developer.api.autodesk.com/oss/v2/buckets/{bucketKey}/objects |
 | --- | --- |
-| Authentication Context | app-only |
+| Authentication Context | App only |
 | Required OAuth Scopes | `data:read` |
 | Data Format | JSON |
 
@@ -24,7 +26,7 @@ List objects in a bucket. It is only available to the bucket creator.
 
 ## [Headers](#headers)
 
-| Authorization*   string | Must be “Bearer `<token>`”, where `<token>` is obtained via [POST token](../../oauth/http-docs/http-gettoken-POST.md). |
+| Authorization*   string | Must be `Bearer <token>`, where `<token>` is a two-legged access token obtained via a [Client Credentials Grant flow](../../oauth/how-to-docs/get-2-legged-token.md). |
 | --- | --- |
 
 * Required
@@ -33,85 +35,45 @@ List objects in a bucket. It is only available to the bucket creator.
 
 ## [URI Parameters](#uri-parameters)
 
-| bucketKey*   string | URL-encoded bucket key for which to get details |
+| bucketKey   string | The unique ID of the bucket that contains the objects you are operating on. `bucketKey` must be URL-encoded. |
 | --- | --- |
-
-* Required
 
 ### Request
 
 ## [Query String Parameters](#query-string-parameters)
 
-| limit   int | The number of objects to return in the result set. Acceptable values = 1 - 100. Default = 10. |
+| limit   int | The maximum number of items to return per page. This parameter controls pagination by limiting the size of each response. <br>Acceptable values: 1-100. Default value: 10. |
 | --- | --- |
-| beginsWith   string | String to filter the result set by. The result set is restricted to items whose objectKey begins with the provided string. |
-| startAt   string | The position to start listing the result set. This parameter is used to request the next set of items, when the response is paginated. The `next` attribute of the response provides the URI for the next result set, complete with the `startAt` parameter pre-populated. |
+| beginsWith   string | Filters the results by the value you specify. Only the objects with their `objectKey` beginning with the specified string are returned. |
+| startAt   string | The ID of the last item from the previous result set. Use this parameter to retrieve the next page of results by starting from the item immediately following the specified ID. |
 
 ### Response
 
 ## [HTTP Status Code Summary](#http-status-code-summary)
 
-| 200   OK | Successful |
+| 200   OK | The requested objects were successfully retrieved. |
 | --- | --- |
-| 400   BAD REQUEST | The request could not be understood by the server due to malformed syntax or missing request headers. The client SHOULD NOT repeat the request without modifications. The response body may give an indication of what is wrong with the request. |
-| 401   UNAUTHORIZED | The supplied Authorization header was not valid or the supplied token scope was not acceptable. Verify Authentication and try again. |
-| 403   FORBIDDEN | The Authorization was successfully validated but permission is not granted. Don’t try again unless you solve permissions first. |
-| 404   NOT FOUND | The specified bucket does not exist. |
-| 500   INTERNAL SERVER ERROR | Internal failure while processing the request, reason depends on error. |
+| 400   Bad Request | OSS was unable to process the request. The syntax of the request is malformed or the request is missing a required header. Do not repeat the request without fixing the issue. The response body may indicate what is wrong with the request |
+| 401   Unauthorized | The supplied authorization header was not valid or the supplied token scope was not acceptable. Verify authentication and try again. |
+| 403   Forbidden | The request was successfully validated but lacking the required permissions. Verify your credentials and permissions before you send this request again. |
+| 500   Internal Server Error | An unexpected error occurred on the server, preventing it from completing your request. Please try again later. If the issue persists, contact the support team for assistance. |
 
 ### Response
 
 ## [Body Structure (200)](#body-structure-200)
 
-```
-{
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "type": "object",
-  "properties": {
-    "items": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "bucketKey": {
-            "type": "string"
-          },
-          "objectKey": {
-            "type": "string"
-          },
-          "objectId": {
-            "type": "string"
-          },
-          "sha1": {
-            "type": "string"
-          },
-          "size": {
-            "type": "integer"
-          },
-          "location": {
-            "type": "string"
-          }
-        }
-      }
-    },
-    "next": {
-      "type": "string"
-    }
-  }
-}
+Expand all
 
-```
-
-Show More
-
-| bucketKey   string | Bucket Key |
+| items   array: object |  |
 | --- | --- |
-| objectId   string | Object URN |
-| objectKey   string | Object Key |
-| sha1   string | Object SHA1 |
-| size   integer | Object size |
-| location   string | URL to download the object |
-| next   string | Next possible request |
+| bucketKey   string | The bucket key of the bucket that contains the object. |
+| objectId   string | An identifier (URN) that uniquely and persistently identifies the object. |
+| objectKey   string | A URL-encoded human-friendly name that identifies the object. |
+| sha1   string | A hash value computed from the data of the object. |
+| size   int | The total amount of storage space occupied by the object, in bytes. |
+| contentType   string | The format of the data stored within the object, expressed as a MIME type. |
+| location   string | A URL that points to the actual location of the object. |
+| next   string | The URL to be used to retrieve the next page of results, if available. It will be present only when there are more items to be retrieved after the current set. |
 
 ## [Example](#example)
 

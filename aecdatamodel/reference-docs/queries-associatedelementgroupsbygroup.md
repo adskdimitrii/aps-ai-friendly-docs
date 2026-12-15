@@ -8,7 +8,7 @@ Queries
 
 # associatedElementGroupsByGroup
 
-[](#)
+[](https://graphql.org/)
 
 Returns the associated element group
 

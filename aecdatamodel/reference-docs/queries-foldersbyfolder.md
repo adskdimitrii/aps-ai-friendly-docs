@@ -8,7 +8,7 @@ Queries
 
 # foldersByFolder
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves all subfolders within a specified folder that meet the filter criteria specified by the `filter` argument.
 

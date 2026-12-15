@@ -5,43 +5,44 @@ This document does not link to all references. If you can't find what you're loo
 <!-- GENERATED:CONTENT_SUMMARY:START -->
 ## Content Summary
 
-### Server Setup & Security
+### Creating webhooks (how-to guides, 6 files)
+Step-by-step guides for creating a hook for each supported service. Each covers the system and event names, the request payload, and the callback URL.
+- [Create a hook for Data Management](how-to-docs/create-a-hook-data-management.md)
+- [Create a hook for Model Derivative](how-to-docs/create-a-hook-model-derivative.md)
+- [Create a hook for Issues](how-to-docs/create-a-hook-issues.md)
+- [Create a hook for Cost Management](how-to-docs/create-a-hook-cost-management.md)
+- [Create a hook for Reviews](how-to-docs/create-a-hook-reviews.md)
+- [Create a hook for BuildingConnected](how-to-docs/create-a-hook-buildingconnected.md)
 
-Guides for setting up a webhook-receiving server and verifying the integrity of incoming payloads.
+### Managing and securing hooks (how-to guides, 4 files)
+Guides for listing, deleting, and securing webhooks, and for setting up the receiving server.
+- [Retrieve a list of hooks](how-to-docs/retrieve-list-of-hooks.md)
+- [Delete a hook](how-to-docs/delete-a-hook.md)
+- [Configure your server](how-to-docs/configuring-your-server.md)
+- [Verify the payload signature](how-to-docs/how-to-verify-payload-signature.md)
 
-- [Configuring Your Server](how-to-docs/configuring-your-server.md)
-- [Verify Payload Signature](how-to-docs/how-to-verify-payload-signature.md)
+### Integrations (how-to guide, 1 file)
+- [Use webhooks with Microsoft Power Automate](how-to-docs/use-webhooks-with-microsoft-power-automate.md)
 
-### Hook Lifecycle Management
+### Hook endpoints: system and event scoped (HTTP reference, 7 files)
+Endpoints for creating, listing, reading, updating, and deleting hooks. They are scoped to a system, or to a system and an event.
+- [GET /systems/{system}/hooks](http-docs/http-systems-system-hooks-GET.md)
+- [POST /systems/{system}/hooks](http-docs/http-systems-system-hooks-POST.md)
+- [GET /systems/{system}/events/{event}/hooks](http-docs/http-systems-system-events-event-hooks-GET.md)
+- [POST /systems/{system}/events/{event}/hooks](http-docs/http-systems-system-events-event-hooks-POST.md)
+- [GET /systems/{system}/events/{event}/hooks/{hook_id}](http-docs/http-systems-system-events-event-hooks-hook_id-GET.md)
+- [PATCH /systems/{system}/events/{event}/hooks/{hook_id}](http-docs/http-systems-system-events-event-hooks-hook_id-PATCH.md)
+- [DELETE /systems/{system}/events/{event}/hooks/{hook_id}](http-docs/http-systems-system-events-event-hooks-hook_id-DELETE.md)
 
-How-to guides and HTTP reference for creating, retrieving, updating, and deleting hooks.
+### Hook endpoints: app and account-wide listing (HTTP reference, 2 files)
+- [GET /hooks](http-docs/http-hooks-GET.md): list all hooks the caller can access.
+- [GET /app/hooks](http-docs/http-app-hooks-GET.md): list hooks registered for the app.
 
-- [Retrieve List of Hooks](how-to-docs/retrieve-list-of-hooks.md)
-- [Delete a Hook](how-to-docs/delete-a-hook.md)
-- [GET /app/hooks](http-docs/http-webhooks-app-hooks-GET.md) — all hooks for an app
-- [GET /hooks](http-docs/http-webhooks-hooks-GET.md) — all hooks across systems
-- [GET /systems/{system}/hooks](http-docs/http-webhooks-systems-system-hooks-GET.md), [POST](http-docs/http-webhooks-systems-system-hooks-POST.md)
-- [GET /systems/{system}/events/{event}/hooks](http-docs/http-webhooks-systems-system-events-event-hooks-GET.md), [POST](http-docs/http-webhooks-systems-system-events-event-hooks-POST.md)
-- [GET /…/hooks/{hook_id}](http-docs/http-webhooks-systems-system-events-event-hooks-hook_id-GET.md), [PATCH](http-docs/http-webhooks-systems-system-events-event-hooks-hook_id-PATCH.md), [DELETE](http-docs/http-webhooks-systems-system-events-event-hooks-hook_id-DELETE.md)
-
-### Service-Specific Hook Creation
-
-Step-by-step guides for registering hooks against specific APS services (6 guides).
-
-- [Data Management](how-to-docs/create-a-hook-data-management.md)
-- [Model Derivative](how-to-docs/create-a-hook-model-derivative.md)
-- [Issues](how-to-docs/create-a-hook-issues.md)
-- [Cost Management](how-to-docs/create-a-hook-cost-management.md)
-- [Reviews](how-to-docs/create-a-hook-reviews.md)
-- [BuildingConnected](how-to-docs/create-a-hook-buildingconnected.md)
-
-### Tokens API
-
-HTTP reference for managing webhook secret tokens used for payload signature verification.
-
-- [POST /tokens](http-docs/http-tokens-tokens-POST.md) — create a token
-- [PUT /tokens/me](http-docs/http-tokens-tokens-me-PUT.md) — update current token
-- [DELETE /tokens/me](http-docs/http-tokens-tokens-me-DELETE.md) — delete current token
+### Secret tokens (HTTP reference, 3 files)
+Endpoints for managing the secret token used to sign webhook payloads.
+- [POST /tokens](http-docs/http-tokens-POST.md): create a token.
+- [PUT /tokens/me](http-docs/http-tokens-me-PUT.md): update a token.
+- [DELETE /tokens/me](http-docs/http-tokens-me-DELETE.md): delete a token.
 <!-- GENERATED:CONTENT_SUMMARY:END -->
 
 ## Source

@@ -12,9 +12,7 @@ Extends the dolly (zoom) button on the toolbar with a tool for end users to spec
 
 The extension id is: `Autodesk.Viewing.ZoomWindow`
 
-## [new ZoomWindow()](#new-zoomwindow)
-
-### Examples
+## [Examples](#examples)
 
 ```
 viewer.loadExtension('Autodesk.Viewing.ZoomWindow')
@@ -25,15 +23,13 @@ viewer.loadExtension('Autodesk.Viewing.ZoomWindow')
 
 # Methods
 
-## [activate(mode)](#activate-mode)
-
 Activates either ZoomWindow or dolly/zoom tool.
 
-### Parameters
+## [Parameters](#parameters)
 
 | mode   string | Either ‘zoomwindow’ or ‘dolly’ |
 | --- | --- |
 
-## [deactivate()](#deactivate)
+### deactivate()
 
 Deactivates the tool and resets the navigation tool.

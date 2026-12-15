@@ -17,7 +17,7 @@ Before you can create a viewer application, there are a few things you need to d
 
 For more information, see the APS [Getting Started](https://tutorials.autodesk.io) tutorial.
 
-### Add Viewer to an HTML Page
+## [Add Viewer to an HTML Page](#add-viewer-to-an-html-page)
 
 The `<script>` tag in the following HTML snippet loads the bundled Viewer SDK at runtime and creates an instance of the Viewer that covers the entire HTML page.
 
@@ -51,15 +51,15 @@ The `<script>` tag in the following HTML snippet loads the bundled Viewer SDK at
 
 Show More
 
-The `div` identifier `forgeViewer` will initialize a Viewer instance. To learn how to initialize a viewer instance, see Part 2: [Initialize Viewer](https://aps.autodesk.com/en/docs/viewer/v7/developers_guide/viewer_basics/initialization/).
+The `div` identifier `forgeViewer` will initialize a Viewer instance. To learn how to initialize a viewer instance, see the [Initialize Viewer](viewer_basics-starting-html.md#initialize-viewer) section below.
 
 **Note:** The Viewer has a hard dependency on three.js R71.
 
-#### Bundle Size
+### Bundle Size
 
 We recommend including the `<script>` tag to load the Viewer JavaScript library as late as possible. This allows browsers to render all static HTML content first.
 
-#### Viewer Versions
+### Viewer Versions
 
 The `<script>` tag specifies the location of the Viewer’s JavaScript code, as well as the version of the library to download. In the example HTML above, the specified version is `7.*`, which pulls the latest minor version available for the major version 7 release.
 
@@ -84,11 +84,11 @@ Likewise, the specified version can include the minor or patch numbers, too. The
 
 Show More
 
-#### LMV_VIEWER_VERSION
+### LMV_VIEWER_VERSION
 
 You can validate the fetched viewer version with the help of the [global variable LMV_VIEWER_VERSION](https://aps.autodesk.com/en/docs/viewer/v7/reference/properties/LMV_VIEWER_VERSION/).
 
-### Initialize Viewer
+## [Initialize Viewer](#initialize-viewer)
 
 Initialization is a 3 step process:
 
@@ -99,7 +99,7 @@ Initialization is a 3 step process:
 
 3. Create a Viewer instance and verify that WebGL support is available.
 
-#### Example
+### Example
 
 ```
 var viewer;
@@ -113,9 +113,7 @@ var options = {
     }
 };
 
-Autodesk.Viewing.FeatureFlags.set(‘DS_ENDPOINTS’, true); // Enable automatic region routing
-
-Autodesk.Viewing.Initializer(options, function() {
+Autodesk.Viewing.Initializer(options).then(function() {
 
     var htmlDiv = document.getElementById('forgeViewer');
     viewer = new Autodesk.Viewing.GuiViewer3D(htmlDiv);
@@ -133,7 +131,7 @@ Autodesk.Viewing.Initializer(options, function() {
 
 Show More
 
-#### Initializing the Viewer for SVF and SVF2 Support
+### Initializing the Viewer for SVF and SVF2 Support
 
 You enable SVF or SVF2 support by passing the `env` and `api` parameters when initializing the Viewer. The value you use for `env` and `api` specifies an SVF derivative or an SVF2 derivative. The following table lists the values to use:
 
@@ -142,16 +140,18 @@ You enable SVF or SVF2 support by passing the `env` and `api` parameters when in
 | env | AutodeskProduction | AutodeskProduction2 |
 | api | derivativeV2 | streamingV2 |
 
-#### Initializer
+### Initializer
 
 The Initializer function needs to be run just once. It makes sure that all subsystems are running before proceeding.
 Refer to the Parameters listed under the [Initializer Method](https://aps.autodesk.com/en/docs/viewer/v7/reference/Viewing/#initializer-options-callback) for details of the values supported for `options`.
 
-#### Create Viewer instance
+### Create Viewer instance
 
-Once the Initializer callback is invoked, we proceed to create a new instance of the Viewer.
+Once the promise returned by the Initializer has resolved, we proceed to create a new instance of the Viewer.
 
 ```
+await Autodesk.Viewing.Initializer(options);
+
 var htmlDiv = document.getElementById('forgeViewer');
 viewer = new Autodesk.Viewing.GuiViewer3D(htmlDiv, {});
 
@@ -159,7 +159,7 @@ viewer = new Autodesk.Viewing.GuiViewer3D(htmlDiv, {});
 
 You have to invoke the method `viewer.start()` just once. From there, validate that the browser supports WebGL before moving on to [Load a Model](https://aps.autodesk.com/en/docs/viewer/v7/developers_guide/viewer_basics/load_a_model/).
 
-#### Destroy Viewer instance
+### Destroy Viewer instance
 
 When the Viewer is no longer needed on the page, uninitialize and claim back memory using:
 
@@ -170,7 +170,7 @@ Autodesk.Viewing.shutdown();
 
 ```
 
-### Load a Model
+#### Load a Model
 
 Loading a model is a 2 step process.
 
@@ -183,7 +183,7 @@ See the [Prepare a File for the Viewer](https://aps.autodesk.com/en/docs/model-d
 
 In order to use the [Model Derivative](https://aps.autodesk.com/en/docs/model-derivative/v2/) API you must have an `ACCESS_TOKEN`. Use the APS [Authentication](https://aps.autodesk.com/en/docs/oauth/v2/reference/http/) API to obtain an access token. The Viewer supports both 2-legged and 3-legged tokens.
 
-#### Step 1: Fetch Manifest
+### Step 1: Fetch Manifest
 
 A manifest is a JSON document containing the result of a translation job. As this process takes place, the content in the JSON document is updated to reflect the progress of the translation job. Once the translation process is complete, the JSON document will contain references to all available derivatives, some of which are models that can be loaded into the Viewer.
 
@@ -214,7 +214,7 @@ Show More
 
 After successfully fetching the manifest, the callback `onDocumentLoadSuccess` gets invoked. The callback receives the argument `viewerDocument`, which is an instance of [Autodesk.Viewing.Document](../reference-docs/Viewing-Document.md).
 
-#### Step 2: Load Model in Manifest
+### Step 2: Load Model in Manifest
 
 The snippets below assume that a `viewer` instance is available.
 
@@ -236,7 +236,7 @@ viewer.loadDocumentNode(viewerDocument, viewables[0]);
 
 ```
 
-#### Putting it all together
+### Putting it all together
 
 At this point, developers should have code that looks like this:
 

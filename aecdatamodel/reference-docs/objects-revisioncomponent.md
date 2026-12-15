@@ -8,7 +8,7 @@ Objects
 
 # RevisionComponent
 
-[](#)
+[](https://graphql.org/)
 
 Component representing author client info for extensibility properties
 

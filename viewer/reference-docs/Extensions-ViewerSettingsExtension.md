@@ -8,21 +8,11 @@ Autodesk.Viewing.Extensions
 
 # ViewerSettingsExtension
 
-## [new ViewerSettingsExtension(viewer, options)](#new-viewersettingsextension-viewer-options)
-
 Use its `activate()` method to open the Settings UI.
 
 The extension id is: `Autodesk.ViewerSettings`
 
-### Parameters
-
-| viewer*   [Viewer3D](Viewing-Viewer3D.md) | Viewer instance |
-| --- | --- |
-| options*   object | Configurations for the extension |
-
-* Required
-
-### Examples
+## [Examples](#examples)
 
 ```
 viewer.loadExtension('Autodesk.ViewerSettings')
@@ -33,10 +23,6 @@ viewer.loadExtension('Autodesk.ViewerSettings')
 
 # Methods
 
-## [activate()](#activate)
-
 Opens the Settings UI.
-
-## [deactivate()](#deactivate)
 
 Closes the Settings UI.

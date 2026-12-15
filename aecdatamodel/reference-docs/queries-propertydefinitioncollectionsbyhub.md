@@ -8,7 +8,7 @@ Queries
 
 # propertyDefinitionCollectionsByHub
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves property definition collections from given hub.
 

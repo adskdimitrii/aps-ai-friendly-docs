@@ -8,7 +8,7 @@ Objects
 
 # Properties
 
-[](#)
+[](https://graphql.org/)
 
 Object representing list of Properties.
 

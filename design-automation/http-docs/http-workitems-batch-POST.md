@@ -72,8 +72,11 @@ Expand all
 | url*   string | The Url value. |
 | signature*   string | The signature calculated for Url. |
 | limitProcessingTimeSec   int | Max duration of processing in seconds per workitem (includes download and upload time). |
+| priority   string | `(Beta)` The priority tier of the WorkItem: `P1` or `P3`, case-insensitive.   - Defaults to `P3`, the standard queue; `P3` is equivalent to omitting the field. `P1` places the WorkItem in a priority queue.   - Priority affects queue position only; it is not a commitment on queue time, processing time or completion time.   - The first WorkItem in the request decides the tier for the whole batch. The priority values of later WorkItems are validated but do not change routing.   - Available for Revit. Coming soon for the other engines during the public beta. To check an engine, call [GET engines/:id](http-engines-id-GET.md) and look for `"priorityPass": true`.   - If `P1` is not available for the engine, the whole request fails with `400`. It does not fall back to the standard queue. |
 
 * Required
+
+`(Beta)` `memoryGb` and `gpu` are not yet supported on this endpoint. A request where any WorkItem sets `memoryGb`, even to `32`, or sets `gpu` to `true`, returns `400`. To use them, submit each WorkItem with [POST workitems](http-workitems-POST.md).
 
 ### Response
 
@@ -81,7 +84,7 @@ Expand all
 
 | 200   OK | Successfully create a batch of new WorkItems. |
 | --- | --- |
-| 400   Bad Request | The request is invalid. |
+| 400   Bad Request | The request is invalid. `(Beta)` For example, when: <br>the request contains an unsupported `priority` value.the first WorkItem sets `priority` to `P1` and Priority Pass is not available for the engine.the request would exceed the limit of one `P1` WorkItem per Client ID during the beta period.any WorkItem sets `memoryGb`, or sets `gpu` to `true`. |
 | 403   Forbidden | The user is not authorized to create the WorkItem. |
 | 413 | Payload is too large. |
 
@@ -115,7 +118,7 @@ Successfully create a batch of new WorkItems.
 ```
 curl -v 'https://developer.api.autodesk.com/da/us-east/v3/workitems/batch' \
   -X 'POST' \
-  -H 'Authorization: Bearer AuIPTf4KYLTYGVnOHQ0cuolwCW2a' \
+  -H 'Authorization: Bearer <YOUR_ACCESS_TOKEN>' \
   -H 'Content-Type: application/json' \
   -d '[
         {

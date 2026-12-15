@@ -8,7 +8,7 @@ Inputs
 
 # PropertyDefinitionFilterInput
 
-[](#)
+[](https://graphql.org/)
 
 Specifies how to filter property definitions.
 

@@ -6,7 +6,7 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=act
 
 # activities Schema Description
 
-**Documentation Updated:** 2025-06-11  
+**Documentation Updated:** 2026-05-15  
 
 - [admin_activities](#admin_activities)
 - [assets_activities](#assets_activities)
@@ -432,6 +432,7 @@ Change for values of a Cost object  Date Range Extractions Supported - Maximum D
 | 6 | change_type | string |  | Type identifier for the change |
 | 7 | before_value | string |  | Value of the changed field before the change |
 | 8 | after_value | string |  | Value of the changed field after the change |
+| 9 | changed_field | string |  | The field that was changed |
 
 ## docs_activities
 

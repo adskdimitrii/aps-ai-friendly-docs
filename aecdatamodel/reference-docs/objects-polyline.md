@@ -8,7 +8,7 @@ Objects
 
 # Polyline
 
-[](#)
+[](https://graphql.org/)
 
 Represents a polyline geometry.
 

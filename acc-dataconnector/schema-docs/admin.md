@@ -6,7 +6,7 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=adm
 
 # admin Schema Description
 
-**Documentation Updated:** 2026-02-17  
+**Documentation Updated:** 2026-11-04  
 
 - [account_services](#account_services)
 - [accounts](#accounts)
@@ -234,6 +234,10 @@ Projects in BIM 360
 | 28 | total_member_size | number |  | Total active members within the project. NOTE: This is not real time data |
 | 29 | total_company_size | number |  | Total active companies within the project. NOTE: This is not real time data |
 | 30 | classification | string | Possible Values: component production sample template | Project Classification |
+| 31 | description | string: null | Max length: 1000 | Description |
+| 32 | client_company_id | string: UUID | nullable | Client Company Id |
+| 33 | erp_id | string: null | Max length: 60 | ERP Id |
+| 34 | erp_integration | boolean | nullable | ERP Integration |
 
 ## roles
 

@@ -8,7 +8,7 @@ Inputs
 
 # ExtensionPropertyTarget
 
-[](#)
+[](https://graphql.org/)
 
 Input specifying target elements and their extensionGroup to add properties in. You can target elements in one of two ways:
 > - **By explicit IDs**: Provide specific element IDs using the `elementIds` field

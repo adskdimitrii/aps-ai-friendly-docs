@@ -12,17 +12,7 @@ Use its `activate()` method to enable the explode UI.
 
 The extension id is: `Autodesk.Explode`
 
-## [new ExplodeExtension(viewer, options)](#new-explodeextension-viewer-options)
-
-### Parameters
-
-| viewer*   [Viewer3D](Viewing-Viewer3D.md) | Viewer instance |
-| --- | --- |
-| options*   object | Configurations for the extension |
-
-* Required
-
-### Examples
+## [Examples](#examples)
 
 ```
 viewer.loadExtension('Autodesk.Explode')
@@ -33,124 +23,118 @@ viewer.loadExtension('Autodesk.Explode')
 
 # Methods
 
-## [load()](#load)
-
 Initializes and registers the ExplodeTool.
-
-## [unload()](#unload)
 
 Deactivate the extension, deregister the ExplodeTool, and remove the UI from the toolbar.
 
-## [onToolbarCreated(toolbar)](#ontoolbarcreated-toolbar)
-
 Invoked by the viewer when the toolbar UI is available.
 
-### Parameters
+## [Parameters](#parameters)
 
 | toolbar*   [Autodesk.Viewing.UI.ToolBar](UI-ToolBar.md) | toolbar instance. |
 | --- | --- |
 
 * Required
 
-## [activate()](#activate)
+### activate()
 
 Activates the tool and UI.
 
-## [deactivate()](#deactivate)
+### deactivate()
 
 Hides the explode UI and deactivates the ExplodeTool (resets the explode scale).
 
-## [isActive()](#isactive)
+### isActive()
 
-### Returns
+## [Returns](#returns)
 
 | type | description |
 | --- | --- |
 | boolean | true if the ExplodeTool is active. |
 
-## [getScale()](#getscale)
+### getScale()
 
-### Returns
+## [Returns](#id1)
 
 | type | description |
 | --- | --- |
 | number | Between 0 and 1. |
 
-## [setScale(value)](#setscale-value)
+### setScale(value)
 
 Sets scale of the explode and applies an explode operation.
 
-### Parameters
+## [Parameters](#id2)
 
 | value*   number | Between 0 and 1. |
 | --- | --- |
 
 * Required
 
-## [getMagnitude()](#getmagnitude)
+### getMagnitude()
 
-### Returns
+## [Returns](#id3)
 
 | type | description |
 | --- | --- |
 | number | 0 - +inf. |
 
-## [setMagnitude(value)](#setmagnitude-value)
+### setMagnitude(value)
 
 Sets magnitude of the explode and applies an explode operation.
 
-### Parameters
+## [Parameters](#id4)
 
 | value*   number | 0 - +inf. |
 | --- | --- |
 
 * Required
 
-## [getDepthDampening()](#getdepthdampening)
+### getDepthDampening()
 
-### Returns
+## [Returns](#id5)
 
 | type | description |
 | --- | --- |
 | number | 1 - +inf. |
 
-## [setDepthDampening(value)](#setdepthdampening-value)
+### setDepthDampening(value)
 
 Sets depth dampening of the explode and applies an explode operation.
 
-### Parameters
+## [Parameters](#id6)
 
 | value*   number | 0 - +inf. |
 | --- | --- |
 
 * Required
 
-## [setStrategy(strategy)](#setstrategy-strategy)
+### setStrategy(strategy)
 
 Specifies the algorithm used for exploding models.
 
-### Parameters
+## [Parameters](#id7)
 
 | strategy*   string | Either ‘hierarchy’ or ‘radial’. |
 | --- | --- |
 
 * Required
 
-## [getStrategy()](#getstrategy)
+### getStrategy()
 
 Returns an identifier for the algorithm used for exploding models.
 
-### Returns
+## [Returns](#id8)
 
 | type | description |
 | --- | --- |
 | string |  |
 
-## [setUIEnabled(enable)](#setuienabled-enable)
+### setUIEnabled(enable)
 
 Enable / Disable the explode button & slider. Doesn’t affect the state of the explode scale itself.
 
-### Parameters
+## [Parameters](#id9)
 
 | enable*   boolean | enable / disable the UI. |
 | --- | --- |

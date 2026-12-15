@@ -8,7 +8,7 @@ Objects
 
 # PropertyDifference
 
-[](#)
+[](https://graphql.org/)
 
 Represents a Property Difference type
 

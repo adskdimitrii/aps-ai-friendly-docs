@@ -8,7 +8,7 @@ Queries
 
 # propertyDefinitionsByElementGroup
 
-[](#)
+[](https://graphql.org/)
 
 Get all Property Definitions used in specified elementGroup
 

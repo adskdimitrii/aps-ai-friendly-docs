@@ -7,17 +7,17 @@ Source: https://aps.autodesk.com/en/docs/viewer/v7/reference/Viewing/GuiViewer3D
 Autodesk.Viewing
 
 # GuiViewer3D
-> Extends [`Autodesk.Viewing.Viewer3D`_](#id232)
+> Extends [Autodesk.Viewing.Viewer3D](Viewing-Viewer3D.md)
 
 ## [new GuiViewer3D(container, config)](#new-guiviewer3d-container-config)
 
-Viewer component based on [Autodesk.Viewing.Viewer3D](Viewing-Viewer3D.md) with added UI.
+Viewer component based on [Viewer3D](Viewing-Viewer3D.md) with added UI.
 
 ### Parameters
 
 | container*   HTMLElement | The viewer container. |
 | --- | --- |
-| config*   object | The initial settings object. See base class for details. |
+| config*   [ViewerConfig](globals-TypeDefs-ViewerConfig.md) | The initial settings object. See base class for details. |
 
 * Required
 
@@ -25,9 +25,19 @@ Viewer component based on [Autodesk.Viewing.Viewer3D](Viewing-Viewer3D.md) with 
 
 | ViewerCount | Need to keep track of viewers in document so we know when it is safe to call clearPropertyWorkerCache() |
 | --- | --- |
-| kDefaultCanvasConfig | Default values passed into [#setCanvasClickBehavior](#setCanvasClickBehavior/) specifying how the viewer canvas will react to user input as well as other 3d-canvas related options. |
+| kDefaultCanvasConfig | Default values passed into [Viewer3D#setCanvasClickBehavior](Viewing-Viewer3D.md#setCanvasClickBehavior/) specifying how the viewer canvas will react to user input as well as other 3d-canvas related options. |
 
 # Methods
+
+## [getToolbar()](#gettoolbar)
+
+Returns the default toolbar of the viewer.
+
+### Returns
+
+| type | description |
+| --- | --- |
+| [ToolBar](UI-ToolBar.md) | Returns the toolbar. |
 
 ## [loadExtension(extensionId, options)](#loadextension-extensionid-options)
 
@@ -45,7 +55,7 @@ Loads the extension with the given id and options.
 
 | type | description |
 | --- | --- |
-| Promise | Resolves with the extension requested. |
+| Promise | Resolves with the extension requested, or with null if the extension declined to load via a static isSupported(viewer). |
 
 ## [getExtension(extensionId, callback)](#getextension-extensionid-callback)
 
@@ -115,7 +125,7 @@ Loads the extension with the given id and options. For internal use only.
 
 | type | description |
 | --- | --- |
-| Promise | Resolves with the extension requested. |
+| Promise | Resolves with the extension requested, or with null if the extension declined to load via a static isSupported(viewer). |
 
 ## [forEachExtension(callback)](#foreachextension-callback)
 
@@ -148,8 +158,8 @@ Initializes the viewer and loads any extensions specified in the constructor’s
 | url   string | Optional URN or filepath to load on start. |
 | --- | --- |
 | options   object | Optional path to shared property database. |
-| onSuccessCallback   Autodesk.Viewing.Viewer3D~onLoadModelSuccess | Method that gets called when initial loading is done and streaming starts. |
-| onErrorCallback   Autodesk.Viewing.Viewer3D~onLoadModelFailure | Method that gets called when initial loading ends with an error. |
+| onSuccessCallback   LoadModelSuccessCallback | Method that gets called when initial loading is done and streaming starts. |
+| onErrorCallback   LoadModelFailureCallback | Method that gets called when initial loading ends with an error. |
 | initOptions   object | Optional: Options forwarded to viewer.initialize() |
 
 ### Returns
@@ -160,7 +170,7 @@ Initializes the viewer and loads any extensions specified in the constructor’s
 
 ## [setUp(config)](#setup-config)
 
-Loading extensions and initializing canvas interactions. Invoked automatically by [Autodesk.Viewing.Viewer3D#start](Viewing-Viewer3D.md#start/) method.
+Loading extensions and initializing canvas interactions. Invoked automatically by [Viewer3D#start](Viewing-Viewer3D.md#start/) method.
 
 ### Parameters
 
@@ -169,11 +179,11 @@ Expand all
 | config   object | configuration values |
 | --- | --- |
 | extensions   Array.<string> | List of extension ids to load with the model. |
-| canvasConfig   object | Overrides for click/tap events on the 3D canvas. Refer to [#setCanvasClickBehavior](#setCanvasClickBehavior/) for details. |
+| canvasConfig   object | Overrides for click/tap events on the 3D canvas. Refer to [Viewer3D#setCanvasClickBehavior](Viewing-Viewer3D.md#setCanvasClickBehavior/) for details. |
 
 ## [tearDown(isUnloadModelsWanted)](#teardown-isunloadmodelswanted)
 
-Unloads extensions and the loaded models. Invoked automatically by [Autodesk.Viewing.Viewer3D#finish](Viewing-Viewer3D.md#finish/) method.
+Unloads extensions and the loaded models. Invoked automatically by [Viewer3D#finish](Viewing-Viewer3D.md#finish/) method.
 
 ### Parameters
 
@@ -182,15 +192,15 @@ Unloads extensions and the loaded models. Invoked automatically by [Autodesk.Vie
 
 ## [_onAggregatedSelectionChanged()](#onaggregatedselectionchanged)
 
-When selection has changed set the pivot point to be in the middle, if Autodesk.Viewing.Private.Prefs3D.SELECTION_SETS_PIVOT is true
+When selection has changed set the pivot point to be in the middle, if Autodesk.Viewing.Prefs3D.SELECTION_SETS_PIVOT is true
 
 ## [run()](#run)
 
-Triggers the Viewer’s render loop. Invoked automatically by [Autodesk.Viewing.Viewer3D#start](Viewing-Viewer3D.md#start/) method. Refer to [ViewerConfig.startOnInitialize](#fixMe/) to change start’s method behavior.
+Triggers the Viewer’s render loop. Invoked automatically by [Viewer3D#start](Viewing-Viewer3D.md#start/) method. Refer to [ViewerConfig.startOnInitialize](globals-TypeDefs-ViewerConfig.md) to change start’s method behavior.
 
 ## [localize()](#localize)
 
-Localize the viewer. This method can be overwritten so that the subclasses can localize any additional elements. Invoked internally during initialization.
+Localize the viewer. This method can be overwritten so that the subclasses can localize any additional elements. Invoked internally during initialization and automatically after resource reload on language change.
 
 ## [uninitialize()](#uninitialize)
 
@@ -206,23 +216,11 @@ Loads a model into the viewer. Can be used sequentially to load multiple 3D mode
 
 ### Parameters
 
-Expand all
-
 | url*   string | The url to the model. |
 | --- | --- |
-| options   object | Dictionary of options. |
-| fileLoader   [Autodesk.Viewing.FileLoader](Viewing-FileLoader.md) | The file loader to use for this url. Required for unsupported file types. |
-| keepCurrentModels   boolean | Flag indicating whether viewer should keep or unload all other models. |
-| loadOptions   object | May contain params that are specific for certain loaders/filetypes. |
-| sharedPropertyDbPath   string | Optional path to shared property database. |
-| ids   string | A list of object IDs to load. |
-| loadAsHidden   boolean | By default, a new model is instantly shown and triggers viewer refreshes during loading. Setting this option avoids that. The model can then be shown later by calling showModel(). |
-| modelNameOverride   string | Allows host application to override model name used in UI. |
-| placementTransform   LmvMatrix4 | Applied to the model during loading. |
-| applyScaling   string, Object | Unit-Scaling that is applied to the model on load, e.g. { from: ‘ft’, to: ‘m’ }. If ‘from’ is not set, it is determined from model metadata (if provided). If only ‘to’ is set, you can just assign a string directly, e.g. applyScaling = ‘m’ is the same as applyScaling = { to: ‘m’ }. |
-| applyPlacementInModelUnits   boolean | Only relevant if options.placementTransform and options.applyScaling are both used at once. In this way, it controls the order in which placement and scaling happen: - False: Placement happens in viewer world-units. That is, applyScaling is done first, then the custom placementMatrix is applied. (Default behavior) - True: Placement happens in model units. That is, custom placementMatrix is applied first, then the unit scaling. |
-| onSuccessCallback   Autodesk.Viewing.Viewer3D~onLoadModelSuccess | A method that gets called when model’s metadata loading is done and geometry streaming starts. |
-| onErrorCallback   Autodesk.Viewing.Viewer3D~onLoadModelFailure | A method that gets called when loading fails. |
+| options   [LoadOptions](globals-TypeDefs-LoadOptions.md) | Dictionary of options. |
+| onSuccessCallback   LoadModelSuccessCallback | A method that gets called when model’s metadata loading is done and geometry streaming starts. |
+| onErrorCallback   LoadModelFailureCallback | A method that gets called when loading fails. |
 
 * Required
 
@@ -272,11 +270,11 @@ Expand all
 
 ## [unloadModel(model)](#unloadmodel-model)
 
-Unloads the specified model. Reference [Autodesk.Viewing.Viewer3D#hideModel](Viewing-Viewer3D.md#hideModel/) to hide the model.
+Unloads the specified model. Reference [Viewer3D#hideModel](Viewing-Viewer3D.md#hideModel/) to hide the model.
 
 ### Parameters
 
-| model*   [Autodesk.Viewing.Model](Viewing-Model.md) | The model to unload. |
+| model*   [Model](Viewing-Model.md) | The model to unload. |
 | --- | --- |
 
 * Required
@@ -285,10 +283,10 @@ Unloads the specified model. Reference [Autodesk.Viewing.Viewer3D#hideModel](Vie
 
 ### Parameters
 
-| avDocument*   [Autodesk.Viewing.Document](Viewing-Document.md) | The Document instance, which owns the model being loaded |
+| avDocument*   [Document](Viewing-Document.md) | The Document instance, which owns the model being loaded |
 | --- | --- |
-| manifestNode*   [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | The specific manifest node to load (within the Document) |
-| options   ViewerConfig | Options to pass to [Autodesk.Viewing.Viewer3D#loadModel](Viewing-Viewer3D.md#loadModel/). Will be initialized internally if not specified. The options object will be augmented by automatically determined load parameters. |
+| manifestNode*   [BubbleNode](Viewing-BubbleNode.md) | The specific manifest node to load (within the Document) |
+| options   [LoadOptions](globals-TypeDefs-LoadOptions.md) | Options to pass to [Viewer3D#loadModel](Viewing-Viewer3D.md#loadModel/). Will be initialized internally if not specified. The options object will be augmented by automatically determined load parameters. |
 
 * Required
 
@@ -302,11 +300,11 @@ Unloads the specified model. Reference [Autodesk.Viewing.Viewer3D#hideModel](Vie
 
 Unloads a model previously loaded by loadDocumentNode().
 
-Reference [Autodesk.Viewing.Viewer3D#loadDocumentNode](Viewing-Viewer3D.md#loadDocumentNode/)
+Reference [Viewer3D#loadDocumentNode](Viewing-Viewer3D.md#loadDocumentNode/)
 
 ### Parameters
 
-| manifestNode*   [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | The specific manifest node to unload (within the Document) |
+| manifestNode*   [BubbleNode](Viewing-BubbleNode.md) | The specific manifest node to unload (within the Document) |
 | --- | --- |
 
 * Required
@@ -337,7 +335,49 @@ Resizes the viewer. Required when wrapping div changes dimensions due to CSS cha
 
 | type | description |
 | --- | --- |
-| [Autodesk.Viewing.HotkeyManager](Viewing-HotkeyManager.md) | The hotkey manager. |
+| [HotkeyManager](Viewing-HotkeyManager.md) | The hotkey manager. |
+
+## [getPreferences()](#getpreferences)
+
+Gets the viewer preferences. Use them to read and change viewer settings, e.g. the ones in the Settings Panel, and to get notified about changes.
+
+### Returns
+
+| type | description |
+| --- | --- |
+| [Preferences](Viewing-Preferences.md) | The viewer preferences. |
+
+### Examples
+
+```
+const prefs = viewer.getPreferences();
+prefs.set(Autodesk.Viewing.Prefs3D.GROUND_SHADOW, false);
+prefs.addListeners(Autodesk.Viewing.Prefs3D.GROUND_SHADOW, (value) => console.log(value));
+
+```
+
+---
+
+## [getRenderLayers()](#getrenderlayers)
+
+Gets the render layer manager. Use it to render custom scene content before, after or on top of the loaded models.
+
+### Returns
+
+| type | description |
+| --- | --- |
+| [RenderLayerManager](Viewing-RenderLayerManager.md) | The render layer manager. |
+
+### Examples
+
+```
+const layers = viewer.getRenderLayers();
+layers.create('my-overlay', { renderTarget: 'overlay' });
+layers.addModel(new Autodesk.Viewing.Model(), 'my-overlay');
+
+```
+
+---
 
 ## [getCamera()](#getcamera)
 
@@ -347,13 +387,13 @@ Gets the camera so it can be modified by the client.
 
 | type | description |
 | --- | --- |
-| THREE.Camera | The active camera. |
+| [Camera](Viewing-Camera.md) | The active camera. |
 
 ## [getState(filter)](#getstate-filter)
 
 Gets the view state as a plain object. A viewer state contains data for the viewport, selection and isolation.
 
-Reference [Autodesk.Viewing.Viewer3D#restoreState](Viewing-Viewer3D.md#restoreState/)
+Reference [Viewer3D#restoreState](Viewing-Viewer3D.md#restoreState/)
 
 ### Parameters
 
@@ -370,7 +410,7 @@ Reference [Autodesk.Viewing.Viewer3D#restoreState](Viewing-Viewer3D.md#restoreSt
 
 Restores the viewer state from a given object.
 
-Reference [Autodesk.Viewing.Viewer3D#getState](Viewing-Viewer3D.md#getState/)
+Reference [Viewer3D#getState](Viewing-Viewer3D.md#getState/)
 
 ### Parameters
 
@@ -397,7 +437,7 @@ Notice that in order that the view will be properly set according to the model�
 
 Expand all
 
-| viewNode*   [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | bubble node representing the view |
+| viewNode*   [BubbleNode](Viewing-BubbleNode.md) | bubble node representing the view |
 | --- | --- |
 | options   Object |  |
 | skipTransition   boolean | true to apply instanstly instead of lerping. |
@@ -416,7 +456,7 @@ Expand all
 
 Sets the view from an array of parameters.
 
-To get the view array of the current camera use: [Autodesk.Viewing.Viewer3D#getViewArrayFromCamera](Viewing-Viewer3D.md#getViewArrayFromCamera/). To get the camera object from the view array use [Autodesk.Viewing.Viewer3D#getCameraFromViewArray](Viewing-Viewer3D.md#getCameraFromViewArray/).
+To get the view array of the current camera use: [Viewer3D#getViewArrayFromCamera](Viewing-Viewer3D.md#getViewArrayFromCamera/). To get the camera object from the view array use [Viewer3D#getCameraFromViewArray](Viewing-Viewer3D.md#getCameraFromViewArray/).
 
 ### Parameters
 
@@ -429,13 +469,13 @@ To get the view array of the current camera use: [Autodesk.Viewing.Viewer3D#getV
 
 Returns an object representing a Camera from an unintuitive array of number. Note: To use this function in multi-model scenarios, you must pass the model parameter.
 
-To get the view array of the current camera use: [Autodesk.Viewing.Viewer3D#getViewArrayFromCamera](Viewing-Viewer3D.md#getViewArrayFromCamera/).
+To get the view array of the current camera use: [Viewer3D#getViewArrayFromCamera](Viewing-Viewer3D.md#getViewArrayFromCamera/).
 
 ### Parameters
 
 | params*   Array.<Number> | Array with 13 elements describing different aspects of a camera. |
 | --- | --- |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | Camera is transformed in the same way as the model. Default is this.model (only sufficient for single-view scenarios). |
+| model   [Model](Viewing-Model.md) | Camera is transformed in the same way as the model. Default is this.model (only sufficient for single-view scenarios). |
 
 * Required
 
@@ -443,11 +483,11 @@ To get the view array of the current camera use: [Autodesk.Viewing.Viewer3D#getV
 
 | type | description |
 | --- | --- |
-| Object, null | Camera object, or null if argument is invalid or missing. |
+| [ViewParams](globals-TypeDefs-ViewParams.md), null | Camera view, or null if argument is invalid or missing. |
 
 ## [getViewArrayFromCamera()](#getviewarrayfromcamera)
 
-Returns an Array of values that could be inserted back into a manifest to represent a view. To get the camera object from the view array use [Autodesk.Viewing.Viewer3D#getCameraFromViewArray](Viewing-Viewer3D.md#getCameraFromViewArray/).
+Returns an Array of values that could be inserted back into a manifest to represent a view. To get the camera object from the view array use [Viewer3D#getCameraFromViewArray](Viewing-Viewer3D.md#getCameraFromViewArray/).
 
 ### Returns
 
@@ -474,7 +514,7 @@ Not applicable to 3D.
 
 Changes the active layer state. Layers is a feature usually available on 2D models and some 3D models.
 
-Reference [Autodesk.Viewing.Viewer3D#getLayerStates](Viewing-Viewer3D.md#getLayerStates/)
+Reference [Viewer3D#getLayerStates](Viewing-Viewer3D.md#getLayerStates/)
 
 ### Parameters
 
@@ -485,7 +525,7 @@ Reference [Autodesk.Viewing.Viewer3D#getLayerStates](Viewing-Viewer3D.md#getLaye
 
 ## [getLayerStates()](#getlayerstates)
 
-Returns information for each layer state: name, description, active. Activate a state through [Autodesk.Viewing.Viewer3D#activateLayerState](Viewing-Viewer3D.md#activateLayerState/).
+Returns information for each layer state: name, description, active. Activate a state through [Viewer3D#activateLayerState](Viewing-Viewer3D.md#activateLayerState/).
 
 ### Returns
 
@@ -499,10 +539,12 @@ Sets the view using the default view in the source file.
 
 ### Parameters
 
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | The model, defaults to the loaded model. |
+| model   [Model](Viewing-Model.md) | The model, defaults to the loaded model. |
 | --- | --- |
 
-## [getProperties(dbid, onSuccessCallback, onErrorCallback)](#getproperties-dbid-onsuccesscallback-onerrorcallback)
+## [getProperties(dbid, onSuccessCallback, onErrorCallback) (Deprecated)](#getproperties-dbid-onsuccesscallback-onerrorcallback-deprecated)
+
+**Deprecated.** Use [Model#getPropertiesAsync](Viewing-Model.md#getPropertiesAsync/) instead.
 
 Gets the properties for an ID.
 
@@ -515,7 +557,9 @@ Gets the properties for an ID.
 
 * Required
 
-## [getObjectTree(onSuccessCallback, onErrorCallback)](#getobjecttree-onsuccesscallback-onerrorcallback)
+## [getObjectTree(onSuccessCallback, onErrorCallback) (Deprecated)](#getobjecttree-onsuccesscallback-onerrorcallback-deprecated)
+
+**Deprecated.** Use [Model#getObjectTreeAsync](Viewing-Model.md#getObjectTreeAsync/) instead.
 
 Gets the viewer model object tree. Once the tree is received it will invoke the specified callback function.
 
@@ -569,7 +613,9 @@ Actions can be any of the following: “selectOnly”, “selectToggle”, “de
 
 ---
 
-## [search(text, onSuccessCallback, onErrorCallback, attributeNames, options)](#search-text-onsuccesscallback-onerrorcallback-attributenames-options)
+## [search(text, onSuccessCallback, onErrorCallback, attributeNames, options) (Deprecated)](#search-text-onsuccesscallback-onerrorcallback-attributenames-options-deprecated)
+
+**Deprecated.** Use [Model#searchAsync](Viewing-Model.md#searchAsync/) instead.
 
 Searches the elements for the given text. When the search is complete, the callback onResultsReturned(idArray) is invoked.
 
@@ -594,7 +640,7 @@ Returns an array of the IDs of the currently hidden nodes. When isolation is in 
 
 ### Parameters
 
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | Model object, if passed in the hidden nodes of the model are returned |
+| model   [Model](Viewing-Model.md) | Model object, if passed in the hidden nodes of the model are returned |
 | --- | --- |
 
 ### Returns
@@ -611,7 +657,7 @@ Not yet implemented for 2D.
 
 ### Parameters
 
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | Model object, if passed in the isolated nodes of the model are returned |
+| model   [Model](Viewing-Model.md) | Model object, if passed in the isolated nodes of the model are returned |
 | --- | --- |
 
 ### Returns
@@ -626,9 +672,9 @@ Isolates one of many sub-elements. You can pass in a node or an array of nodes t
 
 ### Parameters
 
-| node*   Array.<number>, number | A node ID or array of node IDs from the model tree [BaseViewer#getObjectTree](#fixMe/). |
+| node*   Array.<number>, number | A node ID or array of node IDs from the model tree [Model#getObjectTreeAsync](Viewing-Model.md#getObjectTreeAsync/). |
 | --- | --- |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | the model that contains the node id. Defaults to the first loaded model. |
+| model   [Model](Viewing-Model.md) | the model that contains the node id. Defaults to the first loaded model. |
 
 * Required
 
@@ -683,8 +729,8 @@ Not yet implemented for 2D.
 
 | dbid*   number |  |
 | --- | --- |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | the model that contains the dbId. Uses the initial model loaded by default. |
-| selectionType*   number | a member of Autodesk.Viewing.SelectionMode. |
+| model   [Model](Viewing-Model.md) | the model that contains the dbId. Uses the initial model loaded by default. |
+| selectionType   number | a member of Autodesk.Viewing.SelectionMode. |
 
 * Required
 
@@ -710,14 +756,14 @@ Currently three ways of node selection are supported:
 
 | dbids*   Array.<number>, number | element or array of elements to select. |
 | --- | --- |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | the model instance containing the ids. |
+| model   [Model](Viewing-Model.md) | the model instance containing the ids. |
 | selectionType   number | a member of `Autodesk.Viewing.SelectionType`. |
 
 * Required
 
 ## [clearSelection()](#clearselection)
 
-Clears the selection. See [Autodesk.Viewing.Viewer3D#select](Viewing-Viewer3D.md#select/)
+Clears the selection. See [Viewer3D#select](Viewing-Viewer3D.md#select/)
 
 ## [getSelectionVisibility()](#getselectionvisibility)
 
@@ -773,7 +819,7 @@ Locks the selection of specific `nodes` (dbIds) in a given model. The `nodes` wi
 | dbIds*   Number, Array.<Number> | dbIds to lock |
 | --- | --- |
 | lock*   Boolean | true to lock, false otherwise |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | The model that contains the dbId. By default uses the initial model loaded into the scene. |
+| model   [Model](Viewing-Model.md) | The model that contains the dbId. By default uses the initial model loaded into the scene. |
 
 * Required
 
@@ -785,7 +831,7 @@ This function will unlock the specified `nodes` (dbIds) for a specific `model`. 
 
 | dbIds   Array.<Number> | dbIds to unlock |
 | --- | --- |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | The model associated to the nodes parameters |
+| model   [Model](Viewing-Model.md) | The model associated to the nodes parameters |
 
 ## [isSelectionLocked(dbId, model)](#isselectionlocked-dbid-model)
 
@@ -795,7 +841,7 @@ Checks whether selection is locked for a node
 
 | dbId*   number | the object’s identifier. |
 | --- | --- |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | the model that contains the dbId. By default uses the initial model loaded into the scene. |
+| model   [Model](Viewing-Model.md) | the model that contains the dbId. By default uses the initial model loaded into the scene. |
 
 * Required
 
@@ -824,6 +870,8 @@ Returns the selected items from all loaded models.
 
 Selects ids from different models. Choose this api instead of select() when selecting across many models
 
+Models that are not listed in `selection` keep their current selection, so this only updates the models it is given. To deselect a model, include it with an empty `ids` array; passing an empty `selection` clears the selection on all models.
+
 ### Parameters
 
 | selection*   Array.<SelectionDef> | Array of selection objects defining what to select |
@@ -840,7 +888,7 @@ Returns the isolated items from all loaded models.
 
 | type | description |
 | --- | --- |
-| Array.<{model: Autodesk.Viewing.Model, ids: Array.<number>}> | An array of objects with a `model` and the isolated `ids` in that model. |
+| Array.<{model: Model, ids: Array.<number>}> | An array of objects with a `model` and the isolated `ids` in that model. |
 
 ## [setAggregateIsolation(isolation)](#setaggregateisolation-isolation)
 
@@ -848,7 +896,7 @@ Isolate ids from different models. Choose this api instead of isolate() when iso
 
 ### Parameters
 
-| isolation*   Array.<{model: Autodesk.Viewing.Model, ids: (Array.<number>\|number)}> | An array of objects with a `model` and the `ids` to isolate in that model |
+| isolation*   Array.<{model: Model, ids: (Array.<number>\|number)}> | An array of objects with a `model` and the `ids` to isolate in that model |
 | --- | --- |
 
 * Required
@@ -861,7 +909,7 @@ Returns the hidden nodes for all loaded models.
 
 | type | description |
 | --- | --- |
-| Array.<{model: Autodesk.Viewing.Model, ids: Array.<number>}> | An array of objects with a `model` and the hidden `ids` in that model. |
+| Array.<{model: Model, ids: Array.<number>}> | An array of objects with a `model` and the hidden `ids` in that model. |
 
 ## [hide(node, model)](#hide-node-model)
 
@@ -871,7 +919,7 @@ Ensures the passed in nodes (dbIds) are hidden.
 
 | node*   Array.<number>, number | An array of nodes (dbids) or just a single node. |
 | --- | --- |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | The model that contains the dbId. By default uses the initial model loaded into the scene. |
+| model   [Model](Viewing-Model.md) | The model that contains the dbId. By default uses the initial model loaded into the scene. |
 
 * Required
 
@@ -883,7 +931,7 @@ Ensures the passed in nodes (dbIds) are shown.
 
 | node*   Array.<number>, number | An array of nodes (dbids) or just a single node. |
 | --- | --- |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | The model that contains the dbId. By default uses the initial model loaded into the scene. |
+| model   [Model](Viewing-Model.md) | The model that contains the dbId. By default uses the initial model loaded into the scene. |
 
 * Required
 
@@ -905,7 +953,7 @@ Not yet implemented for 2D.
 
 | dbId*   number | the object’s identifier. |
 | --- | --- |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | the model that contains the dbId. By default uses the initial model loaded into the scene. |
+| model   [Model](Viewing-Model.md) | the model that contains the dbId. By default uses the initial model loaded into the scene. |
 
 * Required
 
@@ -927,7 +975,7 @@ Returns true if the specified node is visible. The model argument is required on
 
 | nodeId*   number | Geometry node to check if visible. |
 | --- | --- |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | The model that contains the specified `nodeId`. |
+| model   [Model](Viewing-Model.md) | The model that contains the specified `nodeId`. |
 
 * Required
 
@@ -946,7 +994,7 @@ Ensures the passed in nodes (dbIds) are shown.
 | dbId*   Array.<number>, number | array of nodes or a single node |
 | --- | --- |
 | locked*   boolean | Set to true to lock the nodes visible. Set to false to allow the nodes to be hidden. |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | The model that contains the dbId. By default uses the initial model loaded into the scene. |
+| model   [Model](Viewing-Model.md) | The model that contains the dbId. By default uses the initial model loaded into the scene. |
 
 * Required
 
@@ -960,7 +1008,7 @@ Not yet implemented for 2D.
 
 | dbId*   number | the object’s identifier. |
 | --- | --- |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | the model that contains the dbId. By default uses the initial model loaded into the scene. |
+| model   [Model](Viewing-Model.md) | the model that contains the dbId. By default uses the initial model loaded into the scene. |
 
 * Required
 
@@ -974,7 +1022,7 @@ Not yet implemented for 2D.
 
 | dbId*   number | the object’s identifier. |
 | --- | --- |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | the model that contains the dbId. By default uses the initial model loaded into the scene. |
+| model   [Model](Viewing-Model.md) | the model that contains the dbId. By default uses the initial model loaded into the scene. |
 
 * Required
 
@@ -1037,7 +1085,7 @@ Not applicable to 2D.
 | dbids*   Array.<number>, number | The dbids to lock or unlock |
 | --- | --- |
 | lock*   boolean | Set to true to prevent dbids from exploding. Set to false to allow dbids to explode. |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | The model containing the dbids. Defaults to this.model |
+| model   [Model](Viewing-Model.md) | The model containing the dbids. Defaults to this.model |
 
 * Required
 
@@ -1057,7 +1105,7 @@ Not applicable to 2D.
 
 | dbid*   number | The dbid to check |
 | --- | --- |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | The model containing the dbids. Defaults to this.model |
+| model   [Model](Viewing-Model.md) | The model containing the dbids. Defaults to this.model |
 
 * Required
 
@@ -1077,7 +1125,7 @@ Not applicable to 2D.
 
 | dbid*   number | The dbid to lock or unlock |
 | --- | --- |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | The model containing the dbids. Defaults to this.model |
+| model   [Model](Viewing-Model.md) | The model containing the dbids. Defaults to this.model |
 
 * Required
 
@@ -1127,7 +1175,9 @@ Not applicable to 2D.
 
 * Required
 
-## [setGroundReflection(value)](#setgroundreflection-value)
+## [setGroundReflection(value) (Deprecated)](#setgroundreflection-value-deprecated)
+
+**Deprecated.** No effect in v8.
 
 Toggles ground reflection.
 
@@ -1200,6 +1250,17 @@ Overrides line colors in 2D models to render in shades of gray. Applies only to 
 
 * Required
 
+## [setScreenSpaceLineWidth(value)](#setscreenspacelinewidth-value)
+
+Keeps lines a constant width even when zooming in. Requires WebGPU to be enabled.
+
+### Parameters
+
+| value*   boolean | whether it is on or off |
+| --- | --- |
+
+* Required
+
 ## [setSwapBlackAndWhite(value)](#setswapblackandwhite-value)
 
 AutoCAD drawings are commonly displayed with white lines on a black background. Setting reverse swaps (just) these two colors.
@@ -1211,7 +1272,9 @@ AutoCAD drawings are commonly displayed with white lines on a black background. 
 
 * Required
 
-## [setOptimizeNavigation(value)](#setoptimizenavigation-value)
+## [setOptimizeNavigation(value) (Deprecated)](#setoptimizenavigation-value-deprecated)
+
+**Deprecated.** No effect in v8.
 
 Toggles whether the navigation should be optimized for performance. If set to true, anti-aliasing and ambient shadows will be off while navigating.
 
@@ -1230,7 +1293,7 @@ Locks or unlocks navigation controls.
 
 When navigation is locked, certain operations (for example, orbit, pan, or fit-to-view) are disabled.
 
-Reference [Autodesk.Viewing.Viewer3D#setNavigationLockSettings](Viewing-Viewer3D.md#setNavigationLockSettings/)
+Reference [Viewer3D#setNavigationLockSettings](Viewing-Viewer3D.md#setNavigationLockSettings/)
 
 ### Parameters
 
@@ -1261,7 +1324,7 @@ Updates the configuration of the navigation lock, i.e., which actions are availa
 
 The configurable actions are ‘orbit’, ‘pan’, ‘zoom’, ‘roll’, ‘fov’, ‘walk’, or ‘gotoview’. By default, none of the actions are enabled when the navigation is locked.
 
-Reference [Autodesk.Viewing.Viewer3D#setNavigationLock](Viewing-Viewer3D.md#setNavigationLock/)
+Reference [Viewer3D#setNavigationLock](Viewing-Viewer3D.md#setNavigationLock/)
 
 ### Parameters
 
@@ -1405,11 +1468,15 @@ Turns edge topology display on/off (where available).
 
 * Required
 
-## [applyCamera(camera, fit)](#applycamera-camera-fit)
+## [applyCamera(camera, fit) (Deprecated)](#applycamera-camera-fit-deprecated)
+
+**Deprecated.** Use setViewFromArray or the navigation API instead.
+
+Applies the camera to the current viewer’s camera.
 
 ### Parameters
 
-| camera*   THREE.Camera | the camera to apply. |
+| camera*   [Camera](Viewing-Camera.md), [ViewParams](globals-TypeDefs-ViewParams.md) | the camera view to apply. Note that the passed object may be modified. |
 | --- | --- |
 | fit   boolean | Do a fit to view after transition. |
 
@@ -1423,7 +1490,7 @@ Fits camera to objects by ID. It fits the entire model if no ID is provided. Ope
 
 | objectIds   Array.<number>, null | array of Ids to fit into the view. Avoid passing this value to fit the entire model. |
 | --- | --- |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md), null | The model containing the `objectIds`. If falsey, the viewer’s current model will be used. |
+| model   [Model](Viewing-Model.md), null | The model containing the `objectIds`. If falsey, the viewer’s current model will be used. |
 | immediate   boolean | true to avoid the default transition. |
 
 ## [setClickConfig(what, where, newAction)](#setclickconfig-what-where-newaction)
@@ -1461,7 +1528,7 @@ Fetch a click action configuration entry.
 
 | type | description |
 | --- | --- |
-| array | action list for the given entry or null if not found. |
+| Array | action list for the given entry or null if not found. |
 
 ## [setClickToSetCOI(state, updatePrefs)](#setclicktosetcoi-state-updateprefs)
 
@@ -1481,7 +1548,7 @@ Updates viewer settings encapsulated witihn a Profile. This method will also loa
 
 ### Parameters
 
-| profile*   [Autodesk.Viewing.Profile](Viewing-Profile.md) | profile containing settings. |
+| profile*   [Profile](Viewing-Profile.md) | profile containing settings. |
 | --- | --- |
 | override   boolean | If set to true this will override all existing preference with the new profile preference. Default: true |
 
@@ -1654,7 +1721,7 @@ Set units for quantities displayed in the property panel. Only setting linear (d
 
 ### Parameters
 
-| value*   string | display units to set. The units can be “” (file units), “mm”, “cm”, “m”, “in”, “ft”, “ft-and-fractional-in”, “ft-and-decimal-in”, “decimal-in”, “decimal-ft”, “fractional-in”, “m-and-cm”, |
+| value*   string | display units to set. The units can be “” (file units), “mm”, “cm”, “m”, “in”, “ft”, “sft”, “ft-and-fractional-in”, “ft-and-decimal-in”, “decimal-in”, “decimal-ft”, “fractional-in”, “m-and-cm”, |
 | --- | --- |
 
 * Required
@@ -1720,7 +1787,9 @@ Returns true if all layers are hiden.
 | --- | --- |
 | boolean | true if all layers are hidden |
 
-## [hideHiddenObjects()](#hidehiddenobjects)
+## [hideHiddenObjects() (Deprecated)](#hidehiddenobjects-deprecated)
+
+**Deprecated.** Hides all fragments in the current model that are marked as hidden from display. NOTE calling this method can take a while depending on model size. NOTE also that this method may not work in all circumstances, but can cause unwanted side effects, including crashing.
 
 ## [setGroundShadowColor(color)](#setgroundshadowcolor-color)
 
@@ -1730,7 +1799,7 @@ Not applicable to 2D
 
 ### Parameters
 
-| color*   THREE.Color |  |
+| color*   [Color](Scene-Color.md) |  |
 | --- | --- |
 
 * Required
@@ -1743,12 +1812,14 @@ Not applicable to 2D
 
 ### Parameters
 
-| alpha*   float |  |
+| alpha*   number |  |
 | --- | --- |
 
 * Required
 
-## [setGroundReflectionColor(color)](#setgroundreflectioncolor-color)
+## [setGroundReflectionColor(color) (Deprecated)](#setgroundreflectioncolor-color-deprecated)
+
+**Deprecated.** No effect in v8.
 
 If enabled, set ground reflection color. This is reset to default when reflections toggled off.
 
@@ -1756,12 +1827,14 @@ Not applicable to 2D
 
 ### Parameters
 
-| color*   THREE.Color |  |
+| color*   [Color](Scene-Color.md) |  |
 | --- | --- |
 
 * Required
 
-## [setGroundReflectionAlpha(alpha)](#setgroundreflectionalpha-alpha)
+## [setGroundReflectionAlpha(alpha) (Deprecated)](#setgroundreflectionalpha-alpha-deprecated)
+
+**Deprecated.** No effect in v8.
 
 If enabled, set ground reflection alpha. This is reset to default when reflections toggled off.
 
@@ -1784,7 +1857,7 @@ Not applicable to 2D
 
 | type | description |
 | --- | --- |
-| Array.<THREE.Vector4> | List of Vector4 plane representation {x:a, y:b, z:c, w:d} |
+| Array.<Vector4> | List of Vector4 plane representation {x:a, y:b, z:c, w:d} |
 
 ## [setCutPlanes(planes)](#setcutplanes-planes)
 
@@ -1794,7 +1867,7 @@ Not applicable to 2D
 
 ### Parameters
 
-| planes*   Array.<THREE.Vector4> | List of Vector4 plane representation: {x:a, y:b, z:c, w:d} Plane general equation: ax + by + cz + d = 0 where a, b, and c are not all zero Passing an empty list or null is equivalent to setting zero cut planes |
+| planes*   Array.<Vector4> | List of Vector4 plane representation: {x:a, y:b, z:c, w:d} Plane general equation: ax + by + cz + d = 0 where a, b, and c are not all zero Passing an empty list or null is equivalent to setting zero cut planes |
 | --- | --- |
 
 * Required
@@ -1815,18 +1888,18 @@ Captures the current screen image as Blob URL Blob URL can be used like a regula
 
 | type | description |
 | --- | --- |
-| DOMString | screenshot image Blob URL, if no parameters are given |
+| string | screenshot image Blob URL, if no parameters are given |
 
 ## [worldToClient(point, camera)](#worldtoclient-point-camera)
 
 Calculates the pixel position in client space coordinates of a point in world space.
-See also [Autodesk.Viewing.Viewer3D#clientToWorld](Viewing-Viewer3D.md#clientToWorld/).
+See also [Viewer3D#clientToWorld](Viewing-Viewer3D.md#clientToWorld/).
 
 ### Parameters
 
-| point*   THREE.Vector3 | Point in world space coordinates. |
+| point*   [Vector3](Math-Vector3.md) | Point in world space coordinates. |
 | --- | --- |
-| camera*   THREE.Camera | Optional camera to use - default is the viewer’s native camera. |
+| camera   [Camera](Viewing-Camera.md) | Optional camera to use - default is the viewer’s native camera. |
 
 * Required
 
@@ -1834,14 +1907,14 @@ See also [Autodesk.Viewing.Viewer3D#clientToWorld](Viewing-Viewer3D.md#clientToW
 
 | type | description |
 | --- | --- |
-| THREE.Vector3 | Point transformed and projected into client space coordinates. Z value is 0. |
+| [Vector3](Math-Vector3.md) | Point transformed and projected into client space coordinates. Z value is 0. |
 
 ## [clientToWorld(clientX, clientY, ignoreTransparent, ignore2dModelBounds, ignore2dModelsOn3d)](#clienttoworld-clientx-clienty-ignoretransparent-ignore2dmodelbounds-ignore2dmodelson3d)
 
 Given coordinates in pixel screen space it returns information of the underlying geometry node. Hidden nodes will not be taken into account. Returns null if there is no geometry in the specified location. For 2d models, it will return null outside the paper, unless ignore2dModelBounds is true.
-See also [Autodesk.Viewing.Viewer3D#worldToClient](Viewing-Viewer3D.md#worldToClient/).
+See also [Viewer3D#worldToClient](Viewing-Viewer3D.md#worldToClient/).
 
-- Activate a state through [Autodesk.Viewing.Viewer3D#activateLayerState](Viewing-Viewer3D.md#activateLayerState/).
+- Activate a state through [Viewer3D#activateLayerState](Viewing-Viewer3D.md#activateLayerState/).
 
 ### Parameters
 
@@ -1888,7 +1961,7 @@ Changes the color of the selection for a particular selection type.
 
 ### Parameters
 
-| color*   THREE.Color |  |
+| color*   [Color](Scene-Color.md) |  |
 | --- | --- |
 | selectionType*   number | a member of Autodesk.Viewing.SelectionMode. |
 
@@ -1897,7 +1970,7 @@ Changes the color of the selection for a particular selection type.
 ### Examples
 
 ```
-viewer.setSelectionColor(new THREE.Color(0xFF0000), Autodesk.Viewing.SelectionType.MIXED); // red color
+viewer.setSelectionColor(new Autodesk.Viewing.Scene.Color(0xFF0000), Autodesk.Viewing.SelectionType.MIXED); // red color
 
 ```
 
@@ -1909,7 +1982,7 @@ Changes the color of the selection for 2D drawings.
 
 ### Parameters
 
-| color*   THREE.Color |  |
+| color*   [Color](Scene-Color.md) |  |
 | --- | --- |
 | opacity*   number |  |
 
@@ -1918,7 +1991,7 @@ Changes the color of the selection for 2D drawings.
 ### Examples
 
 ```
-viewer.set2dSelectionColor(new THREE.Color(0xFF0000), 0.1); // red color, opacity of 0.1
+viewer.set2dSelectionColor(new Autodesk.Viewing.Scene.Color(0xFF0000), 0.1); // red color, opacity of 0.1
 
 ```
 
@@ -1943,8 +2016,8 @@ Highlight an object with a theming color that is blended with the original objec
 
 | dbId*   number |  |
 | --- | --- |
-| color*   THREE.Vector4 | (r, g, b, intensity), all in [0,1]. |
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | For multi-model support. |
+| color*   [Vector4](Math-Vector4.md) | (r, g, b, intensity), all in [0,1]. |
+| model   [Model](Viewing-Model.md) | For multi-model support. |
 | recursive   boolean | Should apply theming color recursively to all child nodes. |
 
 * Required
@@ -1955,7 +2028,7 @@ Restore original colors for all themed shapes.
 
 ### Parameters
 
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | For multi-model support. |
+| model   [Model](Viewing-Model.md) | For multi-model support. |
 | --- | --- |
 
 ## [setMaterialsToDefaults(model)](#setmaterialstodefaults-model)
@@ -1964,18 +2037,18 @@ Restore original materials of a model if they were overwritten, e.g. by Autodesk
 
 ### Parameters
 
-| model   [Autodesk.Viewing.Model](Viewing-Model.md) | For multi-model support. |
+| model   [Model](Viewing-Model.md) | For multi-model support. |
 | --- | --- |
 
 ## [hideModel(model)](#hidemodel-model)
 
 Temporarily remove a model from the Viewer, but keep loaders, materials, and geometry alive.
 
-Reference [Autodesk.Viewing.Viewer3D#showModel](Viewing-Viewer3D.md#showModel/)
+Reference [Viewer3D#showModel](Viewing-Viewer3D.md#showModel/)
 
 ### Parameters
 
-| model*   number, [Autodesk.Viewing.Model](Viewing-Model.md) | model id or Model object |
+| model*   number, [Model](Viewing-Model.md) | model id or Model object |
 | --- | --- |
 
 * Required
@@ -1990,11 +2063,11 @@ Reference [Autodesk.Viewing.Viewer3D#showModel](Viewing-Viewer3D.md#showModel/)
 
 Make a previously hidden model visible again.
 
-Reference [Autodesk.Viewing.Viewer3D#hideModel](Viewing-Viewer3D.md#hideModel/)
+Reference [Viewer3D#hideModel](Viewing-Viewer3D.md#hideModel/)
 
 ### Parameters
 
-| model*   number, [Autodesk.Viewing.Model](Viewing-Model.md) | model id or Model object |
+| model*   number, [Model](Viewing-Model.md) | model id or Model object |
 | --- | --- |
 | preserveTools*   boolean | disable automatic activation of default tool |
 
@@ -2012,7 +2085,7 @@ Reference [Autodesk.Viewing.Viewer3D#hideModel](Viewing-Viewer3D.md#hideModel/)
 
 | type | description |
 | --- | --- |
-| Array.<Autodesk.Viewing.Model> |  |
+| Array.<Model> |  |
 
 ## [getHiddenModels()](#gethiddenmodels)
 
@@ -2020,7 +2093,7 @@ Reference [Autodesk.Viewing.Viewer3D#hideModel](Viewing-Viewer3D.md#hideModel/)
 
 | type | description |
 | --- | --- |
-| Array.<Autodesk.Viewing.Model> |  |
+| Array.<Model> |  |
 
 ## [getAllModels()](#getallmodels)
 
@@ -2030,7 +2103,7 @@ Returns all models loaded in the viewer.
 
 | type | description |
 | --- | --- |
-| Array.<Autodesk.Viewing.Model> | An array of visible and hidden models |
+| Array.<Model> | An array of visible and hidden models |
 
 ## [getFirstModel()](#getfirstmodel)
 
@@ -2040,7 +2113,7 @@ Returns the first model, according to the environment. If we are in 2D, returns 
 
 | type | description |
 | --- | --- |
-| [Autodesk.Viewing.Model](Viewing-Model.md) | A model |
+| [Model](Viewing-Model.md) | A model |
 
 ## [getUnderlayRaster(bubbleNode)](#getunderlayraster-bubblenode)
 
@@ -2048,7 +2121,7 @@ When loading a PDF document we optionally add a raster preview. This function re
 
 ### Parameters
 
-| bubbleNode*   [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) |  |
+| bubbleNode*   [BubbleNode](Viewing-BubbleNode.md) |  |
 | --- | --- |
 
 * Required
@@ -2057,7 +2130,7 @@ When loading a PDF document we optionally add a raster preview. This function re
 
 | type | description |
 | --- | --- |
-| Array.<Autodesk.Viewing.Model> |  |
+| Array.<Model> |  |
 
 ## [disableHighlight(disable)](#disablehighlight-disable)
 
@@ -2220,7 +2293,7 @@ Clears the screen and redraws the overlays if clear is set to true. Only the ove
 
 ## [chooseProfile()](#chooseprofile)
 
-Function that decides which [Autodesk.Viewing.Profile](Viewing-Profile.md) to use when a model is loaded for the first time.
+Function that decides which [Profile](Viewing-Profile.md) to use when a model is loaded for the first time.
 
 Override this method to implement a different logic.
 
@@ -2228,4 +2301,4 @@ Override this method to implement a different logic.
 
 | type | description |
 | --- | --- |
-| [Autodesk.Viewing.Profile](Viewing-Profile.md), null | a Profile |
+| [Profile](Viewing-Profile.md), null | a Profile |

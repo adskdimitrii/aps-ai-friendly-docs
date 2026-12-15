@@ -8,7 +8,7 @@ Queries
 
 # elementsByProject
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves elements from given project, using additional RSQL filters if provided.
 

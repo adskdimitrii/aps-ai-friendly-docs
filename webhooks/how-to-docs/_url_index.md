@@ -13,3 +13,4 @@ Config source: https://developer.doc.config.autodesk.com/bPlouYTd/webhooks_v1.js
 - https://aps.autodesk.com/en/docs/webhooks/tutorials/delete-a-hook/
 - https://aps.autodesk.com/en/docs/webhooks/tutorials/how-to-verify-payload-signature/
 - https://aps.autodesk.com/en/docs/webhooks/tutorials/retrieve-list-of-hooks/
+- https://aps.autodesk.com/en/docs/webhooks/tutorials/use-webhooks-with-microsoft-power-automate/

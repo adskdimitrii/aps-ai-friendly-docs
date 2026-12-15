@@ -8,7 +8,7 @@ Queries
 
 # elementGroupExtractionStatus
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves the extraction status of the given elementGroup.
 

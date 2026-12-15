@@ -14,7 +14,7 @@ This is the core interface to camera controls and navigation. The active navigat
 
 ### Parameters
 
-| camera*   THREE.Camera | The main camera object used to render the scene. |
+| camera*   [Camera](Viewing-Camera.md) | The main camera object used to render the scene. |
 | --- | --- |
 
 * Required
@@ -23,11 +23,11 @@ This is the core interface to camera controls and navigation. The active navigat
 
 ## [setCamera(camera)](#setcamera-camera)
 
-Set or unset the current camera used for navigation. Normally set via the constructor. The camera should be of type Autodesk.Viewing.UnifiedCamera.
+Set or unset the current camera used for navigation. Normally set via the constructor.
 
 ### Parameters
 
-| camera*   Autodesk.Viewing.UnifiedCamera | the current camera object. |
+| camera*   [Camera](Viewing-Camera.md) | the current camera object. |
 | --- | --- |
 
 * Required
@@ -38,7 +38,7 @@ Set or unset the current camera used for navigation. Normally set via the constr
 
 | type | description |
 | --- | --- |
-| THREE.Camera | the current camera object. |
+| [Camera](Viewing-Camera.md) | the current camera object. |
 
 ## [setScreenViewport(viewport)](#setscreenviewport-viewport)
 
@@ -67,10 +67,10 @@ Sets the current view to the given LookAt, while keeping other camera properties
 
 ### Parameters
 
-| from*   THREE.Vector3 | The desired camera position in world space. |
+| from*   [Vector3](Math-Vector3.md) | The desired camera position in world space. |
 | --- | --- |
-| to*   THREE.Vector3 | The desired camera target in world space. |
-| up   THREE.Vector3 | The desired camera up direction in world space. |
+| to*   [Vector3](Math-Vector3.md) | The desired camera target in world space. |
+| up   [Vector3](Math-Vector3.md) | The desired camera up direction in world space. |
 
 * Required
 
@@ -91,7 +91,7 @@ Orient the camera’s up direction with the current world up direction
 
 | type | description |
 | --- | --- |
-| THREE.Vector3 | the world space position of the pivot point for orbit navigation. |
+| [Vector3](Math-Vector3.md) | the world space position of the pivot point for orbit navigation. |
 
 ## [setPivotPoint(pivot)](#setpivotpoint-pivot)
 
@@ -99,7 +99,7 @@ Sets the Vector3 world space position of the pivot point for orbit navigation.
 
 ### Parameters
 
-| pivot*   THREE.Vector3 | the new pivot position. |
+| pivot*   [Vector3](Math-Vector3.md) | the new pivot position. |
 | --- | --- |
 
 * Required
@@ -110,7 +110,7 @@ Sets the Vector3 world space position of the pivot point for orbit navigation.
 
 | type | description |
 | --- | --- |
-| THREE.Vector3 | the world space position of the camera. |
+| [Vector3](Math-Vector3.md) | the world space position of the camera. |
 
 ## [setPosition(pos)](#setposition-pos)
 
@@ -118,7 +118,7 @@ Sets the Vector3 world space position of camera.
 
 ### Parameters
 
-| pos*   THREE.Vector3 | the new camera position. |
+| pos*   [Vector3](Math-Vector3.md) | the new camera position. |
 | --- | --- |
 
 * Required
@@ -129,7 +129,7 @@ Sets the Vector3 world space position towards which the camera should be pointin
 
 ### Parameters
 
-| target*   THREE.Vector3 | the new camera look at point. |
+| target*   [Vector3](Math-Vector3.md) | the new camera look at point. |
 | --- | --- |
 
 * Required
@@ -140,7 +140,7 @@ Sets the Vector3 world space position towards which the camera should be pointin
 
 | type | description |
 | --- | --- |
-| THREE.Vector3 | the world space position towards which the camera is pointing. |
+| [Vector3](Math-Vector3.md) | the world space position towards which the camera is pointing. |
 
 ## [getEyeVector()](#geteyevector)
 
@@ -150,7 +150,7 @@ Get the current camera view vector. This vector is not normalized and its length
 
 | type | description |
 | --- | --- |
-| THREE.Vector3 | the current camera view vector in world space. |
+| [Vector3](Math-Vector3.md) | the current camera view vector in world space. |
 
 ## [getEyeToCenterOfBoundsVec(bounds)](#geteyetocenterofboundsvec-bounds)
 
@@ -158,7 +158,7 @@ Get a vector from the camera location to the center of the input bounding box.
 
 ### Parameters
 
-| bounds*   THREE.Box3 | Bounding box. |
+| bounds*   [Box3](Math-Box3.md) | Bounding box. |
 | --- | --- |
 
 * Required
@@ -167,7 +167,7 @@ Get a vector from the camera location to the center of the input bounding box.
 
 | type | description |
 | --- | --- |
-| THREE.Vector3 | The vector from the camera location to the center of the input bounds. |
+| [Vector3](Math-Vector3.md) | The vector from the camera location to the center of the input bounds. |
 
 ## [getFovMin()](#getfovmin)
 
@@ -229,7 +229,7 @@ Returns true if the point is visible.
 
 ### Parameters
 
-| point*   THREE.Vector3 | The point in world coordinates. |
+| point*   [Vector3](Math-Vector3.md) | The point in world coordinates. |
 | --- | --- |
 
 * Required
@@ -258,11 +258,11 @@ Applies a rotation on a single point
 
 ### Parameters
 
-| point*   THREE.Vector3 | Point to rotate |
+| point*   [Vector3](Math-Vector3.md) | Point to rotate |
 | --- | --- |
 | angle*   number | Angle of rotation (in radians) |
-| pivot*   THREE.Vector3 | Pivot of rotation |
-| viewVec*   THREE.Vector3 | Front vector |
+| pivot*   [Vector3](Math-Vector3.md) | Pivot of rotation |
+| viewVec*   [Vector3](Math-Vector3.md) | Front vector |
 
 * Required
 
@@ -272,10 +272,10 @@ Computes a signed angle between two vectors
 
 ### Parameters
 
-| v1*   THREE.Vector3 | Vector #1 |
+| v1*   [Vector3](Math-Vector3.md) | Vector #1 |
 | --- | --- |
-| v2*   THREE.Vector3 | Vector #2 |
-| viewVec*   THREE.Vector3 | Front vector |
+| v2*   [Vector3](Math-Vector3.md) | Vector #2 |
+| viewVec*   [Vector3](Math-Vector3.md) | Front vector |
 
 * Required
 
@@ -291,11 +291,11 @@ Compute camera position and look at point which will fit the given bounding box 
 
 ### Parameters
 
-| oldpos*   THREE.Vector3 | existing camera position |
+| oldpos*   [Vector3](Math-Vector3.md) | existing camera position |
 | --- | --- |
-| oldcoi*   THREE.Vector3 | existing camera look at point |
+| oldcoi*   [Vector3](Math-Vector3.md) | existing camera look at point |
 | fov*   number | field of view (in degrees) to use for fit calculation in degrees |
-| bounds*   THREE.Box3 | bounding box to fit |
+| bounds*   [Box3](Math-Box3.md) | bounding box to fit |
 | aspect*   number | optional aspect ratio of window, horizontal/vertical |
 
 * Required
@@ -312,9 +312,9 @@ Compute a vector which is orthogonal to the given view and aligned with the worl
 
 ### Parameters
 
-| pos*   THREE.Vector3 | view position |
+| pos*   [Vector3](Math-Vector3.md) | view position |
 | --- | --- |
-| coi*   THREE.Vector3 | center of interest (view look at point) |
+| coi*   [Vector3](Math-Vector3.md) | center of interest (view look at point) |
 
 * Required
 
@@ -322,7 +322,7 @@ Compute a vector which is orthogonal to the given view and aligned with the worl
 
 | type | description |
 | --- | --- |
-| THREE.Vector3 | up direction orthogonal to the given view |
+| [Vector3](Math-Vector3.md) | up direction orthogonal to the given view |
 
 ## [fitBounds(immediate, bounds, reorient, force)](#fitbounds-immediate-bounds-reorient-force)
 
@@ -332,7 +332,7 @@ Causes the current camera position to be changed in order to fit the given bound
 
 | immediate*   boolean | if false the camera position will animate to the new location. |
 | --- | --- |
-| bounds*   THREE.Box3 | bounding box to fit |
+| bounds*   [Box3](Math-Box3.md) | bounding box to fit |
 | reorient*   boolean | if true the camera up direction will be reoriented with the world up. |
 | force*   boolean | if true will perform regardless of gotoview enabled or not. |
 
@@ -354,6 +354,6 @@ Applies zooming and panning restrictions when viewing 2D models. Invoke without 
 
 ### Parameters
 
-| viewRegion   THREE.Box3 | in world space. If specified, navigation is restricted so that this region always spans >= half of the screen extent in x and y. |
+| viewRegion   [Box3](Math-Box3.md) | in world space. If specified, navigation is restricted so that this region always spans >= half of the screen extent in x and y. |
 | --- | --- |
 | maxPixelPerUnit   number | Restrict zoom-In, so that a single unit in world-space never exceeds maxPixelPerUnit on screen. |

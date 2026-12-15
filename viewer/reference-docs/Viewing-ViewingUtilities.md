@@ -31,14 +31,14 @@ This method triggers a camera view transition as specified by the parameters.
 
 ### Parameters
 
-| pos*   THREE.Vector3 | The new world space position of the camera. |
+| pos*   [Vector3](Math-Vector3.md) | The new world space position of the camera. |
 | --- | --- |
-| coi*   THREE.Vector3 | The new center of interest (look at point). |
+| coi*   [Vector3](Math-Vector3.md) | The new center of interest (look at point). |
 | fov*   number | The new field of view for the camera in degrees. |
-| up*   THREE.Vector3 | The new camera up direction. |
-| worldUp*   THREE.Vector3 | The new world up direction. |
+| up*   [Vector3](Math-Vector3.md) | The new camera up direction. |
+| worldUp*   [Vector3](Math-Vector3.md) | The new world up direction. |
 | reorient*   boolean | If true the given camera up parameter is ignored and a new up direction will be calculated to be aligned with the given world up direction. |
-| pivot*   THREE.Vector3 | The new pivot point. |
+| pivot*   [Vector3](Math-Vector3.md) | The new pivot point. |
 
 * Required
 
@@ -62,7 +62,7 @@ This method performs a hit test with the current model using a ray cast from the
 
 | type | description |
 | --- | --- |
-| THREE.Vector3 | The world space hit position or null if no object was hit. |
+| [Vector3](Math-Vector3.md) | The world space hit position or null if no object was hit. |
 
 ## [activatePivot(fadeIt)](#activatepivot-fadeit)
 
@@ -97,7 +97,7 @@ Set the current pivot point and pivot set flag. If the pivot indicator is active
 
 ### Parameters
 
-| newPivot*   THREE.Vector3 | The world space position of the new pivot point. |
+| newPivot*   [Vector3](Math-Vector3.md) | The world space position of the new pivot point. |
 | --- | --- |
 | preserveView*   boolean | If false the camera’s view direction will change to look at the new pivot point. If true the camera’s view will not be changed. |
 | isset*   boolean | The new state of the pivot set flag. |
@@ -132,7 +132,7 @@ Allows the caller to save the current pivot and replace it with a new location. 
 
 ### Parameters
 
-| newPivot*   THREE.Vector3 | The new pivot to be assigned or null to clear any previously saved pivot. |
+| newPivot*   [Vector3](Math-Vector3.md) | The new pivot to be assigned or null to clear any previously saved pivot. |
 | --- | --- |
 
 * Required
@@ -179,7 +179,7 @@ Return the bounding box of the current model or model selection.
 
 | type | description |
 | --- | --- |
-| THREE.Box3 |  |
+| [Box3](Math-Box3.md) |  |
 
 ## [fitToView(immediate)](#fittoview-immediate)
 

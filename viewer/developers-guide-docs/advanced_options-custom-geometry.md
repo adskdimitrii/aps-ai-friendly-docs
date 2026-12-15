@@ -6,7 +6,11 @@ Source: https://aps.autodesk.com/en/docs/viewer/v7/developers_guide/advanced_opt
 
 # Adding Custom Geometry
 
-The Viewer lets you to add custom geometry into a scene by using the `viewer.overlay` api.
+Warning
+
+The `viewer.overlays` API is deprecated and will be removed in a future release. Use [render layers](scene_api-render-layers.md) (`viewer.getRenderLayers()`) for new work.
+
+The Viewer lets you to add custom geometry into a scene by using the `viewer.overlays` api.
 
 Use this feature to overlay more data to the loaded model. Every custom geometry
 added into the overlay scene gets rendered on every frame, even when progressive rendering is on.
@@ -24,7 +28,7 @@ Let’s use it to create a red sphere.
 
 ```
 var geom = new THREE.SphereGeometry(10, 8, 8);
-var material = new THREE.MeshBasicMaterial({ color: 0xff0000 });
+var material = new Autodesk.Viewing.Scene.UnlitMaterial({ color: 0xff0000 });
 var sphereMesh = new THREE.Mesh(geom, material);
 sphereMesh.position.set(1, 2, 3);
 

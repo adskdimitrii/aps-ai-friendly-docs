@@ -12,24 +12,18 @@ Registers a FileLoader to enhance `viewer.loadModel()` to allow loading of PDF f
 
 The extension id is: `Autodesk.PDF`
 
-## [new PDFExtension()](#new-pdfextension)
-
-### Examples
+## [Examples](#examples)
 
 ```
 // Create Viewer instance and load PDF file on page 1
 
 ```
 
-Autodesk.Viewing.Initializer(options, function() {
-:   var viewer = new Autodesk.Viewing.Viewer3D(div,config3d);
-    viewer.start();
-    viewer.loadExtension(‘Autodesk.PDF’).then(function() {
-    > // URL parameter page will override value passed to loadModel
-    > viewer.loadModel(‘path/to/file.pdf’, { page: 1 });
-
-    });
-
-});
+await Autodesk.Viewing.Initializer(options);
+var viewer = new Autodesk.Viewing.Viewer3D(div,config3d);
+viewer.start();
+await viewer.loadExtension(‘Autodesk.PDF’);
+// URL parameter page will override value passed to loadModel
+viewer.loadModel(‘path/to/file.pdf’, { page: 1 });
 
 ---

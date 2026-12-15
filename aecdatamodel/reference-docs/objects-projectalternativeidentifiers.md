@@ -8,7 +8,7 @@ Objects
 
 # ProjectAlternativeIdentifiers
 
-[](#)
+[](https://graphql.org/)
 
 Alternative ways of referencing a project.
 

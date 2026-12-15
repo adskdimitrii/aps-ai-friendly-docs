@@ -8,7 +8,7 @@ Queries
 
 # hub
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves an object representing a hub.
 

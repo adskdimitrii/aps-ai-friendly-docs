@@ -8,7 +8,7 @@ Objects
 
 # ElementGroup
 
-[](#)
+[](https://graphql.org/)
 
 Represents a Revit model.
 

@@ -8,7 +8,7 @@ Inputs
 
 # HubFilterInput
 
-[](#)
+[](https://graphql.org/)
 
 Specifies how to filter hubs.
 

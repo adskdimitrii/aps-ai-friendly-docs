@@ -8,7 +8,7 @@ Objects
 
 # DistinctPropertyValue
 
-[](#)
+[](https://graphql.org/)
 
 A PropertyValue and its count
 

@@ -1,4 +1,4 @@
-# GestureDocumentNavigationExtension
+# GestureDocumentNavigationExtension (Deprecated)
 
 Source: https://aps.autodesk.com/en/docs/viewer/v7/reference/Extensions/GestureDocumentNavigationExtension/
 
@@ -6,7 +6,9 @@ Source: https://aps.autodesk.com/en/docs/viewer/v7/reference/Extensions/GestureD
 
 Autodesk.Viewing.Extensions
 
-# GestureDocumentNavigationExtension
+# GestureDocumentNavigationExtension (Deprecated)
+
+**Deprecated.** This extension is deprecated and will be removed in a future release.
 
 Provide an option to switch sheets and documents, using gestures.
 

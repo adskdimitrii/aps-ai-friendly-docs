@@ -8,7 +8,7 @@ Objects
 
 # DistinctPropertyValuesCollection
 
-[](#)
+[](https://graphql.org/)
 
 A collection of distinct properties matching the name given.
 

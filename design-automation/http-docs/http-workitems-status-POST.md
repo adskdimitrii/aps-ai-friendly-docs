@@ -53,9 +53,9 @@ Limits:
 
 ## [Body Structure (200)](#body-structure-200)
 
-| results   array: object | Array of WorkItem status. |
+| results   array: object | Array of WorkItem status.   Each entry has the same structure as the response to [GET workitems/:id](http-workitems-id-GET.md).   `(Beta)` Includes `memoryGb`, `gpu`, `stats.megabytesPeakRam` and `priority`. |
 | --- | --- |
-| errors   map: object | Map of errors for WorkItem ids faling to get status. |
+| errors   map: object | Map of errors for WorkItem ids failing to get status. |
 
 ## [Example](#example)
 
@@ -66,7 +66,7 @@ Successfully get the status of a WorkItem.
 ```
 curl -v 'https://developer.api.autodesk.com/da/us-east/v3/workitems/status' \
   -X 'POST' \
-  -H 'Authorization: Bearer AuIPTf4KYLTYGVnOHQ0cuolwCW2a' \
+  -H 'Authorization: Bearer <YOUR_ACCESS_TOKEN>' \
   -H 'Content-Type: application/json' \
   -d '[
         "03d65402faeb4409ac672f341462f689",

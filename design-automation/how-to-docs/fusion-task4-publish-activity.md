@@ -43,11 +43,6 @@ curl -X POST \
                 "verb": "read",
                 "description": "the parameters for the script",
                 "required": false
-            },
-            "PersonalAccessToken": {
-                "verb": "read",
-                "description": "the personal access token to use",
-                "required": true
             }
         },
         "appbundles": [

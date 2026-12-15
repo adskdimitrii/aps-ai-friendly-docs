@@ -12,7 +12,7 @@ POST
 
 Creates the first version of a file (item). To create additional versions of an item, use [POST versions](http-projects-project_id-versions-POST.md).
 
-Before you create the first version you need to [create a storage location](http-projects-project_id-storage-POST.md) for the file, and [upload the file to the storage object](http-buckets--bucketKey-objects--objectKey-PUT.md). For more details about the workflow, see the tutorial on [uploading a file](../how-to-docs/upload-file.md).
+Before you create the first version you need to [create a storage location](http-projects-project_id-storage-POST.md) for the file, and [upload the file to the storage object](https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-PUT/). For more details about the workflow, see the tutorial on [uploading a file](../how-to-docs/upload-file.md).
 
 This endpoint also copies versions of items to other folders in the same project. The endpoint creates a new item and a first version of the item in the target folder. You cannot copy versions of items across different projects and accounts.
 
@@ -95,7 +95,7 @@ Expand all
 | storage   object | The object containing information on the storage resource. |
 | data*   object | The data object. |
 | type*   enum:string | Only relevant for creating files - the type of resource of the object. Will always be: `objects` |
-| id*   string | Only relevant for creating files - the storage URN of the version. The storage URN is the `objectId` returned when [uploading the file to the storage object](http-buckets--bucketKey-objects--objectKey-PUT.md). |
+| id*   string | Only relevant for creating files - the storage URN of the version. The storage URN is the `objectId` returned when [uploading the file to the storage object](https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-PUT/). |
 | refs   object | Only relevant for creating files. |
 | data*   array: object | The array of ref objects. |
 | type*   enum:string | Will always be: `versions` |

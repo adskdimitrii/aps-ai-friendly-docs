@@ -8,7 +8,7 @@ Queries
 
 # elementGroupsByHub
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves elementGroups in the given hub, using additional RSQL filters if provided.
 

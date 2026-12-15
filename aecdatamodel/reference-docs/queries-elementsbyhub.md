@@ -8,7 +8,7 @@ Queries
 
 # elementsByHub
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves elements from given hub, using additional RSQL filters if provided.
 

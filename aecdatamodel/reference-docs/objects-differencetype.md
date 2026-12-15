@@ -8,7 +8,7 @@ Objects
 
 # DifferenceType
 
-[](#) Enum representing the type of change
+[](https://graphql.org/) Enum representing the type of change
 
 ## [Valid Values](#valid-values)
 

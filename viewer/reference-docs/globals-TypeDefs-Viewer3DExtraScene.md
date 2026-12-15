@@ -1,4 +1,4 @@
-# Viewer3DExtraScene
+# Viewer3DExtraScene (Deprecated)
 
 Source: https://aps.autodesk.com/en/docs/viewer/v7/reference/globals/TypeDefs/Viewer3DExtraScene/
 
@@ -6,7 +6,9 @@ Source: https://aps.autodesk.com/en/docs/viewer/v7/reference/globals/TypeDefs/Vi
 
 Type Definitions
 
-# Viewer3DExtraScene
+# Viewer3DExtraScene (Deprecated)
+
+**Deprecated.**
 
 LMV has two extra scene it renders along with the models. One is rendered before the models, and the other is rendered after the models. These scenes are THREE.Scene objects and you can add custom meshes to be rendered to either of the scenes.
 

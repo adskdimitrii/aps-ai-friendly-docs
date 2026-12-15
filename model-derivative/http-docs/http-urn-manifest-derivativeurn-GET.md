@@ -10,7 +10,7 @@ GET
 
 # modelderivative/v2/designdata/{urn}/manifest/{derivativeUrn}
 
-Deprecated
+This operation is deprecated and will be removed in a future version. We do not recommend using it in production applications.
 
 **Note:** This operation is deprecated. Beyond December 2022 we will only provide minimal support for this operation. So, please do not use this operation to download derivatives. Instead, use [Fetch Derivative Download URL](https://aps.autodesk.com/en/docs/model-derivative/v2/reference/http/urn-manifest-derivativeurn-signedcookies-GET/) to obtain a download URL and a set of signed cookies to securely download derivatives.
 

@@ -8,7 +8,7 @@ Queries
 
 # elementGroupsByProject
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves elementGroups in the given project, using additional RSQL filters if provided.
 

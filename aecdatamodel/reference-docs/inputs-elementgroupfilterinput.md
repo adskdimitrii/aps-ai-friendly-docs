@@ -8,7 +8,7 @@ Inputs
 
 # ElementGroupFilterInput
 
-[](#)
+[](https://graphql.org/)
 
 Query input for filtering ElementGroups.
 

@@ -8,21 +8,11 @@ Autodesk.Viewing.Extensions
 
 # SnappingExtension
 
-Utility extension that provides access to the [Autodesk.Viewing.Extensions.Snapping.Snapper](Snapping-Snapper.md) tool.
+Utility extension that provides access to the [Snapper](Snapping-Snapper.md) tool.
 
 The extension id is: `Autodesk.Snapping`
 
-## [new SnappingExtension(viewer, options)](#new-snappingextension-viewer-options)
-
-### Parameters
-
-| viewer*   [Viewer3D](Viewing-Viewer3D.md) | Viewer instance |
-| --- | --- |
-| options*   object | Configurations for the extension |
-
-* Required
-
-### Examples
+## [Examples](#examples)
 
 ```
 viewer.loadExtension('Autodesk.Snapping')
@@ -33,41 +23,39 @@ viewer.loadExtension('Autodesk.Snapping')
 
 # Methods
 
-## [load()](#load)
-
 Load the extension.
 
-### Returns
+## [Returns](#returns)
 
 | type | description |
 | --- | --- |
 | Promise | that resolves when dependent extension finishes loading. |
 
-## [unload()](#unload)
+### unload()
 
 Unloads the extension. It does not unload dependent extensions.
 
-### Returns
+## [Returns](#id1)
 
 | type | description |
 | --- | --- |
 | boolean | Always returns true |
 
-## [activate()](#activate)
+### activate()
 
 Unused method.
 
-### Returns
+## [Returns](#id2)
 
 | type | description |
 | --- | --- |
 | boolean | Always returns true |
 
-## [deactivate()](#deactivate)
+### deactivate()
 
 Unused method.
 
-### Returns
+## [Returns](#id3)
 
 | type | description |
 | --- | --- |

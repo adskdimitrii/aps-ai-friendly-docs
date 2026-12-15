@@ -8,7 +8,7 @@ Objects
 
 # CreatePropertyDefinitionCollectionInHubPayload
 
-[](#)
+[](https://graphql.org/)
 
 Return payload on property definition collection in hub creation.
 

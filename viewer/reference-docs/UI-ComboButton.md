@@ -7,7 +7,7 @@ Source: https://aps.autodesk.com/en/docs/viewer/v7/reference/UI/ComboButton/
 Autodesk.Viewing.UI
 
 # ComboButton
-> Extends [`Autodesk.Viewing.UI.Button`_](#id33)
+> Extends [Autodesk.Viewing.UI.Button](UI-Button.md)
 
 ## [new ComboButton(id, options)](#new-combobutton-id-options)
 
@@ -27,7 +27,7 @@ Adds a new control to the combo fly-out.
 
 ### Parameters
 
-| button*   [Autodesk.Viewing.UI.Button](UI-Button.md) |  |
+| button*   [Button](UI-Button.md) |  |
 | --- | --- |
 
 * Required
@@ -38,7 +38,7 @@ Removes a control from the combo fly-out.
 
 ### Parameters
 
-| button*   [Autodesk.Viewing.UI.Button](UI-Button.md) |  |
+| button*   [Button](UI-Button.md) |  |
 | --- | --- |
 
 * Required
@@ -54,13 +54,19 @@ Sets the state of this combo button.
 
 * Required
 
+### Returns
+
+| type | description |
+| --- | --- |
+| boolean | True if the state was set successfully. |
+
 ## [saveAsDefault()](#saveasdefault)
 
-Copies tooltip (if any), icon and click handler into an internal attribute. Can be restored through [#restoreDefault](#restoreDefault/).
+Copies tooltip (if any), icon and click handler into an internal attribute. Can be restored through [ComboButton#restoreDefault](UI-ComboButton.md#restoreDefault/).
 
-## [restoreDefault()](#id5)
+## [restoreDefault()](#restoredefault)
 
-Restores visual settings previously stored through [#saveAsDefault](#saveAsDefault/).
+Restores visual settings previously stored through [ComboButton#saveAsDefault](UI-ComboButton.md#saveAsDefault/).
 
 ## [setIcon(iconClass)](#seticon-iconclass)
 

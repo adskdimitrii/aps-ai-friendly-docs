@@ -8,7 +8,7 @@ Queries
 
 # elementGroupByVersionNumber
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves elementGroup by version number and ID.
 

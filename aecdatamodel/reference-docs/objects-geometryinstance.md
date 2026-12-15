@@ -8,7 +8,7 @@ Objects
 
 # GeometryInstance
 
-[](#)
+[](https://graphql.org/)
 
 Represents the Geometry Instance Type.
 

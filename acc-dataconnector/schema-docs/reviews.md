@@ -6,7 +6,7 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=rev
 
 # reviews Schema Description
 
-**Documentation Updated:** 2025-07-16  
+**Documentation Updated:** 2026-11-05  
 
 - [review_candidates](#review_candidates)
 - [review_comments](#review_comments)
@@ -170,6 +170,15 @@ Describes the basic information of created reviews.
 | 25 | current_step | number |  | The current step of this review |
 | 26 | total_steps | number |  | The total step of this review |
 | 27 | is_archived | boolean |  | The archive status of the review |
+| 28 | approved_by | string |  | Id of the user who approved the review |
+| 29 | next_action_key_candidates_users | string |  | List of candidate key users in the next action. |
+| 30 | next_action_key_candidates_roles | string |  | List of candidate key roles in the next action. |
+| 31 | next_action_key_candidates_companies | string |  | List of candidate key companies in the next action. |
+| 32 | next_action_key_claimed_by | string |  | List of key users claimed the next action. |
+| 33 | next_action_optional_candidates_users | string |  | List of candidate optional users in the next action. |
+| 34 | next_action_optional_candidates_roles | string |  | List of candidate optional roles in the next action. |
+| 35 | next_action_optional_candidates_companies | string |  | List of candidate optional companies in the next action. |
+| 36 | next_action_optional_claimed_by | string |  | List of users optional claimed the next action. |
 
 ## workflow_notes
 

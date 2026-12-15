@@ -8,7 +8,7 @@ Objects
 
 # ReferenceProperty
 
-[](#)
+[](https://graphql.org/)
 
 A reference property which describes relationship between elements.
 

@@ -8,21 +8,11 @@ Autodesk.Viewing.Extensions
 
 # AnimationExtension
 
-## [new AnimationExtension(viewer, options)](#new-animationextension-viewer-options)
-
 AnimationExtension adds a toolbar with buttons (play/pause/forward/backward/goto start/end) and timeline scrubber to control animation playback. The extension provides api methods that will be reflected by the animation toolbar.
 
 The extension id is: `Autodesk.Fusion360.Animation`
 
-### Parameters
-
-| viewer*   [Viewer3D](Viewing-Viewer3D.md) | Viewer instance |
-| --- | --- |
-| options*   object | Configurations for the extension |
-
-* Required
-
-### Examples
+## [Examples](#examples)
 
 ```
 // When ANIMATION_READY_EVENT is fired, object tree has been created and animation data has been processed
@@ -37,194 +27,184 @@ viewer.addEventListener(Autodesk.Viewing.ANIMATION_READY_EVENT, function () {
 
 # Methods
 
-## [load()](#load)
-
 Adds a toolbar button and hooks animation listeners.
-
-## [unload()](#unload)
 
 Removes toobar button and unhooks animation listeners.
 
-## [play()](#play)
-
 Plays the animation. Invoke pause() to stop the animation.
-
-## [pause()](#pause)
 
 Pauses an active animation. Can resume by invoking play()
 
-## [isPlaying()](#isplaying)
-
 Whether the animation is currently playing. Always returns the opposite of isPaused()
 
-### Returns
+## [Returns](#returns)
 
 | type | description |
 | --- | --- |
 | boolean |  |
 
-## [isPaused()](#ispaused)
+### isPaused()
 
 Whether the animation is currently paused. Always returns the opposite of isPlaying()
 
-### Returns
+## [Returns](#id1)
 
 | type | description |
 | --- | --- |
 | boolean |  |
 
-## [rewind()](#rewind)
+### rewind()
 
 Rewinds and pauses the animation.
 
-## [setTimelineValue(scale)](#settimelinevalue-scale)
+### setTimelineValue(scale)
 
 Sets the animation at the very beginning (0), at the end(1) or anywhere in between. For example, use value 0.5 to set the animation half way through it’s completion. Will pause a playing animation.
 
-### Parameters
+## [Parameters](#parameters)
 
 | scale*   number | value between 0 and 1 |
 | --- | --- |
 
 * Required
 
-## [prevKeyframe()](#prevkeyframe)
+### prevKeyframe()
 
 Sets animation onto the previous keyframe. Will pause the animation if playing.
 
-## [nextKeyframe()](#nextkeyframe)
+### nextKeyframe()
 
 Sets animation onto the next keyframe. Will pause the animation if playing.
 
-## [getDuration()](#getduration)
+### getDuration()
 
 Returns how many seconds does the animation take to complete.
 
-### Returns
+## [Returns](#id2)
 
 | type | description |
 | --- | --- |
 | number |  |
 
-## [getDurationLabel()](#getdurationlabel)
+### getDurationLabel()
 
 Returns duration as a formatted String h:mm:ss (hours:minutes:seconds)
 
-### Returns
+## [Returns](#id3)
 
 | type | description |
 | --- | --- |
 | string |  |
 
-## [getCurrentTime()](#getcurrenttime)
+### getCurrentTime()
 
 Returns the elapsed time (in seconds) of the animation.
 
-### Returns
+## [Returns](#id4)
 
 | type | description |
 | --- | --- |
 | number |  |
 
-## [getCurrentTimeLabel()](#getcurrenttimelabel)
+### getCurrentTimeLabel()
 
 Returns the current animation time as a formatted String h:mm:ss (hours:minutes:seconds)
 
-### Returns
+## [Returns](#id5)
 
 | type | description |
 | --- | --- |
 | string |  |
 
-## [setFollowCamera(followCam)](#setfollowcamera-followcam)
+### setFollowCamera(followCam)
 
 Whether a playing animation updates the camera position.
 
-### Parameters
+## [Parameters](#id6)
 
 | followCam*   boolean | true to allow animation to update camera position (default behavior). |
 | --- | --- |
 
 * Required
 
-### Returns
+## [Returns](#id7)
 
 | type | description |
 | --- | --- |
 | boolean | true if the operation was successful. |
 
-## [isFollowingCamera()](#isfollowingcamera)
+### isFollowingCamera()
 
-### Returns
+## [Returns](#id8)
 
 | type | description |
 | --- | --- |
 | boolean | Whether animations will update the camera’s position (true) or not (false) |
 
-## [setSpeedModifier(value)](#setspeedmodifier-value)
+### setSpeedModifier(value)
 
 Changes the speed at which the animation is played. Use value 1 to run the animation at default speed, use value 2 to run it at double the speed, use value 0.5 to run it at half the speed.
 
-### Parameters
+## [Parameters](#id9)
 
 | value*   number | A multiplier for the animation’s elapsed time. |
 | --- | --- |
 
 * Required
 
-## [getSpeedModifier()](#getspeedmodifier)
+### getSpeedModifier()
 
-### Returns
+## [Returns](#id10)
 
 | type | description |
 | --- | --- |
 | number | The playback speed multiplier. |
 
-## [setLooping(loop)](#setlooping-loop)
+### setLooping(loop)
 
 Sets whether the animation rewinds and plays as soon as the animation finishes playing.
 
-### Parameters
+## [Parameters](#id11)
 
 | loop*   boolean | true to have the animation loop continuously. |
 | --- | --- |
 
 * Required
 
-## [isLooping()](#islooping)
+### isLooping()
 
-### Returns
+## [Returns](#id12)
 
 | type | description |
 | --- | --- |
 | boolean | Whether the animation will loop continuously. |
 
-## [onToolbarCreated(toolbar)](#ontoolbarcreated-toolbar)
+### onToolbarCreated(toolbar)
 
 Invoked by the viewer when the toolbar UI is available.
 
-### Parameters
+## [Parameters](#id13)
 
 | toolbar*   [Autodesk.Viewing.UI.ToolBar](UI-ToolBar.md) | toolbar instance. |
 | --- | --- |
 
 * Required
 
-## [openPanel()](#openpanel)
+### openPanel()
 
 Opens a panel with options to configure the animation extension.
 
-## [activate()](#activate)
+### activate()
 
 Plays the animation.
 
-## [deactivate()](#deactivate)
+### deactivate()
 
 Pauses the animation.
 
-## [isActive()](#isactive)
+### isActive()
 
-### Returns
+## [Returns](#id14)
 
 | type | description |
 | --- | --- |

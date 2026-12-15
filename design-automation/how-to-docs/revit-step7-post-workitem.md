@@ -65,6 +65,9 @@ To create a work item to execute the Activity DeleteWallsActivity:
 > | --- | --- |
 > | `activityId` | The target Activity defined by “owner.activity+alias”(`<YOUR_NICKNAME>.DeleteWallsActivity+test`) this WorkItem will execute. |
 > | `arguments` | The argument list that is required by the Activity (`DeleteWallsActivity`):       - `rvtFile` - The URN of the input file that the Automation Service must “get” from OSS.   - `result` - The URN of the output file that the Automation Service must “put” (upload) to OSS. |
+> | `priority` | `(Beta)` Optional. The priority tier of this WorkItem.       - Supported values are `P1` and `P3`, case-insensitive.   - `P3`, the standard queue, is equivalent to leaving it out.   - Any other value is rejected with an error.   - See [beta limits and terms](https://aps.autodesk.com/en/docs/design-automation/v3/developers_guide/beta-compute-options/).   - Send feedback and questions about the beta at [feedback.autodesk.com/flexiblecompute](https://feedback.autodesk.com/flexiblecompute). |
+> | `memoryGb` | `(Beta)` The memory (GB) available to process a WorkItem, only for Revit.       - Supported values are `32` and `64`.   - Defaults to `32`.   - See [beta limits and terms](https://aps.autodesk.com/en/docs/design-automation/v3/developers_guide/beta-compute-options/).   - Send feedback and questions about the beta at [feedback.autodesk.com/flexiblecompute](https://feedback.autodesk.com/flexiblecompute). |
+> | `gpu` | `(Beta)` Whether a GPU is available to process a WorkItem, only for Revit.       - Set it to `true` to use a GPU. It requires `memoryGb` set to `64`.   - Defaults to `false`.   - See [beta limits and terms](https://aps.autodesk.com/en/docs/design-automation/v3/developers_guide/beta-compute-options/).   - Send feedback and questions about the beta at [feedback.autodesk.com/flexiblecompute](https://feedback.autodesk.com/flexiblecompute). |
 
 ### Response
 
@@ -127,6 +130,60 @@ Show More
 | `reportUrl` | The URL to get the report log for this WorkItem’s execution. |
 
 ## [Additional notes](#additional-notes)
+
+The optional WorkItem attribute `priority` places a WorkItem in a priority queue rather than the standard queue. Priority affects the position of the WorkItem in the queue; it is not a commitment on queue time, processing time or completion time. During the beta, each client ID can have one `P1` WorkItem. A second `P1` request is rejected with an error that includes the reason.
+
+To check whether Priority Pass is available for an engine, call `[GET] /engines/{id}`. The response includes `"priorityPass": true` when it is. If Priority Pass is not available, a `P1` request fails with an error. It does not fall back to the standard queue.
+
+**Process a priority WorkItem**
+
+To use a priority queue, add `"priority": "P1"` to the WorkItem payload.
+
+```
+{
+  "activityId": "<YOUR_APP_NICKNAME>.DeleteWallsActivity+test",
+  "arguments": { ... },
+  "priority": "P1"
+}
+
+```
+
+For when to use Priority Pass, the beta limits and the beta terms, see [High Memory, GPU and Priority Pass (Beta)](https://aps.autodesk.com/en/docs/design-automation/v3/developers_guide/beta-compute-options/).
+
+By default, a WorkItem is processed with 32 GB of memory and no GPU. Two optional attributes, `memoryGb` and `gpu`, give it more memory or a GPU. They are supported for Revit only; on any other engine, the WorkItem is rejected with an error.
+
+**Process a WorkItem with 64 GB of memory**
+
+Add `"memoryGb": 64` to the WorkItem payload:
+
+```
+{
+  "activityId": "<YOUR_APP_NICKNAME>.DeleteWallsActivity+test",
+  "arguments": { ... },
+  "memoryGb": 64
+}
+
+```
+
+**Process a WorkItem with a GPU**
+
+Add `"gpu": true` together with `"memoryGb": 64`. `"gpu": true` without `"memoryGb": 64` is rejected with an error.
+
+```
+{
+  "activityId": "<YOUR_APP_NICKNAME>.DeleteWallsActivity+test",
+  "arguments": { ... },
+  "memoryGb": 64,
+  "gpu": true
+}
+
+```
+
+**See what the WorkItem was processed with**
+
+When you send `memoryGb` or `gpu`, the WorkItem status returned by `[GET] /workitems/{id}`, the “Job Status” section of the report, and the `onComplete` callback include the values you sent. When you send `memoryGb`, all three also report the peak memory the WorkItem used, in `stats.megabytesPeakRam`. A WorkItem sent without either attribute gets no new fields.
+
+For when to use High Memory or GPU, the beta limits and the beta terms, see [High Memory, GPU and Priority Pass (Beta)](https://aps.autodesk.com/en/docs/design-automation/v3/developers_guide/beta-compute-options/).
 
 If an input argument of an Activity requires JSON values, the JSON values can be embedded in the WorkItem itself.
 

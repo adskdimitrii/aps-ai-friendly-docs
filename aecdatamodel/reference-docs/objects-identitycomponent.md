@@ -8,7 +8,7 @@ Objects
 
 # IdentityComponent
 
-[](#)
+[](https://graphql.org/)
 
 Component that contains identity information of an entity
 

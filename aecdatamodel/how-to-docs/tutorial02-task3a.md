@@ -77,7 +77,7 @@ The [elementsByElementGroup](https://aps.autodesk.com/en/docs/aecdatamodel/v1/re
 > > Show More
 > **Query Variables**
 >
-> 1. In the Query Variables Pane, replace the value of the `elementGroupId` variable with the elementGroup ID that you used in [Navigate to Elementgroups](https://aps.autodesk.com/en/docs/aecdatamodel/v1/tutorials/tutorial-01/nav-elements/) of previous tutorial.
+> 1. In the Query Variables Pane, replace the value of the `elementGroupId` variable with the elementGroup ID that you used in [Navigate to Elementgroups](tutorial01-nav-elements.md) of previous tutorial.
 > 2. In the Query Variables Pane, replace the value of the [``](#id2)propertyFilter [``](#id4)with the property filter of your choice.
 > **Note**: To know about the list of supported metadata filtering options, refer [Advanced Filtering Capabilities](https://aps.autodesk.com/en/docs/aecdatamodel/v1/developers_guide/filtering/advanced-filtering/) page.
 >

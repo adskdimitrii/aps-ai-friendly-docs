@@ -14,7 +14,7 @@ Context Menu object is the base class for the viewer’s context menus.
 
 ### Parameters
 
-| viewer*   [Autodesk.Viewing.Viewer3D](Viewing-Viewer3D.md) | Viewer instance. |
+| viewer*   [Viewer3D](Viewing-Viewer3D.md) | Viewer instance. |
 | --- | --- |
 
 * Required

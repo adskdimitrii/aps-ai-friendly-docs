@@ -8,7 +8,7 @@ Objects
 
 # GeometryPiece
 
-[](#)
+[](https://graphql.org/)
 
 Represents a Geometry Piece.
 

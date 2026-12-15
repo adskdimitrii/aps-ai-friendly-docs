@@ -8,7 +8,7 @@ Objects
 
 # AddExtensionPropertiesPayload
 
-[](#)
+[](https://graphql.org/)
 
 Payload for adding extension properties to elements.
 

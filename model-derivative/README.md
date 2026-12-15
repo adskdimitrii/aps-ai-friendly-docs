@@ -5,89 +5,50 @@ This document does not link to all references. If you can't find what you're loo
 <!-- GENERATED:CONTENT_SUMMARY:START -->
 ## Content Summary
 
-### HTTP API Reference — Translation Jobs
+The model-derivative domain has 49 Markdown files. It covers translating source design files into viewable or downloadable formats, and it covers extracting metadata, properties and geometry. The domain has two subdirectories: `http-docs/` (13 API reference pages) and `how-to-docs/` (36 step-by-step tutorials).
 
-Submit translation jobs and check supported formats.
+### Translation jobs and supported formats (HTTP reference, 2 files)
+Start a translation job and check which formats the service supports.
+- [POST /job](http-docs/http-job-POST.md): Submit a translation job for a source file (SVF/SVF2 for viewing, STL, OBJ and other outputs).
+- [GET /formats](http-docs/http-formats-GET.md): List the supported input and output formats.
 
-- [POST /job](http-docs/http-job-POST.md) — initiate a translation/derivative job
-- [GET /formats](http-docs/http-formats-GET.md) — list supported input/output formats
-- [POST /urn/references](http-docs/http-urn-references-POST.md) — set references for files with external dependencies
+### Manifest and derivatives (HTTP reference, 6 files)
+Check translation status, then retrieve or delete the derivatives that translation produced.
+- [GET /{urn}/manifest](http-docs/http-urn-manifest-GET.md): Get the manifest, which lists derivatives and translation status.
+- [DELETE /{urn}/manifest](http-docs/http-urn-manifest-DELETE.md): Delete the manifest and its derivatives.
+- [GET derivative download](http-docs/http-urn-manifest-derivativeurn-GET.md): Download a derivative.
+- [HEAD derivative](http-docs/http-urn-manifest-derivativeurn-HEAD.md): Check a derivative's headers without downloading it.
+- [GET signed cookies](http-docs/http-urn-manifest-derivativeUrn-signedcookies-GET.md): Get signed cookies for accessing derivatives, such as streaming to the viewer.
+- [GET thumbnail](http-docs/http-urn-thumbnail-GET.md): Get a thumbnail of the translated model.
 
-### HTTP API Reference — Manifest & Derivatives
+### Metadata and properties (HTTP reference, 4 files)
+Read model views and object properties from a translated model.
+- [GET /{urn}/metadata](http-docs/http-urn-metadata-GET.md): List the model views (GUIDs) in the model.
+- [GET /metadata/{guid}](http-docs/http-urn-metadata-guid-GET.md): Get the object tree for a model view.
+- [GET /metadata/{guid}/properties](http-docs/http-urn-metadata-guid-properties-GET.md): Get properties for all objects in a view.
+- [POST /metadata/{guid}/properties:query](http-docs/http-urn-metadata-guid-properties-query-POST.md): Query properties with filters and pagination.
 
-Retrieve, download, and manage derivative outputs and manifests (5 files).
+### References (HTTP reference, 1 file)
+- [POST /{urn}/references](http-docs/http-urn-references-POST.md): Set references between a parent file and its external references (xrefs).
 
-- [GET /urn/manifest](http-docs/http-urn-manifest-GET.md)
-- [DELETE /urn/manifest](http-docs/http-urn-manifest-DELETE.md)
-- [GET /urn/manifest/:derivativeUrn](http-docs/http-urn-manifest-derivativeurn-GET.md)
-- [HEAD /urn/manifest/:derivativeUrn](http-docs/http-urn-manifest-derivativeurn-HEAD.md)
-- [GET /urn/manifest/:derivativeUrn/signedcookies](http-docs/http-urn-manifest-derivativeUrn-signedcookies-GET.md)
+### Tutorial: prepare a file for the Viewer (10 files)
+These tutorials show how to authenticate, upload a source file to OSS, translate it and display the model in the Viewer. There is one about page and four task pages for each tutorial.
+- General files, 5 files: [About](how-to-docs/prep-file4viewer-about-this-tutorial.md), [Authenticate](how-to-docs/prep-file4viewer-task1-authenticate.md), [Upload to OSS](how-to-docs/prep-file4viewer-task2-upload_source_file_to_oss.md), [Translate](how-to-docs/prep-file4viewer-task3-translate-source-file.md), [Display model](how-to-docs/prep-file4viewer-task4-display_model.md).
+- Revit room and space info, 5 files: [About](how-to-docs/prep-roominfo4viewer-about-this-tutorial.md), [Translate](how-to-docs/prep-roominfo4viewer-task3-translate-source-file.md), [Display model](how-to-docs/prep-roominfo4viewer-task4-display_model.md). The authenticate and upload pages are also included.
 
-### HTTP API Reference — Metadata & Properties
+### Tutorial: translate and download other formats (15 files)
+Each tutorial has an about page and tasks for authentication, upload to OSS, translation and download.
+- Translate to OBJ, 5 files: [About](how-to-docs/translate-to-obj-about-this-tutorial.md), [Translate](how-to-docs/translate-to-obj-task3-translate-source-file.md), [Download OBJ](how-to-docs/translate-to-obj-task4-download-obj-file.md).
+- Translate a zip to STL, 5 files: [About](how-to-docs/translate-zip-to-stl-about-this-tutorial.md), [Translate](how-to-docs/translate-zip-to-stl-task3-translate-source-file.md), [Download STL](how-to-docs/translate-zip-to-stl-task4-download-stl-file.md).
+- Translate a file with xrefs to STL, 5 files: [About](how-to-docs/translate-source-file-containing-xref-about-this-tutorial.md), [Translate](how-to-docs/translate-source-file-containing-xref-task3-translate-source-file.md), [Download STL](how-to-docs/translate-source-file-containing-xref-task4-download-stl-file.md).
 
-Query model structure, geometry metadata, and object properties (4 files).
+### Tutorial: extract metadata and geometry (11 files)
+- Extract metadata, 5 files: [About](how-to-docs/xtract-metadata-about-this-tutorial.md), [Translate](how-to-docs/xtract-metadata-task3-translate-source-file.md), [Extract metadata](how-to-docs/xtract-metadata-task4-extract_metadata.md). The authenticate and upload pages are also included.
+- Extract geometry, 6 files: [About](how-to-docs/xtract-geometry-from-source-file-about-this-tutorial.md), [Extract metadata](how-to-docs/xtract-geometry-from-source-file-task4-extract_metadata.md), [Extract geometry](how-to-docs/xtract-geometry-from-source-file-task5-extract_geometry.md). The authenticate, upload and translate pages are also included.
 
-- [GET /urn/metadata](http-docs/http-urn-metadata-GET.md)
-- [GET /urn/metadata/:guid](http-docs/http-urn-metadata-guid-GET.md)
-- [GET /urn/metadata/:guid/properties](http-docs/http-urn-metadata-guid-properties-GET.md)
-- [POST /urn/metadata/:guid/properties/query](http-docs/http-urn-metadata-guid-properties-query-POST.md)
-
-### HTTP API Reference — Thumbnails
-
-- [GET /urn/thumbnail](http-docs/http-urn-thumbnail-GET.md) — retrieve a thumbnail image for a translated model
-
-### Tutorial: Prepare a File for the Viewer (5 files)
-
-End-to-end walkthrough uploading a source file to OSS, translating it, and displaying it in the viewer.
-
-- [About](how-to-docs/prep-file4viewer-about-this-tutorial.md)
-- [Task 1 — Authenticate](how-to-docs/prep-file4viewer-task1-authenticate.md)
-- [Task 2 — Upload to OSS](how-to-docs/prep-file4viewer-task2-upload_source_file_to_oss.md)
-- [Task 3 — Translate](how-to-docs/prep-file4viewer-task3-translate-source-file.md)
-- [Task 4 — Display Model](how-to-docs/prep-file4viewer-task4-display_model.md)
-
-### Tutorial: Prepare Room Info for the Viewer (5 files)
-
-Similar flow focused on extracting and displaying room information.
-
-- [About](how-to-docs/prep-roominfo4viewer-about-this-tutorial.md)
-- [Task 3 — Translate](how-to-docs/prep-roominfo4viewer-task3-translate-source-file.md)
-- [Task 4 — Display Model](how-to-docs/prep-roominfo4viewer-task4-display_model.md) + 2 more task files
-
-### Tutorial: Translate a File with Cross-References (5 files)
-
-Covers handling files that reference external assets, with STL download as output.
-
-- [About](how-to-docs/translate-source-file-containing-xref-about-this-tutorial.md)
-- [Task 3 — Translate](how-to-docs/translate-source-file-containing-xref-task3-translate-source-file.md)
-- [Task 4 — Download STL](how-to-docs/translate-source-file-containing-xref-task4-download-stl-file.md) + 2 more task files
-
-### Tutorial: Translate to OBJ (5 files)
-
-Upload a source file, translate to OBJ format, and download the result.
-
-- [About](how-to-docs/translate-to-obj-about-this-tutorial.md)
-- [Task 4 — Download OBJ](how-to-docs/translate-to-obj-task4-download-obj-file.md) + 3 more task files
-
-### Tutorial: Translate ZIP to STL (5 files)
-
-Package a model as a ZIP, translate it, and download an STL derivative.
-
-- [About](how-to-docs/translate-zip-to-stl-about-this-tutorial.md)
-- [Task 4 — Download STL](how-to-docs/translate-zip-to-stl-task4-download-stl-file.md) + 3 more task files
-
-### Tutorial: Extract Geometry from a Source File (6 files)
-
-Five-task tutorial covering upload, translation, metadata extraction, and geometry extraction.
-
-- [About](how-to-docs/xtract-geometry-from-source-file-about-this-tutorial.md)
-- [Task 4 — Extract Metadata](how-to-docs/xtract-geometry-from-source-file-task4-extract_metadata.md)
-- [Task 5 — Extract Geometry](how-to-docs/xtract-geometry-from-source-file-task5-extract_geometry.md) + 3 more task files
-
-### Tutorial: Extract Metadata (5 files)
-
-Focused walkthrough on pulling model metadata after translation.
-
-- [About](how-to-docs/xtract-metadata-about-this-tutorial.md)
-- [Task 4 — Extract Metadata](how-to-docs/xtract-metadata-task4-extract_metadata.md) + 3 more task files
+### Where to start
+- To translate a file for viewing, start with [Prepare a file for the Viewer](how-to-docs/prep-file4viewer-about-this-tutorial.md), then see [POST /job](http-docs/http-job-POST.md).
+- To check translation status, use [GET manifest](http-docs/http-urn-manifest-GET.md).
+- To read model data, use the metadata endpoints, starting with [GET metadata](http-docs/http-urn-metadata-GET.md).
+- Every tutorial follows the same sequence: authenticate, upload to OSS, translate, then consume the output.
 <!-- GENERATED:CONTENT_SUMMARY:END -->

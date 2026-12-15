@@ -1,59 +1,61 @@
-# signedresources/:id
+# oss/v2/signedresources/{hash}
 
 Source: https://aps.autodesk.com/en/docs/data/v2/reference/http/signedresources-:id-DELETE/
 
 ---
 
-Objects
+Delete Object Using Signed URL
 
 DELETE
 
-# signedresources/:id
+# oss/v2/signedresources/{hash}
 
-Delete a signed URL. A successful call to this endpoint requires bucket owner access.
+Deletes an object using an OSS signed URL.
+
+Only applications that own the bucket containing the object can call this operation.
 
 ## [Resource Information](#resource-information)
 
-| Method and URI | DELETE https://developer.api.autodesk.com/oss/v2/signedresources/:id |
+| Method and URI | DELETE https://developer.api.autodesk.com/oss/v2/signedresources/{hash} |
 | --- | --- |
-| Authentication Context | app-only |
+| Authentication Context | App only |
 | Required OAuth Scopes | `data:write` |
 | Data Format | JSON |
 
 ### Request
 
-## [URI Parameters](#uri-parameters)
+## [Headers](#headers)
 
-| id*   string | Id of signed resource |
+| Authorization*   string | Must be `Bearer <token>`, where `<token>` is a two-legged access token obtained via a [Client Credentials Grant flow](../../oauth/how-to-docs/get-2-legged-token.md). |
 | --- | --- |
+| x-ads-region   string | Specifies where the bucket containing the object is stored. Possible values are: <br>`US` - (Default) Data center for the US region.`EMEA` - Data center for the European Union, Middle East, and Africa.`AUS` - Data center for Australia.`CAN` - Data center for the Canada region.`DEU` - Data center for the Germany region.`IND` - Data center for the India region.`JPN` - Data center for the Japan region.`GBR` - Data center for the United Kingdom region. |
 
 * Required
 
 ### Request
 
-## [Query String Parameters](#query-string-parameters)
+## [URI Parameters](#uri-parameters)
 
-| region   enum | The region where the bucket resides   Acceptable values: `US`, `EMEA` Default: `US` |
+| hash   string | The ID component of the signed URL. <br>**Note:** The signed URL returned by [Generate Signed OSS URL](http-signedresources--id-GET.md) contains `hash` as a URI parameter. |
 | --- | --- |
 
 ### Response
 
 ## [HTTP Status Code Summary](#http-status-code-summary)
 
-| 200   OK |  |
+| 200   OK | The object was deleted successfully. |
 | --- | --- |
-| 401   UNAUTHORIZED | The supplied Authorization header was not valid or the supplied token scope was not acceptable. Verify authentication and try again. |
-| 403   FORBIDDEN | The Authorization was successfully validated but permission is not granted. Don’t try again unless you solve permissions first. |
-| 404   NOT FOUND | Hash does not exist. |
-| 500   INTERNAL SERVER ERROR | Internal failure while processing the request, reason depends on error. |
+| 400   Bad Request | OSS was unable to process the request. The syntax of the request is malformed or the request is missing a required header. Do not repeat the request without fixing the issue. The response body may indicate what is wrong with the request |
+| 401   Unauthorized | The supplied authorization header was not valid or the supplied token scope was not acceptable. Verify authentication and try again. |
+| 403   Forbidden | The request was successfully validated but lacking the required permissions. Verify your credentials and permissions before you send this request again. |
+| 404   Not Found | The requested resource could not be found. Verify the IDs of the resources you requested before you send this request again. |
+| 500   Internal Server Error | An unexpected error occurred on the server, preventing it from completing your request. Please try again later. If the issue persists, contact the support team for assistance. |
 
 ### Response
 
 ## [Body Structure (200)](#body-structure-200)
 
-For a successful delete request, an HTTP 200 will be returned with a text response body:
-
-Signed resource deleted successfully: <ID>
+Response for 200 has no body.
 
 ## [Example](#example)
 

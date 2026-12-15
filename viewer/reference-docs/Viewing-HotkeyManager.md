@@ -8,9 +8,9 @@ Autodesk.Viewing
 
 # HotkeyManager
 
-## [new HotkeyManager()](#new-hotkeymanager)
-
 Management of hotkeys for the viewer.
+
+## [new HotkeyManager()](#new-hotkeymanager)
 
 # Methods
 
@@ -44,7 +44,7 @@ Expand all
 
 | id*   string | The id for this hotkey set. |
 | --- | --- |
-| hotkeys*   Array.<Autodesk.Viewing.HotkeyManager~Hotkey> | The list of hotkeys. |
+| hotkeys*   Array.<HotkeyManager~Hotkey> | The list of hotkeys. |
 | options   object | An optional dictionary of options for this hotkey set. |
 | tryUntilSuccess   boolean | When true, the onPress callback will be called until it returns true or the hotkey state changes. The onRelease callback will be called until it returns true or until the combination is reengaged. Stops propagation through the stack. Non-blocking. |
 
@@ -77,9 +77,9 @@ Removes hotkeys associated with an ID from the stack.
 
 ### Parameters
 
-| event* | Event to handle |
+| event*   KeyboardEvent | Event to handle |
 | --- | --- |
-| keyCode* | Key code |
+| keyCode*   number | Key code |
 
 * Required
 
@@ -87,9 +87,9 @@ Removes hotkeys associated with an ID from the stack.
 
 ### Parameters
 
-| event* | Event to handle |
+| event*   KeyboardEvent | Event to handle |
 | --- | --- |
-| keyCode* | Key code |
+| keyCode*   number | Key code |
 
 * Required
 

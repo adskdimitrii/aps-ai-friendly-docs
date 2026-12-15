@@ -61,7 +61,7 @@ For this exercise, we request all elements instances with
 >
 >
 >
-> > - In the Query Variables Pane, replace the value of the elementGroupId variable with the elementGroupId that you used in [Navigate to ElementGroups](https://aps.autodesk.com/en/docs/aecdatamodel/v1/tutorials/tutorial-01/nav-elements/) of previous tutorial.
+> > - In the Query Variables Pane, replace the value of the elementGroupId variable with the elementGroupId that you used in [Navigate to ElementGroups](tutorial01-nav-elements.md) of previous tutorial.
 > > - In the Query Variables Pane, replace the value of the property filter with the property filter of your choice. For ease of understanding, here we have filtered based on property name from the category of windows.
 > > **Note**: For information on the supported metadata filtering options, refer to the [Advanced Filtering Capabilities](https://aps.autodesk.com/en/docs/aecdatamodel/v1/developers_guide/filtering/advanced-filtering/) page.
 > >
@@ -121,7 +121,7 @@ For this exercise, we request all elements instances with
 > > Show More
 
 After working through the steps mentioned above, you should see a screen similar to the following image:
-> **Note**: In some elementGroups, element instances may directly refer to material elements. In these cases, we use a query similar to [step 2](https://aps.autodesk.com/en/docs/aecdatamodel/v1/tutorials/tutorial-02/task6a/#step-2-list-the-instance-of-elements-referencing-the-concrete-material-directly). However, in other elementGroups, material elements are referenced by Type elements. In such cases, we use a query similar to [step 3](https://aps.autodesk.com/en/docs/aecdatamodel/v1/tutorials/tutorial-02/task6a/#step-3-list-the-instance-of-elements-which-references-concrete-material-through-a-type-for-every-type-element), where we list the Type that references the material.
+> **Note**: In some elementGroups, element instances may directly refer to material elements. In these cases, we use a query similar to [step 2](tutorial02-task6a.md#step-2-list-the-instance-of-elements-referencing-the-concrete-material-directly). However, in other elementGroups, material elements are referenced by Type elements. In such cases, we use a query similar to [step 3](tutorial02-task6a.md#step-3-list-the-instance-of-elements-which-references-concrete-material-through-a-type-for-every-type-element), where we list the Type that references the material.
 
 ## [Step 2: List Element Instances Having Concrete Material](#step-2-list-element-instances-having-concrete-material)
 
@@ -172,7 +172,7 @@ List the elements Instance having different types of concrete material. For this
 >
 >
 >
-> > - In the Query Variables Pane, replace the value of the `elementGroupId` variable with the elementGroup ID that you used in [Navigate to ElementGroups](https://aps.autodesk.com/en/docs/aecdatamodel/v1/tutorials/tutorial-01/nav-elements/) of previous tutorial.
+> > - In the Query Variables Pane, replace the value of the `elementGroupId` variable with the elementGroup ID that you used in [Navigate to ElementGroups](tutorial01-nav-elements.md) of previous tutorial.
 > > - In the Query Variables Pane, replace the value of the `property filter` with the property filter of your choice. For ease of understanding, here we have filtered based on property filter as reference.structural Material.
 > > **Note**: For information on the supported metadata filtering options, refer to the [Advanced Filtering Capabilities](https://aps.autodesk.com/en/docs/aecdatamodel/v1/developers_guide/filtering/advanced-filtering/) page.
 > >
@@ -13972,7 +13972,7 @@ In some cases, the material elements are referenced by Type elements which are i
 >
 >
 >
-> > - In the Query Variables Pane, replace the value of the `elementGroupId` variable with the `elementGroupId` that you used in [Navigate to Elementgroups](https://aps.autodesk.com/en/docs/aecdatamodel/v1/tutorials/tutorial-01/nav-elements/) of previous tutorial.
+> > - In the Query Variables Pane, replace the value of the `elementGroupId` variable with the `elementGroupId` that you used in [Navigate to Elementgroups](tutorial01-nav-elements.md) of previous tutorial.
 > > - In the Query Variables Pane, replace the value of the property filter with the property filter of your choice. For ease of understanding, here we have filtered based on property filter as reference.structural Material.
 > > **Note**: For information on the supported metadata filtering options, refer to the [Advanced Filtering Capabilities](https://aps.autodesk.com/en/docs/aecdatamodel/v1/developers_guide/filtering/advanced-filtering/) page.
 > >

@@ -8,7 +8,7 @@ Autodesk.Viewing
 
 # Document
 
-## [new Document(dataJSON, path, acmsession)](#new-document-datajson-path-acmsession)
+## [new Document(dataJSON, path, acmsession, acmscope)](#new-document-datajson-path-acmsession-acmscope)
 
 Allows the client to load the model data from the cloud, it gives access to the root and provides a method for finding elements by id.
 
@@ -20,6 +20,7 @@ Typically, you load the document from APS, parse it for the required content (fo
 | --- | --- |
 | path*   string | Path/URL where dataJSON was fetched from. |
 | acmsession   string | ACM session ID. |
+| acmscope   string | ACM scope ID. |
 
 * Required
 
@@ -33,8 +34,8 @@ Static method to load the translation’s manifest data from an APS endpoint.
 
 | documentId*   string | The URN of the file. |
 | --- | --- |
-| onSuccessCallback*   Autodesk.Viewing.Document~loadSuccessCallback | A function that is called when load succeeds. |
-| onErrorCallback*   Autodesk.Viewing.Document~loadErrorCallback | A function that is called when load fails. |
+| onSuccessCallback*   DocumentLoadSuccessCallback | A function that is called when load succeeds. |
+| onErrorCallback*   DocumentLoadErrorCallback | A function that is called when load fails. |
 | options   object | An optional object that allows configuring manually the manifest request attributes - such as headers, endpoint etc. |
 
 * Required
@@ -68,4 +69,4 @@ Returns a BubbleNode instance, encapsulating the current document manifest JSON.
 
 | type | description |
 | --- | --- |
-| [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) |  |
+| [BubbleNode](Viewing-BubbleNode.md) |  |

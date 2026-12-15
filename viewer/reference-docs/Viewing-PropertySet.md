@@ -8,7 +8,7 @@ Autodesk.Viewing
 
 # PropertySet
 
-The PropertySet class allows for aggregation of properties with the same names and categories. To get an instance of this class use [Autodesk.Viewing.Model#getPropertySet](Viewing-Model.md#getPropertySet/).
+The PropertySet class allows for aggregation of properties with the same names and categories. To get an instance of this class use [Model#getPropertySetAsync](Viewing-Model.md#getPropertySetAsync/).
 
 ## [new PropertySet(result)](#new-propertyset-result)
 
@@ -22,11 +22,11 @@ The PropertySet class allows for aggregation of properties with the same names a
 ### Examples
 
 ```
-const dbIds = viewer.getSelection();
-// Use the model's getPropertySet to get the PropertySet instance for the specified dbIds
-viewer.model.getPropertySet(dbIds).then((propSet) => {
+// Use the model's getPropertySetAsync to get the PropertySet instance for the selected dbIds
+for (const { model, selection } of viewer.getAggregateSelection()) {
+   const propSet = await model.getPropertySetAsync(selection);
    // iterate, aggregate, etc
-});
+}
 
 ```
 
@@ -47,7 +47,7 @@ Iterates over all of the common properties. The callback is invoked on each key 
 
 ## [getAggregation(properties)](#getaggregation-properties)
 
-Returns an object containing aggregated values. see [Autodesk.Viewing.PropertySet#forEach](Viewing-PropertySet.md#forEach/)
+Returns an object containing aggregated values. see [PropertySet#forEach](Viewing-PropertySet.md#forEach/)
 
 ### Parameters
 
@@ -77,7 +77,7 @@ propertySet.forEach((key, properties) => {
 
 Returns an object with a key representing the property’s displayValue and the value being all of the property names associated with it.
 
-see [Autodesk.Viewing.PropertySet#forEach](Viewing-PropertySet.md#forEach/) see [PropertyResult](globals-TypeDefs-PropertyResult.md)
+see [PropertySet#forEach](Viewing-PropertySet.md#forEach/) see [PropertyResult](globals-TypeDefs-PropertyResult.md)
 
 ### Parameters
 
@@ -157,7 +157,7 @@ Merges the passed in PropertySet map with the current PropertySet’s map.
 
 ### Parameters
 
-| propertySet*   [Autodesk.Viewing.PropertySet](Viewing-PropertySet.md) | A PropertySet instance |
+| propertySet*   [PropertySet](Viewing-PropertySet.md) | A PropertySet instance |
 | --- | --- |
 
 * Required
@@ -166,4 +166,4 @@ Merges the passed in PropertySet map with the current PropertySet’s map.
 
 | type | description |
 | --- | --- |
-| [Autodesk.Viewing.PropertySet](Viewing-PropertySet.md) | returns from the passed in propertySet merged |
+| [PropertySet](Viewing-PropertySet.md) | returns from the passed in propertySet merged |

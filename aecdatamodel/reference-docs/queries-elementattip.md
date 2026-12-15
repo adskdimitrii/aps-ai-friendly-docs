@@ -8,7 +8,7 @@ Queries
 
 # elementAtTip
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves element using given ID.
 

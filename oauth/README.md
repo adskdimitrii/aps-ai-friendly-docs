@@ -5,59 +5,50 @@ This document does not link to all references. If you can't find what you're loo
 <!-- GENERATED:CONTENT_SUMMARY:START -->
 ## Content Summary
 
-### Overview & Fundamentals
+The `oauth` domain covers Autodesk Platform Services (APS) authentication and authorization: app setup, token flows (2-legged, 3-legged, PKCE, OpenID), scopes, rate limits, and the HTTP endpoints behind them. It has 26 files in 3 subdirectories.
 
-Introductory and conceptual material covering OAuth basics, a developer field guide, and error handling guidance. 4 files.
+### Getting started and app concepts (about 6 files)
+Conceptual guides on how APS authentication works and which app type to choose.
+- [Overview](developers-guide-docs/overview.md): introduction to APS authentication.
+- [Basics](developers-guide-docs/basics.md): core OAuth concepts.
+- [Field guide](developers-guide-docs/field-guide.md): practical guidance for choosing flows.
+- [App types](developers-guide-docs/App-types-App-types.md): comparison of app types.
+- [Machine-to-machine apps](developers-guide-docs/App-types-Machine-to-machine.md)
+- [Native apps](developers-guide-docs/App-types-native.md)
+- [Traditional web apps](developers-guide-docs/App-types-traditionalweb.md)
 
-- [Overview](developers-guide-docs/overview.md)
-- [Basics](developers-guide-docs/basics.md)
-- [Field Guide](developers-guide-docs/field-guide.md)
-- [Error Handling](developers-guide-docs/error_handling.md)
+### Scopes, security and errors (about 3 files)
+- [Scopes](developers-guide-docs/scopes.md): the scopes that control what an access token can do.
+- [Asymmetric encryption](developers-guide-docs/asymmetric-encryption.md): RS256-signed tokens and the public keys used to verify them.
+- [Error handling](developers-guide-docs/error_handling.md): common OAuth error responses and how to resolve them.
 
-### Application Types
+### Rate limiting (2 files)
+- [OAuth rate limits](developers-guide-docs/rate-limiting-oauth-rate-limits.md)
+- [Forge rate limits](developers-guide-docs/rate-limiting-forge-rate-limits.md)
 
-Conceptual guides covering the different OAuth app types supported by APS: generic app types, machine-to-machine (2-legged), native/desktop, and traditional web apps. 4 files.
+### Tutorials: app creation and tokens (7 files)
+Step-by-step how-to guides.
+- [Create an app](how-to-docs/create-app.md): register an app and get credentials.
+- [Get a 2-legged token](how-to-docs/get-2-legged-token.md): app-only authentication.
+- [Get a 3-legged token](how-to-docs/get-3-legged-token.md): user-authorized access via the authorization code flow.
+- [Get a 3-legged token with PKCE](how-to-docs/get-3-legged-token-pkce-get-3-legged-token-pkce.md): for public clients such as native and single-page apps.
+- [Get a 3-legged token with PKCE (private client)](how-to-docs/get-3-legged-token-pkce-get-3-legged-token-pkce-private.md)
+- [Code challenge](how-to-docs/code-challenge.md): generate the PKCE code verifier and challenge.
+- [Get an ID token](how-to-docs/get-ID-token.md): OpenID Connect identity tokens.
 
-- [App Types Overview](developers-guide-docs/App-types-App-types.md)
-- [Machine-to-Machine Apps](developers-guide-docs/App-types-Machine-to-machine.md)
-- [Native Apps](developers-guide-docs/App-types-native.md)
-- [Traditional Web Apps](developers-guide-docs/App-types-traditionalweb.md)
+### HTTP endpoint reference (7 files)
+One file per OAuth endpoint.
+- [GET /authorize](http-docs/http-authorize-GET.md): start the 3-legged authorization flow.
+- [POST /token](http-docs/http-gettoken-POST.md): get or refresh access tokens.
+- [POST /introspect](http-docs/http-introspect-POST.md): check whether a token is active and what it grants.
+- [POST /revoke](http-docs/http-revoke-POST.md): revoke access or refresh tokens.
+- [GET /logout](http-docs/http-logout-GET.md): end the user's session.
+- [GET /keys](http-docs/http-asymmetrickeys-GET.md): public keys (JWKS) for token verification.
+- [GET OpenID configuration](http-docs/http-openid-GET.md): OpenID Connect discovery document.
 
-### Scopes & Security
-
-Reference material on OAuth scopes and asymmetric encryption used in token signing. 2 files.
-
-- [Scopes](developers-guide-docs/scopes.md)
-- [Asymmetric Encryption](developers-guide-docs/asymmetric-encryption.md)
-
-### Rate Limiting
-
-Rate limit guidance specific to OAuth endpoints and the broader Forge/APS platform. 2 files.
-
-- [OAuth Rate Limits](developers-guide-docs/rate-limiting-oauth-rate-limits.md)
-- [Forge Rate Limits](developers-guide-docs/rate-limiting-forge-rate-limits.md)
-
-### Authentication Flows (How-To)
-
-Step-by-step guides for obtaining tokens and setting up an application. Covers 2-legged, 3-legged, PKCE, and ID token flows.
-
-- [Create an App](how-to-docs/create-app.md)
-- [Get 2-Legged Token](how-to-docs/get-2-legged-token.md)
-- [Get 3-Legged Token](how-to-docs/get-3-legged-token.md)
-- [Get 3-Legged Token (PKCE)](how-to-docs/get-3-legged-token-pkce-get-3-legged-token-pkce.md)
-- [Get 3-Legged Token (PKCE – Private Client)](how-to-docs/get-3-legged-token-pkce-get-3-legged-token-pkce-private.md)
-- [Generate Code Challenge](how-to-docs/code-challenge.md)
-- [Get ID Token](how-to-docs/get-ID-token.md)
-
-### HTTP API Reference
-
-Full HTTP endpoint documentation for the OAuth API. 7 endpoints.
-
-- [GET /authorize](http-docs/http-authorize-GET.md)
-- [POST /gettoken](http-docs/http-gettoken-POST.md)
-- [POST /revoke](http-docs/http-revoke-POST.md)
-- [POST /introspect](http-docs/http-introspect-POST.md)
-- [GET /logout](http-docs/http-logout-GET.md)
-- [GET /openid-configuration](http-docs/http-openid-GET.md)
-- [GET /asymmetrickeys](http-docs/http-asymmetrickeys-GET.md)
+### Where to look
+- To choose an app type or flow, start with [Overview](developers-guide-docs/overview.md) and [App types](developers-guide-docs/App-types-App-types.md).
+- For working token flows, see `how-to-docs/`.
+- For request and response parameters, see `http-docs/`.
+- For errors, scopes and limits, see `developers-guide-docs/`.
 <!-- GENERATED:CONTENT_SUMMARY:END -->

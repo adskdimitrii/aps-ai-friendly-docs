@@ -8,7 +8,7 @@ Objects
 
 # Ellipse
 
-[](#)
+[](https://graphql.org/)
 
 Represents an Ellipse geometry
 

@@ -54,7 +54,7 @@ The [elementGroupsByHub](../reference-docs/queries-elementgroupsbyhub.md) query 
 > > >
 > > > Show More
 >
-> 2. In the Query Variables Pane, replace the value of the `hubId` variable with the hub ID of the project obtained previously in [Get Started with AEC Data Model API’ tutorial’s Get Hubs](https://aps.autodesk.com/en/docs/aecdatamodel/v1/tutorials/tutorial-01/gethubs/#step-1-request-a-list-of-hubs) task.
+> 2. In the Query Variables Pane, replace the value of the `hubId` variable with the hub ID of the project obtained previously in [Get Started with AEC Data Model API’ tutorial’s Get Hubs](tutorial01-gethubs.md#step-1-request-a-list-of-hubs) task.
 > 3. In the Query variables pane, set the metadata filter according to your preferences. This will allow you to query the data that you need.
 > 4. In the Query variables pane, set the pagination limit to any required value. For clarity, we are setting the limit value to 5.
 >

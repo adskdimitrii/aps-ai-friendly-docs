@@ -8,7 +8,7 @@ Objects
 
 # BCurve
 
-[](#)
+[](https://graphql.org/)
 
 Represents a BCurve geometry.
 

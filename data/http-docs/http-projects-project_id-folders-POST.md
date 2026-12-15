@@ -64,7 +64,8 @@ Expand all
 | extension*   object | The object containing information on the base attributes of the extension of an object. |
 | type*   string | The type of folder extension. <br>For BIM 360 Docs folders, use `folders:autodesk.bim360:Folder`.<br>For all other services, use `folders:autodesk.core:Folder`. |
 | version*   string | The version of the folder extension type. The current version is `1.0.` |
-| data   object | The data object. |
+| data   object | Additional folder properties. <br>Contains extended properties for this resource based on the extension schema type and version. The ability to add these properties depends on whether the schema type and version allow it. |
+| description   string | The description of the folder (0-255 characters). This property is only available for folders in Forma projects. |
 | relationships*   object | The resources that share a relationship with this resource. |
 | parent*   object | Information on the parent resource of this resource. |
 | data*   object | The data object. |
@@ -98,9 +99,15 @@ Expand all
 | self   object | An object containing an API link property. |
 | href   string | A hyperlink reference to this resource. |
 | data   object | The object containing information on the folder. |
-| type   enum:string | The type of this resource. Will always be: `folders` |
-| id   string | The unique identifier of the folder. |
 | attributes   object | The attributes of the folder. |
+| extension   object | The extension object of the data. |
+| data   object | A collection of properties applied to the folder. |
+| description   string | The description of the folder (0-255 characters). This property is only available for folders in Forma projects. |
+| namingStandardIds   array: string | A list of file naming standard IDs that have been applied to the folder. <br>Note that we currently support one file naming standard per project.<br>Note that this feature is only available for BIM 360 projects.<br>To get the details of a file naming standard, call [GET naming-standards](../../acc/http-docs/http-document-management-naming-standards-id-GET.md).<br>To learn more about the file naming standard feature, see the [BIM 360 File Naming Standard](https://help.autodesk.com/view/BIM360D/ENU/?guid=Common_Data_Environment) help documentation. |
+| type   string | The type of resource. |
+| version   string | The version of the folder’s type. |
+| schema   object | An object containing an API link property. |
+| href   string | A hyperlink reference to this resource. |
 | name   string | The name of the folder. |
 | displayName   string | Note that this field is reserved for future releases and should not be used. Use `attributes.name` for the folder name. |
 | objectCount   int | The number of objects inside the folder. |
@@ -112,13 +119,8 @@ Expand all
 | lastModifiedUserName   string | The name of the user who last modified the folder. |
 | lastModifiedTimeRollup   datetime: ISO 8601 | The date and time the folder or any of its children were last updated. |
 | hidden   boolean | The folder’s current visibility state. |
-| extension   object | The extension object of the data. |
-| type   string | The type of resource. |
-| version   string | The version of the folder’s type. |
-| schema   object | An object containing an API link property. |
-| href   string | A hyperlink reference to this resource. |
-| data   object | A collection of properties applied to the folder. |
-| namingStandardIds   array: string | A list of file naming standard IDs that have been applied to the folder. <br>Note that we currently support one file naming standard per project.<br>Note that this feature is only available for BIM 360 projects.<br>To get the details of a file naming standard, call [GET naming-standards](../../acc/http-docs/http-document-management-naming-standards-id-GET.md).<br>To learn more about the file naming standard feature, see the [BIM 360 File Naming Standard](https://help.autodesk.com/view/BIM360D/ENU/?guid=Common_Data_Environment) help documentation. |
+| type   enum:string | The type of this resource. Will always be: `folders` |
+| id   string | The unique identifier of the folder. |
 | relationships   object | The relationship links associated with the folder, including `refs`, `links`, `parent`, and `contents.` |
 | parent   object | Information on resources that are found above this resource. |
 | links   object | The object containing information on links of related resources. |

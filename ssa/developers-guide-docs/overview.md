@@ -46,7 +46,7 @@ SSA provides comprehensive support for Autodesk Platform Services APIs:
 - **Forma/BIM 360 APIs**: Full support for three-legged Forma APIs including BIM 360 Docs, Forma Data Management, Cost, Build, Issues, Forms, and more.
 
 - **Revit Cloud Worksharing (RCW)**: Full compatibility with Revit Cloud Worksharing models through the RCM API.
-    **Note:** A license of either BIM Collaborate (READ) or BIM Collaborate Pro (READ/WRITE) is required to access RCW Models when using the RCM API with an SSA user. Additionally, the SSA user must be assigned “view+download” permissions to the folder where the model is located.
+    **Note:** A license of either BIM Collaborate (READ) or BIM Collaborate Pro (READ/WRITE) is required to access RCW Models when using the RCM API with an SSA user. Additionally, the SSA user must be assigned “view+download” permissions to the folder where the model is located. For full details and workarounds, see [Revit Cloud Worksharing](known-issues.md#revit-cloud-worksharing/) in Known Issues.
 
 - **Autodesk App Store**: SSAs work seamlessly with applications published on the Autodesk App Store. During the app publishing process, provide the same Client ID associated with your service account.
 
@@ -54,21 +54,25 @@ SSA provides comprehensive support for Autodesk Platform Services APIs:
 
 - **Application Identity Management:** SSAs represent applications or services rather than individual users, enabling automated workflows to operate without human sign-in requirements.
 - **Multiple SSAs per Application:** A single Client ID can have multiple SSAs, each with isolated access permissions and specific role assignments for different services.
-- **SSA Limits:** Each Client ID has a default limit of 10 SSAs. Higher limits require contacting Autodesk support via [ssa-requests@autodesk.com](mailto:ssa-requests%40autodesk.com) with specific requirements.
+- **SSA Limits:** Each Client ID has a default limit of 10 SSAs. To request a higher limit, see [SSA account limit](known-issues.md#ssa-account-limit/) in Known Issues.
 - **SSA Inactivity Policy:** SSAs that remain idle for 12 consecutive months are subject to deactivation and subsequent removal.
-- **Two-Legged Token Restrictions:** Data Management and Admin APIs accept both two-legged and three-legged access tokens by default. Client IDs can be restricted to only three-legged tokens (SSA access) for enhanced security by contacting [ssa-requests@autodesk.com](mailto:ssa-requests%40autodesk.com). Your request must include:
+- **Two-Legged Token Restrictions:** Data Management and Admin APIs accept both two-legged and three-legged access tokens by default. Client IDs can be restricted to only three-legged access tokens (SSA access) for enhanced security. Submit a request through [Get Help](https://aps.autodesk.com/get-help) on the APS portal (active [Autodesk Developer Network (ADN)](https://aps.autodesk.com/developer/overview/autodesk-developer-network-membership) membership required). Your request must include:
   * The Client ID
   * Proof of ownership using one of these methods:
-    + Request via the email address on file
+    + The email address on file for your APS app
     + Confirmation from your Autodesk Customer Success Manager (CSM) via Enterprise Business Agreement (EBA)
     + Involvement of an Autodesk Technical Solution Expert (TSE)
 - **App Store Integration**: SSAs are fully compatible with applications published on the Autodesk App Store, enabling secure automated workflows for marketplace applications.
 
 ## [Known issues](#known-issues)
 
-- **Admin API** – not yet supported for user-authorized operations (three-legged OAuth).
-- **Fusion Hubs** – not yet supported for SSA access.
-- **Automation API (Formerly Design Automation API)** – does not currently support the management of WorkItems with a three-legged access token. However, you can use three-legged access tokens obtained via SSAs to access ACC/BIM360 data.
+A handful of APIs and behaviors have current limitations when used with Secure Service Accounts. The most common ones to be aware of before you start building:
+
+- **Forma Build entitlements** — Sheets, Forms, Issues, Photos, and Review APIs each require an explicit Build subscription or license on the SSA robot, and the rules differ across modules.
+- **Unsupported APIs** — Fusion Hubs and the Forma Beta HTTP API are not yet supported for SSA.
+- **Token type confusion** — SSA calls often fail because the two-legged token from step 1 of the handshake is sent instead of the final three-legged SSA access token.
+
+For the complete list with statuses, affected endpoints, symptoms, and workarounds, see [Known Issues](known-issues.md).
 
 ## [Next steps](#next-steps)
 

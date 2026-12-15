@@ -46,7 +46,7 @@ Registers a profile. The profile will be overridden if a profile was already reg
 
 | fileExt*   String | file extension to register the profile settings with. |
 | --- | --- |
-| profileSettings*   [ProfileSettings](globals-TypeDefs-ProfileSettings.md), [Autodesk.Viewing.Profile](Viewing-Profile.md) | profile settings object or profile instance to register |
+| profileSettings*   [ProfileSettings](globals-TypeDefs-ProfileSettings.md), [Profile](Viewing-Profile.md) | profile settings object or profile instance to register |
 
 * Required
 
@@ -76,4 +76,4 @@ Returns a profile that is registered with the specific file type. If the file ty
 
 | type | description |
 | --- | --- |
-| [Autodesk.Viewing.Profile](Viewing-Profile.md) | Profile associated with the file extension. |
+| [Profile](Viewing-Profile.md) | Profile associated with the file extension. |

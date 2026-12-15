@@ -27,15 +27,14 @@ var options = {
     }
 };
 
-Autodesk.Viewing.Initializer(options, function() {
-    var htmlDiv = document.getElementById('forgeViewer');
-    viewer = new Autodesk.Viewing.GuiViewer3D(htmlDiv);
-    var startedCode = viewer.start();
-    if (startedCode > 0) {
-        console.error('Failed to create a Viewer: WebGL not supported.');
-        return;
-    }
-});
+await Autodesk.Viewing.Initializer(options);
+
+var htmlDiv = document.getElementById('forgeViewer');
+viewer = new Autodesk.Viewing.GuiViewer3D(htmlDiv);
+var startedCode = viewer.start();
+if (startedCode > 0) {
+    console.error('Failed to create a Viewer: WebGL not supported.');
+}
 
 ```
 

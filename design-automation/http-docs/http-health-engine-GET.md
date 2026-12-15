@@ -31,7 +31,7 @@ Gets the health status by Engine or for all Engines (Inventor, AutoCAD …).
 
 ## [URI Parameters](#uri-parameters)
 
-| engine   string | engine name, e.g. AutoCAD |
+| engine   string | Engine name. Possible values: `AutoCAD`, `Revit`, `Inventor`, `Fusion`, `3dsMax` |
 | --- | --- |
 
 ### Response

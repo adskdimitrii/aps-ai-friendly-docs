@@ -10,7 +10,7 @@ Autodesk.Viewing
 
 The ExtensionManager manages all the extensions available to the viewer. Register, retrieve, and unregister your extension using the singleton `Autodesk.Viewing.theExtensionManager`.
 
-You can load/unload your registered extension into a Viewer by invoking [viewer.loadExtension(id, options)](#loadExtension/) and [viewer.unloadExtension(id)](#unloadExtension/), respectively.
+You can load/unload your registered extension into a Viewer by invoking [viewer.loadExtension(id, options)](Viewing-Viewer3D.md#loadExtension/) and [viewer.unloadExtension(id)](Viewing-Viewer3D.md#unloadExtension/), respectively.
 
 ## [new ExtensionManager()](#new-extensionmanager)
 
@@ -34,7 +34,7 @@ Registers a new extension with the given id.
 | --- | --- |
 | boolean | True if the extension was successfully registered. |
 
-## [getExtension(extensionId)](#getextension-extensionid)
+## [getExtensionClass(extensionId)](#getextensionclass-extensionid)
 
 Returns the class representing the extension with the given id.
 
@@ -102,7 +102,7 @@ Returns the url path from where to download the extension; null if not registere
 
 | type | description |
 | --- | --- |
-| url, null | The url from where to download the extension; null if not download is needed. |
+| string, null | The url from where to download the extension; null if not download is needed. |
 
 ## [getRegisteredExtensions()](#getregisteredextensions)
 

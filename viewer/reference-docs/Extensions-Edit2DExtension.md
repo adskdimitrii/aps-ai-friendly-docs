@@ -12,9 +12,7 @@ Edit2D extension provides API for implementing 2D vector editing. Loading the ex
 
 The extension id is: `Autodesk.Edit2D`
 
-## [new Edit2DExtension()](#new-edit2dextension)
-
-### Examples
+## [Examples](#examples)
 
 ```
 viewer.loadExtension('Autodesk.Edit2D')

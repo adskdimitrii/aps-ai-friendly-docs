@@ -14,6 +14,7 @@ Config source: https://developer.doc.config.autodesk.com/bPlouYTd/aecdatamodel_v
 - https://aps.autodesk.com/en/docs/aecdatamodel/tutorials/extend_element_data/update_cost_property/
 - https://aps.autodesk.com/en/docs/aecdatamodel/tutorials/geometry/filter-elements-by-origin/
 - https://aps.autodesk.com/en/docs/aecdatamodel/tutorials/geometry/get-axis-origin-elements/
+- https://aps.autodesk.com/en/docs/aecdatamodel/tutorials/plant3d/query_plant3d_data/
 - https://aps.autodesk.com/en/docs/aecdatamodel/tutorials/revit_sync/query_sync_data/
 - https://aps.autodesk.com/en/docs/aecdatamodel/tutorials/tutorial01/elementsbycategory/
 - https://aps.autodesk.com/en/docs/aecdatamodel/tutorials/tutorial01/gethubs/

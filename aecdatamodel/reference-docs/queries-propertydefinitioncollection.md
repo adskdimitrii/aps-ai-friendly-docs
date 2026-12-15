@@ -8,7 +8,7 @@ Queries
 
 # propertyDefinitionCollection
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves property definition collection using given ID.
 

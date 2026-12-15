@@ -8,7 +8,7 @@ Objects
 
 # AuthoringClient
 
-[](#)
+[](https://graphql.org/)
 
 Client who authored the entity.
 

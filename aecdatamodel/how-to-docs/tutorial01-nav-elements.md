@@ -13,6 +13,11 @@ By the end of this guide, you will be able to:
 - Fetch elementGroup files available in a project.
 - Understand the options and fields in the documentation on the `elementGroupsByProject` query, the results, and versions.
 
+Note
+
+Most sources publish one elementGroup per model, but an AutoCAD Plant 3D project publishes **two** —
+one for P&ID (2D) data and one for piping (3D) data. If you are querying Plant 3D data, see [Query AutoCAD Plant 3D Project Data](plant3d-query_plant3d_data.md).
+
 You will use the following query in this guide:
 
 | Type | Operation | Description |
@@ -51,7 +56,7 @@ The [elementGroupsByProject](../reference-docs/queries-elementgroupsbyproject.md
 > > ```
 > > Show More
 >
-> 2. In the Query Variables Pane, enter the value of the `projectId` obtained from [Get Projects](https://aps.autodesk.com/en/docs/aecdatamodel/v1/tutorials/tutorial-01/getprojects/) topic.
+> 2. In the Query Variables Pane, enter the value of the `projectId` obtained from [Get Projects](tutorial01-getprojects.md) topic.
 >
 >
 >
@@ -160,6 +165,16 @@ The [elementGroupsByProject](../reference-docs/queries-elementgroupsbyproject.md
 
 After working through the steps mentioned above, you should see a screen similar to the following image:
 > 
+
+Note
+
+**Paginated results and empty pages.** Queries that search across sub-folders, such as `elementGroupsByFolderAndSubFolders`, examine every item beneath the folder you name, not only the
+elementGroups. In a project that holds a large number of non-elementGroup files, the elementGroups
+can fall many pages into the result set.
+
+An empty `results` array returned with a non-null `cursor` therefore means only that the page you
+received held no elementGroups. It does not mean the project has none. Keep passing the returned `cursor` back to the query until the cursor comes back `null`, which is the only reliable
+indication that you have reached the end of the results.
 
 ## [Step 2: To preview the model](#step-2-to-preview-the-model)
 > 1. Enter the fileVersionUrn of the model. For example, refer to the ID urn:adsk.wipprod:fs.file:vf.rEdJOCOqR0ekyJBBYlR9EA?version=1 as mentioned in the Revit model Snowdon Towers Sample Architectural.rvt.

@@ -8,7 +8,7 @@ Inputs
 
 # PropertyDefinitionInCollectionInput
 
-[](#)
+[](https://graphql.org/)
 
 Input required for creating property definition.
 

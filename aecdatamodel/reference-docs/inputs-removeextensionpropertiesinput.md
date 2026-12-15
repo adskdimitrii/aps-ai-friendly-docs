@@ -8,7 +8,7 @@ Inputs
 
 # RemoveExtensionPropertiesInput
 
-[](#)
+[](https://graphql.org/)
 
 Input for removing extension properties from elements.
 

@@ -8,7 +8,7 @@ Queries
 
 # elementsByElementGroup
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves elements from given elementGroup, using additional RSQL filters if provided.
 

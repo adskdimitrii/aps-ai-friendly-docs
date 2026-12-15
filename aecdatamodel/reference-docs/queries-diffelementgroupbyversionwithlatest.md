@@ -8,7 +8,7 @@ Queries
 
 # diffElementGroupByVersionWithLatest
 
-[](#)
+[](https://graphql.org/)
 
 Returns a list of element differences and their difference type from target elementGroup. No support with extension element groups currently.
 

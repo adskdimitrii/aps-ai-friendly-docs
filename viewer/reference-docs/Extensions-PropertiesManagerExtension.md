@@ -8,21 +8,11 @@ Autodesk.Viewing.Extensions
 
 # PropertiesManagerExtension
 
-## [new PropertiesManagerExtension(viewer, options)](#new-propertiesmanagerextension-viewer-options)
-
 Use its `activate()` method to open the Properties UI.
 
 The extension id is: `Autodesk.PropertiesManager`
 
-### Parameters
-
-| viewer*   [Viewer3D](Viewing-Viewer3D.md) | Viewer instance |
-| --- | --- |
-| options*   object | Configurations for the extension |
-
-* Required
-
-### Examples
+## [Examples](#examples)
 
 ```
 viewer.loadExtension('Autodesk.PropertiesManager')
@@ -33,62 +23,60 @@ viewer.loadExtension('Autodesk.PropertiesManager')
 
 # Methods
 
-## [load()](#load)
-
 Invoked when the extension gets loaded.
 
-### Returns
+## [Returns](#returns)
 
 | type | description |
 | --- | --- |
 | boolean | true when the extension loaded successfully. |
 
-## [unload()](#unload)
+### unload()
 
 Invoked when the extension gets unloaded.
 
-## [activate()](#activate)
+### activate()
 
 Opens the Properties UI.
 
-## [deactivate()](#deactivate)
+### deactivate()
 
 Closes the Properties UI.
 
-## [isActive()](#isactive)
+### isActive()
 
-### Returns
+## [Returns](#id1)
 
 | type | description |
 | --- | --- |
 | boolean | true is the properties panel is open. |
 
-## [setPanel(propertyPanel)](#setpanel-propertypanel)
+### setPanel(propertyPanel)
 
 Overrides the property panel instance.
 
-### Parameters
+## [Parameters](#parameters)
 
 | propertyPanel* |  |
 | --- | --- |
 
 * Required
 
-### Returns
+## [Returns](#id2)
 
 | type | description |
 | --- | --- |
 | boolean | True if the panel or null was set successfully, and false otherwise. |
 
-## [setDefaultPanel()](#setdefaultpanel)
+### setDefaultPanel()
 
 Resets the panel to its default instance.
 
-## [getPanel()](#getpanel)
+### getPanel()
 
 Gets the property panel instance.
 
-### Returns
+## [Returns](#id3)
 
 | type | description |
 | --- | --- |

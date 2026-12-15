@@ -8,7 +8,7 @@ Queries
 
 # propertyDefinitionSpecifications
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves property definition specifications that can be used for creating property definitions.
 

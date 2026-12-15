@@ -42,7 +42,7 @@ Returns the OTG viewable from an otg manifest (if available, otherwise undefined
 
 | type | description |
 | --- | --- |
-| [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md), undefined |  |
+| [BubbleNode](Viewing-BubbleNode.md), undefined |  |
 
 ## [getPropertyDbManifest(viewableID)](#getpropertydbmanifest-viewableid)
 
@@ -59,7 +59,7 @@ Returns a list of property database files. Previously, for v1, this list was har
 
 | type | description |
 | --- | --- |
-| [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | Top-most bubble node. |
+| [BubbleNode](Viewing-BubbleNode.md) | Top-most bubble node. |
 
 ## [isForgeManifest()](#isforgemanifest)
 
@@ -238,7 +238,9 @@ Retrieves the lineageUrn of the node. Note that models uploaded to OSS directly 
 | --- | --- |
 | [BubbleNode](Viewing-BubbleNode.md) | The default geometry if any, and otherwise the full data set. For SVF: A geometry node marked as being the default (for SVF: `useAsDefault=true`). When none is found, it returns the first element from `this.search({'type': 'geometry'})`. |
 
-## [getPlacementTransform()](#getplacementtransform)
+## [getPlacementTransform() (Deprecated)](#getplacementtransform-deprecated)
+
+**Deprecated.**
 
 ### Returns
 
@@ -260,7 +262,7 @@ Retrieves the lineageUrn of the node. Note that models uploaded to OSS directly 
 
 | type | description |
 | --- | --- |
-| [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | First parent in the hierarchy that is a viewable. If called on the top level design node, returns the first child of the design node that is a viewable. |
+| [BubbleNode](Viewing-BubbleNode.md) | First parent in the hierarchy that is a viewable. If called on the top level design node, returns the first child of the design node that is a viewable. |
 
 ## [findParentGeom2Dor3D(options)](#findparentgeom2dor3d-options)
 
@@ -270,13 +272,13 @@ Expand all
 
 | options   object | Advance usage options |
 | --- | --- |
-| fallbackParent   [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | Gets returned when no geometry node is available after iterating through the parent chain. |
+| fallbackParent   [BubbleNode](Viewing-BubbleNode.md) | Gets returned when no geometry node is available after iterating through the parent chain. |
 
 ### Returns
 
 | type | description |
 | --- | --- |
-| [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | First parent in the hierarchy that is a 2D or 3D geometry. |
+| [BubbleNode](Viewing-BubbleNode.md) | First parent in the hierarchy that is a 2D or 3D geometry. |
 
 ## [findAllViewables()](#findallviewables)
 
@@ -284,7 +286,7 @@ Expand all
 
 | type | description |
 | --- | --- |
-| Array.<Autodesk.Viewing.BubbleNode> | Array with all of the viewables under this node. |
+| Array.<BubbleNode> | Array with all of the viewables under this node. |
 
 ## [getViewableRootPath(ignoreLeaflet)](#getviewablerootpath-ignoreleaflet)
 
@@ -311,7 +313,7 @@ Returns all the named view in the viewable. Named views are obtained from the do
 
 | type | description |
 | --- | --- |
-| array | All named views. Returns empty array if none are found. |
+| Array | All named views. Returns empty array if none are found. |
 
 ## [findByGuid(guid)](#findbyguid-guid)
 
@@ -330,7 +332,7 @@ Note that some GUIDs in the bubble are not unique, you have to be sure you are l
 
 | type | description |
 | --- | --- |
-| [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) | Matching bubble node, or null. |
+| [BubbleNode](Viewing-BubbleNode.md) | Matching bubble node, or null. |
 
 ## [search(propsToMatch)](#search-propstomatch)
 

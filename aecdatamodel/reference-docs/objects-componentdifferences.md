@@ -8,7 +8,7 @@ Objects
 
 # ComponentDifferences
 
-[](#)
+[](https://graphql.org/)
 
 Represents a component difference type for properties
 

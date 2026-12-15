@@ -8,7 +8,7 @@ Inputs
 
 # FolderFilterInput
 
-[](#)
+[](https://graphql.org/)
 
 Specifies how to filter folders.
 

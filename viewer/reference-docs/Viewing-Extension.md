@@ -20,11 +20,20 @@ Extensions are registered and loaded automatically by adding the Extension ID to
 
 ### Parameters
 
-| viewer*   [Autodesk.Viewing.Viewer3D](Viewing-Viewer3D.md) | The viewer to be extended. |
+| viewer*   [Viewer3D](Viewing-Viewer3D.md) | The viewer to be extended. |
 | --- | --- |
 | options*   object | An optional dictionary of options for this extension. |
 
 * Required
+
+# Properties
+
+| viewer   [Viewer3D](Viewing-Viewer3D.md) | The viewer instance passed in during construction. |
+| --- | --- |
+| options   object | The optional dictionary of options for this extension passed in during construction. |
+| id   string | An identifier used to load the extension. Populated automatically by [ExtensionManager](Viewing-ExtensionManager.md). |
+| modes   Array.<string> | A collection of activation modes the extension supports. |
+| activeStatus   boolean | Reflects whether the extension has been activated, see [Extension#activate](Viewing-Extension.md#activate/). |
 
 # Methods
 
@@ -111,10 +120,8 @@ Check if the extension is active and optionally check if the specified mode is a
 
 ### Parameters
 
-| mode* | An optional mode that indicates a different way the extension can function. |
+| mode   string | An optional mode that indicates a different way the extension can function. |
 | --- | --- |
-
-* Required
 
 ### Returns
 
@@ -172,10 +179,10 @@ Add localization strings to the viewer. This method can override localization ke
 
 ```
 var locales = {
-      en: { my_tooltip: "CUSTOM_TOOLTIP" },
-      de: { my_tooltip: "BENUTZERDEFINIERTE_TOOLTIP" }
- };
- ext.extendLocalization(locales);
+    en: { my_tooltip: "CUSTOM_TOOLTIP" },
+    de: { my_tooltip: "BENUTZERDEFINIERTE_TOOLTIP" }
+};
+ext.extendLocalization(locales);
 
 ```
 
@@ -183,7 +190,7 @@ var locales = {
 
 ## [getCache()](#getcache)
 
-Returns an object that persists throughout an extension’s unload->load operation sequence. Cache object is kept by the [Autodesk.Viewing.Viewer3D](Viewing-Viewer3D.md) instance. Cache object lives only in RAM, there is no localStorage persistence.
+Returns an object that persists throughout an extension’s unload->load operation sequence. Cache object is kept by the [Viewer3D](Viewing-Viewer3D.md) instance. Cache object lives only in RAM, there is no localStorage persistence.
 
 ### Returns
 
@@ -193,13 +200,13 @@ Returns an object that persists throughout an extension’s unload->load operati
 
 ## [onToolbarCreated(toolbar)](#ontoolbarcreated-toolbar)
 
-Invoked after the Toolbar UI gets created. Extensions can extend (or remove) its content from this point forward. The method is invoked after [TOOLBAR_CREATED_EVENT](https://aps.autodesk.com/en/docs/viewer/v7/reference/Viewing/#TOOLBAR_CREATED_EVENT/) gets fired. It is also invoked right after [Autodesk.Viewing.Extension#load](Viewing-Extension.md#load/) if the toolbar was already created.
+Invoked after the Toolbar UI gets created. Extensions can extend (or remove) its content from this point forward. The method is invoked after [TOOLBAR_CREATED_EVENT](https://aps.autodesk.com/en/docs/viewer/v7/reference/Viewing/#TOOLBAR_CREATED_EVENT/) gets fired. It is also invoked right after [Extension#load](Viewing-Extension.md#load/) if the toolbar was already created.
 
 Must be overriden by subclasses.
 
 ### Parameters
 
-| toolbar*   [Autodesk.Viewing.UI.ToolBar](UI-ToolBar.md) | toolbar instance. |
+| toolbar*   [ToolBar](UI-ToolBar.md) | toolbar instance. |
 | --- | --- |
 
 * Required

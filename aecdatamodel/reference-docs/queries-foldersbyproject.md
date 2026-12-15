@@ -8,7 +8,7 @@ Queries
 
 # foldersByProject
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves all top level folders under a specified project that meet the filter criteria specified by the `filter` argument.
 

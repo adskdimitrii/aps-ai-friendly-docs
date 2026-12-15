@@ -8,7 +8,7 @@ Objects
 
 # Elements
 
-[](#)
+[](https://graphql.org/)
 
 Contains a list of Elements returned in response to a query.
 

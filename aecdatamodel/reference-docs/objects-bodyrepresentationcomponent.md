@@ -8,7 +8,7 @@ Objects
 
 # BodyRepresentationComponent
 
-[](#)
+[](https://graphql.org/)
 
 Component that contains body representation of an entity.
 

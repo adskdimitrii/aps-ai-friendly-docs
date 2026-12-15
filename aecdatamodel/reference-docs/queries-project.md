@@ -8,7 +8,7 @@ Queries
 
 # project
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves an object representing a project from a specified hub.
 

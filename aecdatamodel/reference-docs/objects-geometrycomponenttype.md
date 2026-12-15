@@ -8,7 +8,7 @@ Objects
 
 # GeometryComponentType
 
-[](#) Enum which represents the possible types of a Geometry Component.
+[](https://graphql.org/) Enum which represents the possible types of a Geometry Component.
 
 ## [Valid Values](#valid-values)
 

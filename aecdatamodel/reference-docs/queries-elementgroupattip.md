@@ -8,7 +8,7 @@ Queries
 
 # elementGroupAtTip
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves latest elementGroup data based on given ID.
 

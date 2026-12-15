@@ -8,7 +8,7 @@ Objects
 
 # Pagination
 
-[](#)
+[](https://graphql.org/)
 
 Contains information about the current page, when results are split into multiple pages.
 

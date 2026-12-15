@@ -1,24 +1,26 @@
-# buckets
+# oss/v2/buckets
 
 Source: https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-POST/
 
 ---
 
-Buckets
+Create Bucket
 
 POST
 
-# buckets
+# oss/v2/buckets
 
-Creates a bucket. Buckets are arbitrary spaces that are created by applications and are used to store objects for later retrieval. A bucket is owned by the application that creates it.
+Creates a new bucket.
 
-Note that to create storage spaces for BIM 360 Document Management you need to use [POST projects/:project_id/storage](http-projects-project_id-storage-POST.md). For more details, see the [Upload Files to BIM 360 Document Management](https://aps.autodesk.com/en/docs/bim360/v1/tutorials/document-management/upload-document/) tutorial.
+Buckets are virtual containers within the Object Storage Service (OSS), which you can use to store and manage objects (files) in the cloud. The application creating the bucket is the owner of the bucket.
+
+**Note:** Do not use this operation to create buckets for BIM360 Document Management. Use [POST projects/{project_id}/storage](http-projects-project_id-storage-POST.md) instead. For details, see [Upload Files to BIM 360 Document Management](https://aps.autodesk.com/en/docs/bim360/v1/tutorials/document-management/upload-document/).
 
 ## [Resource Information](#resource-information)
 
 | Method and URI | POST https://developer.api.autodesk.com/oss/v2/buckets |
 | --- | --- |
-| Authentication Context | app-only |
+| Authentication Context | App only |
 | Required OAuth Scopes | `bucket:create` |
 | Data Format | JSON |
 
@@ -26,11 +28,10 @@ Note that to create storage spaces for BIM 360 Document Management you need to u
 
 ## [Headers](#headers)
 
-| Authorization*   string | Must be `Bearer <token>`, where `<token>` is obtained via [POST token](../../oauth/http-docs/http-gettoken-POST.md). |
+| Authorization*   string | Must be `Bearer <token>`, where `<token>` is a two-legged access token obtained via a [Client Credentials Grant flow](../../oauth/how-to-docs/get-2-legged-token.md). |
 | --- | --- |
-| Content-Type*   string | Must be `application/json`. |
-| x-ads-region*   enum |  The region where the bucket resides       **Note**: This attribute is replaced by the `region` header. |
-| region*   enum | The region where the bucket resides. Possible values:       - `US` - (Default) Data center for the US region.   - `EMEA` - Data center for the Europe, Middle East, and Africa regions.   - `AUS` - (Beta) Data center for the Australia region.   - `CAN` - Data centre for the Canada region.   - `DEU` - Data centre for the Germany region.   - `IND` - Data centre for the India region.   - `JPN` - Data centre for the Japan region.   - `GBR` - Data centre for the United Kingdom region.       **Note**:       1. Beta features are subject to change. Please avoid using them in production environments.   2. If you specify the `region` header as well as the `x-ads-region` header, the `region` header takes precedence. |
+| x-ads-region   string | Specifies where the bucket must be stored. Possible values are: <br>`US` - (Default) Data center for the US region.`EMEA` - Data center for the European Union, Middle East, and Africa.`AUS` - Data center for Australia.`CAN` - Data center for the Canada region.`DEU` - Data center for the Germany region.`IND` - Data center for the India region.`JPN` - Data center for the Japan region.`GBR` - Data center for the United Kingdom region. |
+| Content-Type*   string | Must be `application/json` |
 
 * Required
 
@@ -38,52 +39,14 @@ Note that to create storage spaces for BIM 360 Document Management you need to u
 
 ## [Body Structure](#body-structure)
 
-```
-{
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "type": "object",
-  "properties": {
-    "bucketKey": {
-      "type": "string"
-    },
-    "allow": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "authId": {
-            "type": "string"
-          },
-          "access": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "authId",
-          "access"
-        ]
-      }
-    },
-    "policyKey": {
-      "type": "string"
-    }
-  },
-  "required": [
-    "bucketKey",
-    "policyKey"
-  ]
-}
+Expand all
 
-```
-
-Show More
-
-| bucketKey*   string | A unique name you assign to a bucket. It must be globally unique across all applications and   regions, otherwise the call will fail. Possible values: -_.a-z0-9 (between 3-128 characters in   length). Note that you cannot change a bucket key. |
+| bucketKey*   string | Bucket key: A unique name you assign to a bucket. Bucket keys must be globally unique across all applications and regions. They must consist of only lower case characters, numbers 0-9, and underscores (_). <br>**Note:** You cannot change a bucket key once the bucket is created. |
 | --- | --- |
-| allow   array | Objects representing applications to which the owner wants to grant access at bucket creation time |
-| authId   string | The application key to grant access to. Required when _allow_ is used. |
-| access   enum | Acceptable values: `full`, `read`. Required when _allow_ is used. |
-| policyKey*   enum | [Data retention policy](https://aps.autodesk.com/en/docs/data/v2/overview/retention-policy/)       Acceptable values: `transient`, `temporary`, `persistent` |
+| allow   array: object | An array of objects, where each object represents an application that can access the bucket. A bucket can be accessed by 60 applications in total, including the owner. Because the creating application already counts as one, you can specify up to 59 additional applications. |
+| authId*   string | The Client ID of the application. |
+| access*   enum:string | Specifies the level of permission the specified application will have. Required when `allow` is specified. Regardless of the permission level, an application can only read, modify, or delete objects it has created. Possible values are: <br>`read` - Permission to download objects from the bucket.`write` - Permission to upload and replace objects in the bucket.`full` - Permission to download, upload, replace, and delete objects in the bucket. |
+| policyKey*   enum:string | Specifies the retention policy for the objects stored in the bucket. Possible values are: <br>`transient` - Objects are retained for 24 hours.`temporary` - Objects are retained for 30 days.`persistent` - Objects are retained until they are deleted. |
 
 * Required
 
@@ -91,74 +54,28 @@ Show More
 
 ## [HTTP Status Code Summary](#http-status-code-summary)
 
-| 200   OK | Bucket successfully created. |
+| 200   OK | The bucket was successfully created. |
 | --- | --- |
-| 400   BAD REQUEST | The request could not be understood by the server due to malformed syntax or missing request headers. The client SHOULD NOT repeat the request without modifications. The response body may give an indication of what is wrong with the request. |
-| 401   UNAUTHORIZED | The supplied Authorization header was not valid or the supplied token scope was not acceptable. Verify Authentication and try again. |
-| 403   FORBIDDEN | The Authorization was successfully validated but permission is not granted. Don’t try again unless you solve permissions first. |
-| 409   CONFLICT | The specified bucket key already exists. |
-| 500   INTERNAL SERVER ERROR | Internal failure while processing the request, reason depends on error. |
+| 400   Bad Request | OSS was unable to process the request. The syntax of the request is malformed or the request is missing a required header. Do not repeat the request without fixing the issue. The response body may indicate what is wrong with the request |
+| 401   Unauthorized | The supplied authorization header was not valid or the supplied token scope was not acceptable. Verify authentication and try again. |
+| 403   Forbidden | The request was successfully validated but lacking the required permissions. Verify your credentials and permissions before you send this request again. |
+| 409   Conflict | The specified bucket key already exists. |
+| 500   Internal Server Error | An unexpected error occurred on the server, preventing it from completing your request. Please try again later. If the issue persists, contact the support team for assistance. |
 
 ### Response
 
 ## [Body Structure (200)](#body-structure-200)
 
-```
-{
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "type": "object",
-  "properties": {
-    "bucketKey": {
-      "required": true,
-      "type": "string"
-    },
-    "bucketOwner": {
-      "required": true,
-      "type": "string"
-    },
-    "createdDate": {
-      "required": true,
-      "type": "integer"
-    },
-    "permissions": {
-      "required": true,
-      "type": "array",
-      "items": {
-        "type": [
-          "object",
-          "null"
-        ],
-        "properties": {
-          "authId": {
-            "required": true,
-            "type": "string"
-          },
-          "access": {
-            "required": true,
-            "type": "string"
-          }
-        }
-      }
-    },
-    "policyKey": {
-      "required": true,
-      "type": "string"
-    }
-  }
-}
+Expand all
 
-```
-
-Show More
-
-| bucketKey   string | The key for the created bucket |
+| bucketKey   string | Bucket key: An ID that uniquely identifies the bucket. |
 | --- | --- |
-| bucketOwner   string | Owner of the bucket |
-| createdDate   long | Timestamp in epoch time |
-| permissions   array(object) | Array of objects representing the applications with access granted at bucket creation |
-| authId   string | The application to grant access to |
-| access   enum | Acceptable values: `full`, `read` |
-| policyKey   enum | Data retention policy. Acceptable values: `transient`, `temporary`, `persistent` |
+| bucketOwner   string | The Client ID of the application that owns the bucket. |
+| createdDate   string | The time the bucket was created, represented as a Unix timestamp. |
+| permissions   array: object | An array of objects, where each object represents an application that can access the bucket. |
+| authId   string | The Client ID of the application. |
+| access   enum:string | Specifies the level of permission the application has. Regardless of the permission level, an application can only read, modify, or delete objects it has created. Possible values are: <br>`read` - Permission to download objects from the bucket.`write` - Permission to upload and replace objects in the bucket.`full` - Permission to download, upload, replace, and delete objects in the bucket. |
+| policyKey   enum:string | Specifies the retention policy for the objects stored in the bucket. Possible values are: <br>`transient` - Objects are retained for 24 hours.`temporary` - Objects are retained for 30 days.`persistent` - Objects are retained until they are deleted. |
 
 ## [Example 1](#example-1)
 

@@ -61,4 +61,4 @@ Gets the snapped vertex, when available.
 
 ## [getGeometry()](#getgeometry)
 
-Gets the snapped element, which differs depending on what kind of element it was snapped to, see [SnapType](#fixMe/).
+Gets the snapped element, which differs depending on what kind of element it was snapped to, see [Autodesk.Viewing.MeasureCommon.SnapType](#fixMe/).

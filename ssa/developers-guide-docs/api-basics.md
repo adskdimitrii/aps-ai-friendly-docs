@@ -12,7 +12,7 @@ Most applications accessing Autodesk Platform Services (APS) resources require u
 
 ## [How do SSAs work?](#how-do-ssas-work)
 
-The Secure Service Account API lets you create up to 10 SSAs for each server-to-server application. Each SSA receives:
+The Secure Service Account API lets you create up to 10 SSAs for each server-to-server application (see [SSA account limit](known-issues.md#ssa-account-limit/) to request a higher limit). Each SSA receives:
 
 - A unique identifier
 - A dedicated email address
@@ -21,7 +21,7 @@ Administrators use administrative consoles in various Autodesk services, includi
 
 Assigning access privileges alone does not allow a headless application to access secured resources. The application needs to send a valid three-legged access token with each request to authenticate its identity.
 
-To obtain an access token, server-to-server applications must first obtain a private key for the SSA. This requires calling the Create Keys </en/docs/ssa/v1/reference/http/ssa-create-service-account-key-POST/>_ operation. The private key displays only once and must be stored securely. This key is the foundation of the security model. Anyone possessing this key can potentially generate tokens with the same permissions as your SSA. We recommend using secure key management services appropriate for your hosting environment.
+To obtain an access token, server-to-server applications must first obtain a private key for the SSA. This requires calling the Create Keys </en/docs/ssa/v1/reference/http/ssa-create-service-account-key-POST/>_ operation. The private key displays only once and must be stored securely. This key is the foundation of the security model. Anyone possessing this key can potentially generate tokens with the same permissions as your SSA. For storage, rotation, and revocation guidance, see [Key Management](best-practices.md#key-management/).
 
 Once you obtain the private key, you must use it to generate a JSON Web Token (JWT) assertion. See [JWT Assertions](jwt-assertions.md) for more information. You can then use the [Exchange JWT Assertion for Token](../http-docs/http-ssa-exchange-jwt-assertion-POST.md) operation. This operation exchanges the JWT assertion for a three-legged access token. The token grants server-to-server applications permission to access the resources allowed for that SSA.
 

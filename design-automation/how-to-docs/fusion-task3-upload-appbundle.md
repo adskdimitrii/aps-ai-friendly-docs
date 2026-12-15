@@ -12,7 +12,7 @@ A script uses the Fusion API to add new functionality to Fusion in the form of c
 
 Information on how to create a Fusion script, [can be found here.](https://help.autodesk.com/view/fusion360/ENU/?guid=GUID-A92A4B10-3781-4925-94C6-47DA85A4F65A)
 
-For information on creating an Automation API-ready Fusion script, see the information about the TypeScript Add-In for Fusion [here](https://aps.autodesk.com/en/docs/design-automation/v3/developers_guide/fusion/typescript/).
+For information on creating, debugging, and remotely running an Automation API-ready Fusion TypeScript script, see [TypeScript](https://aps.autodesk.com/en/docs/design-automation/v3/developers_guide/fusion/typescript/).
 
 By the end of this task you will be able to:
 
@@ -169,6 +169,10 @@ If you make changes to the AppBundle later, you must register it as a new versio
 of the AppBundle. Consequently, endpoints referencing the AppBundle using the alias get access to the updated version of the AppBundle.
 
 ## [Additional notes](#additional-notes)
+
+### Auxiliary files in Contents
+
+Besides `main.ts` and other TypeScript modules, you can include JSON, CSV, images, and similar files under `Contents/`. They are not transpiled as modules. On the Automation Service worker, read them from your script using the read-only `appbundle://` URI scheme so you do not depend on version-specific deployment paths. See [Auxiliary Files in AppBundles](../../developers_guide/fusion/typescript.html#auxiliary-files-in-appbundles) in the TypeScript developers guide.
 
 ### Notes on Engines
 

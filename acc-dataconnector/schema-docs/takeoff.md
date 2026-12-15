@@ -6,7 +6,7 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=tak
 
 # takeoff Schema Description
 
-**Documentation Updated:** 2025-09-04  
+**Documentation Updated:** 2026-11-02  
 
 - [carbon_definitions](#carbon_definitions)
 - [classification_systems](#classification_systems)
@@ -14,6 +14,7 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=tak
 - [content_lineages](#content_lineages)
 - [packages](#packages)
 - [quantities](#quantities)
+- [quantity_definition_classifications](#quantity_definition_classifications)
 - [quantity_definitions](#quantity_definitions)
 - [settings](#settings)
 - [takeoff_items](#takeoff_items)
@@ -116,6 +117,19 @@ Quantities associated with Takeoff items
 | 12 | unit_cost | number | nullable | Unit cost for the quantity |
 | 13 | total_cost | number | nullable | Total cost = quantity * unit_cost |
 
+## quantity_definition_classifications
+
+Forma Classifications associated with Quantity Definition
+
+| ordinal_position | column_name | data_type | constraints | notes |
+| --- | --- | --- | --- | --- |
+| 1 | bim360_account_id | string: UUID |  | BIM 360 HQ Account ID. |
+| 2 | bim360_project_id | string: UUID |  | BIM 360 HQ Project ID. This column is added to enable simple data extraction by the Data. |
+| 3 | quantity_definition_id | string: UUID |  | Foreign Key: Table: quantity_definitions Column: id |
+| 4 | classification_tree_id | string: UUID |  | Foreign Key: Table: nodes Column: tree_id (classifications) |
+| 5 | classification_node_id | string: UUID |  | Foreign Key: Table: nodes Column: id (classifications) |
+| 6 | classification_display_order | number |  | The sequential display order of the assigned classification tree within the project (Starting at 1) |
+
 ## quantity_definitions
 
 Quantity definitions associated with a Takeoff type
@@ -130,10 +144,15 @@ Quantity definitions associated with a Takeoff type
 | 6 | unit_of_measure | enum: string | Possible Values: EA IN LF YD SI SF SY CI CF CY LBS TON MM M M2 M3 KG T | The unit of measurement. |
 | 7 | quantity_order | number |  | The order for which the quantities are sorted. |
 | 8 | type_id | string: UUID |  | Foreign Key: Table: takeoff_types Column: id |
-| 9 | classification1_id | string: UUID |  | Foreign Key: Table: classifications Column: id. |
-| 10 | classification2_id | string: UUID |  | Foreign Key: Table: classifications Column: id. |
+| 9 | classification1_id | string: UUID | nullable | Foreign Key: Table: classifications Column: id -- DEPRECATED. Projects will be migrating their Takeoff Classifications to Forma Classifications. After a project's classifications are migrated |
+| 10 | classification2_id | string: UUID | nullable | Foreign Key: Table: classifications Column: id -- DEPRECATED (see preceding note) |
 | 11 | unit_cost | number | nullable | Unit cost for quantity |
 | 12 | carbon_definition_id | string: UUID | nullable | Foreign Key: Table: carbon_definitions Column: id |
+| 13 | classification1_node_id | string: UUID | nullable | Assigned Forma Classification ID (1) DEPRECATED: use quantity_definition_classifications as replacement. To be removed in v2 |
+| 14 | classification2_node_id | string: UUID | nullable | Assigned Forma Classification ID (2) DEPRECATED: use quantity_definition_classifications as replacement. To be removed in v2 |
+| 15 | classification3_node_id | string: UUID | nullable | Assigned Forma Classification ID (3) DEPRECATED: use quantity_definition_classifications as replacement. To be removed in v2 |
+| 16 | classification4_node_id | string: UUID | nullable | Assigned Forma Classification ID (4) DEPRECATED: use quantity_definition_classifications as replacement. To be removed in v2 |
+| 17 | classification5_node_id | string: UUID | nullable | Assigned Forma Classification ID (5) DEPRECATED: use quantity_definition_classifications as replacement. To be removed in v2 |
 
 ## settings
 
@@ -147,6 +166,7 @@ Takeoff settings for each project
 | 4 | measurement_system | enum: string | nullable ENUM_VALUES: IMPERIAL, METRIC | The project measurement system. Possible values: IMPERIAL, METRIC. |
 | 5 | created_at | timestamp: SQL |  | Date the resource was created |
 | 6 | updated_at | timestamp: SQL |  | Date the resource was updated |
+| 7 | forma_classifications | boolean |  | True if the project has had it's Takeoff Classifications migrated to Forma Classifications. False if the project is still using Takeoff Classifications. |
 
 ## takeoff_items
 

@@ -8,7 +8,7 @@ Queries
 
 # elementsByElementGroupParallel
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves elements from given elementGroup, use elementsByElementGroupParallelCursors to generate the innitial cursors.
 

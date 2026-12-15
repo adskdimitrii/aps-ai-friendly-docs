@@ -8,7 +8,7 @@ Objects
 
 # CurveType
 
-[](#) Enum which represents the possible types of a Curve.
+[](https://graphql.org/) Enum which represents the possible types of a Curve.
 
 ## [Valid Values](#valid-values)
 

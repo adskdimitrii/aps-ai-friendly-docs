@@ -6,7 +6,7 @@ Source: https://aps.autodesk.com/en/docs/aecdatamodel/tutorials/extend_element_d
 
 # Task 1 - Property Definition Creation
 
-In this tutorial, you will learn how to create a property definition using the AEC DM API. Alternatively, you can also complete this process through the ACC admin UI.
+In this tutorial, you will learn how to create a property definition using the AEC DM API. Alternatively, you can also complete this process through the Forma admin UI.
 
 To create extension properties, you first need to create a property definition (also known as a parameter). A property definition acts as a template for a property that you can use to create multiple properties. It specifies the property name, data type, and other relevant information.
 

@@ -8,7 +8,7 @@ Inputs
 
 # ExtensibilityFilterInput
 
-[](#)
+[](https://graphql.org/)
 
 ## [Fields](#fields)
 

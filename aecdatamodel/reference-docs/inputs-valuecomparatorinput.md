@@ -8,7 +8,7 @@ Inputs
 
 # ValueComparatorInput
 
-[](#)
+[](https://graphql.org/)
 
 Query input for filtering by a value with a specific comparator
 

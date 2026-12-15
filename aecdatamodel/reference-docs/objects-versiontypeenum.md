@@ -8,7 +8,7 @@ Objects
 
 # VersionTypeEnum
 
-[](#) Specifies whether a version number refers to a WIP (timeline) version or a PUBLISHED (lineage) version.
+[](https://graphql.org/) Specifies whether a version number refers to a WIP (timeline) version or a PUBLISHED (lineage) version.
 
 ## [Valid Values](#valid-values)
 

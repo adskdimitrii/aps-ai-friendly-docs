@@ -8,7 +8,7 @@ Queries
 
 # distinctPropertyValuesInElementGroupByName
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves distinct values in an ElementGroup given a property name.
 

@@ -58,14 +58,8 @@ Operations for exchanging JWT assertions for access tokens.
 
 | Operation | Method + Endpoint | Rate Limit |
 | --- | --- | --- |
-| [`Exchange JWT Assertion for Token`_](#id1) | POST /token | 10 requests per minute |
+| [`Exchange JWT Assertion for Token`_](#id2) | POST /token | 10 requests per minute |
 
 ### Best Practices
 
-To effectively work within rate limits and ensure optimal API performance:
-
-- **Implement retry logic** with exponential backoff when receiving `HTTP 429` responses
-- **Cache responses** when appropriate to reduce unnecessary API calls
-- **Monitor your usage** to stay within rate limits and avoid service disruptions
-- **Distribute requests** evenly over time rather than making burst requests
-- **Use efficient polling intervals** when checking for status changes
+For guidance on working within these limits — retry logic with exponential backoff, token and response caching, distributing requests, polling intervals, and monitoring your `429` rate — see the [Best Practices](best-practices.md#rate-limiting/) Developer’s Guide topic.

@@ -8,7 +8,7 @@ Objects
 
 # GeometryDataResponse
 
-[](#)
+[](https://graphql.org/)
 
 Represents the response for geometry data requests, including geometry data for elements and download information.
 

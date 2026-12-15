@@ -8,7 +8,7 @@ Inputs
 
 # ElementGroupVersionFilterInput
 
-[](#)
+[](https://graphql.org/)
 
 Input to filter using version criteria.
 

@@ -6,7 +6,7 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=loc
 
 # locations Schema Description
 
-**Documentation Updated:** 2023-12-04  
+**Documentation Updated:** 2026-05-06  
 
 - [nodes](#nodes)
 - [trees](#trees)

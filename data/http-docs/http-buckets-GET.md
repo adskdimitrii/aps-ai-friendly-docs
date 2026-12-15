@@ -1,22 +1,22 @@
-# buckets
+# oss/v2/buckets
 
 Source: https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-GET/
 
 ---
 
-Buckets
+List Buckets
 
 GET
 
-# buckets
+# oss/v2/buckets
 
-This endpoint will return the buckets owned by the application. This endpoint supports pagination.
+Retrieves a list of buckets owned by the calling application.
 
 ## [Resource Information](#resource-information)
 
 | Method and URI | GET https://developer.api.autodesk.com/oss/v2/buckets |
 | --- | --- |
-| Authentication Context | app-only |
+| Authentication Context | App only |
 | Required OAuth Scopes | `bucket:read` |
 | Data Format | JSON |
 
@@ -24,9 +24,8 @@ This endpoint will return the buckets owned by the application. This endpoint su
 
 ## [Headers](#headers)
 
-| Authorization*   string | Must be “Bearer `<token>`”, where `<token>` is obtained via [POST token](../../oauth/http-docs/http-gettoken-POST.md). |
+| Authorization*   string | Must be `Bearer <token>`, where `<token>` is a two-legged access token obtained via a [Client Credentials Grant flow](../../oauth/how-to-docs/get-2-legged-token.md). |
 | --- | --- |
-| region   enum | The region where the buckets reside. Possible values:       - `US` - (Default) Data center for the US region.   - `EMEA` - Data center for the Europe, Middle East, and Africa regions.   - `AUS` - (Beta) Data center for the Australia region.   - `CAN` - Data centre for the Canada region.   - `DEU` - Data centre for the Germany region.   - `IND` - Data centre for the India region.   - `JPN` - Data centre for the Japan region.   - `GBR` - Data centre for the United Kingdom region.       **Note**:       1. Beta features are subject to change. Please avoid using them in production environments.   2. If you specify the `region` header as well as the `region` query parameter, the `region` header takes precedence. |
 
 * Required
 
@@ -34,74 +33,35 @@ This endpoint will return the buckets owned by the application. This endpoint su
 
 ## [Query String Parameters](#query-string-parameters)
 
-| region   enum | The region where the buckets reside. Possible values:       - `US` - (Default) Data center for the US region.   - `EMEA` - Data center for the Europe, Middle East, and Africa regions.   - `AUS` - (Beta) Data center for the Australia region.   - `CAN` - Data centre for the Canada region.   - `DEU` - Data centre for the Germany region.   - `IND` - Data centre for the India region.   - `JPN` - Data centre for the Japan region.   - `GBR` - Data centre for the United Kingdom region.       **Note**:       1. Beta features are subject to change. Please avoid using them in production environments.   2. If you specify the `region` header as well as the `region` query parameter, the `region` header takes precedence. |
+| region   enum:string | Specifies where the bucket containing the object is stored. Possible values are: <br>`US` - (Default) Data center for the US region.`EMEA` - Data center for the European Union, Middle East, and Africa.`AUS` - Data center for Australia.`CAN` - Data center for the Canada region.`DEU` - Data center for the Germany region.`IND` - Data center for the India region.`JPN` - Data center for the Japan region.`GBR` - Data center for the United Kingdom region. |
 | --- | --- |
-| limit   int | Limit to the response size,   Acceptable values: 1-100 Default = 10 |
-| startAt   string | Key to use as an offset to continue pagination This is typically the last bucket key found in a preceding GET buckets response |
+| limit   int | The maximum number of items to return per page. This parameter controls pagination by limiting the size of each response. <br>Acceptable values: 1-100. Default value: 10. |
+| startAt   string | The ID of the last item from the previous result set. Use this parameter to retrieve the next page of results by starting from the item immediately following the specified ID. |
 
 ### Response
 
 ## [HTTP Status Code Summary](#http-status-code-summary)
 
-| 200   OK |  |
+| 200   OK | The list of buckets was successfully retrieved. |
 | --- | --- |
-| 400   BAD REQUEST | The request could not be understood by the server due to malformed syntax or missing request headers. The client SHOULD NOT repeat the request without modifications. The response body may give an indication of what is wrong with the request. |
-| 401   UNAUTHORIZED | The supplied authorization header was not valid or the supplied token scope was not acceptable. Verify authentication and try again. |
-| 403   FORBIDDEN | Caller is not authorized to call this endpoint. |
-| 404   NOT FOUND | Resource not found. |
-| 500   INTERNAL SERVER ERROR | Internal failure while processing the request, reason depends on error. |
+| 400   Bad Request | OSS was unable to process the request. The syntax of the request is malformed or the request is missing a required header. Do not repeat the request without fixing the issue. The response body may indicate what is wrong with the request |
+| 401   Unauthorized | The supplied authorization header was not valid or the supplied token scope was not acceptable. Verify authentication and try again. |
+| 403   Forbidden | The request was successfully validated but lacking the required permissions. Verify your credentials and permissions before you send this request again. |
+| 404   Not Found | The requested resource could not be found. Verify the IDs of the resources you requested before you send this request again. |
+| 500   Internal Server Error | An unexpected error occurred on the server, preventing it from completing your request. Please try again later. If the issue persists, contact the support team for assistance. |
 
 ### Response
 
 ## [Body Structure (200)](#body-structure-200)
 
-```
-{
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "type": "object",
-  "properties": {
-    "items": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "bucketKey": {
-            "type": "string"
-          },
-          "createDate": {
-            "type": "integer"
-          },
-          "policyKey": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "bucketKey",
-          "createDate",
-          "policyKey"
-        ]
-      }
-    },
-    "next": {
-      "type": "string"
-    }
-  },
-  "required": [
-    "items",
-    "next"
-  ]
-}
+Expand all
 
-```
-
-Show More
-
-| items   array(buckets) | Array of items representing the buckets |
+| items   array: object | Array of objects, where each object represents a bucket. |
 | --- | --- |
-| bucketKey   string | Bucket key |
-| createdDate   long | Timestamp in epoch time |
-| policyKey   string | Policy values: `transient`, `temporary`, `persistent` |
-| next   string | Next possible request |
+| bucketKey   string | Bucket key: An ID that uniquely identifies the bucket. |
+| createdDate   int | The time the bucket was created, represented as a Unix timestamp. |
+| policyKey   enum:string | Specifies the retention policy for the objects stored in the bucket. Possible values are: <br>`transient` - Objects are retained for 24 hours.`temporary` - Objects are retained for 30 days.`persistent` - Objects are retained until they are deleted. |
+| next   string | The URL to be used to retrieve the next page of results, if available. It will be present only when there are more items to be retrieved after the current set. |
 
 ## [Example 1](#example-1)
 

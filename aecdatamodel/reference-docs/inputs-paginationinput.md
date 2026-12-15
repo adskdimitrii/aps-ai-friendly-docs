@@ -8,7 +8,7 @@ Inputs
 
 # PaginationInput
 
-[](#)
+[](https://graphql.org/)
 
 Specifies how to split the response into multiple pages.
 

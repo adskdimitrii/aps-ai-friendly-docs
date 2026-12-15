@@ -35,21 +35,21 @@ Loading a model with Aggregated View follows the same steps as the `Autodesk.Vie
 var view = new Autodesk.Viewing.AggregatedView();
 
 // Initialize and load a document.
-Autodesk.Viewing.Initializer(options, function onInitialized() {
-    // Get the Viewer DIV
-    var htmlDiv = document.getElementById('forgeViewer');
+await Autodesk.Viewing.Initializer(options);
 
-    // Initialize the AggregatedView view
-    view.init(htmlDiv, options).then(function () {
-        Autodesk.Viewing.Document.load(documentId, (doc) => {
-            // Set the nodes from the doc
-            var nodes = doc.getRoot().search({ type: 'geometry' });
-            // Load the first bubble node. This assumes that a bubbleNode was successfully found
-            view.setNodes(nodes[0]);
-        }, (errorCode, errorMsg, messages) => {
-            // Do something with the failed document.
-            // ...
-        });
+// Get the Viewer DIV
+var htmlDiv = document.getElementById('forgeViewer');
+
+// Initialize the AggregatedView view
+view.init(htmlDiv, options).then(function () {
+    Autodesk.Viewing.Document.load(documentId, (doc) => {
+        // Set the nodes from the doc
+        var nodes = doc.getRoot().search({ type: 'geometry' });
+        // Load the first bubble node. This assumes that a bubbleNode was successfully found
+        view.setNodes(nodes[0]);
+    }, (errorCode, errorMsg, messages) => {
+        // Do something with the failed document.
+        // ...
     });
 });
 

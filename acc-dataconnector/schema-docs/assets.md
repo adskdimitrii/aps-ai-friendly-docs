@@ -6,15 +6,18 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=ass
 
 # assets Schema Description
 
-**Documentation Updated:** 2024-07-23  
+**Documentation Updated:** 2026-10-28  
 
+- [asset_classification_values](#asset_classification_values)
 - [asset_custom_attribute_values](#asset_custom_attribute_values)
 - [asset_model_sync_records](#asset_model_sync_records)
 - [asset_permissions](#asset_permissions)
 - [asset_stages](#asset_stages)
+- [asset_status_completion_tracking](#asset_status_completion_tracking)
 - [asset_statuses](#asset_statuses)
 - [assets](#assets)
 - [categories](#categories)
+- [category_classification_structures](#category_classification_structures)
 - [category_custom_attribute_assignments](#category_custom_attribute_assignments)
 - [category_status_set_assignments](#category_status_set_assignments)
 - [custom_attribute_default_values](#custom_attribute_default_values)
@@ -24,6 +27,18 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=ass
 - [status_sets](#status_sets)
 - [system_memberships](#system_memberships)
 - [systems](#systems)
+
+## asset_classification_values
+
+The classification nodes assigned to an Asset
+
+| ordinal_position | column_name | data_type | constraints | notes |
+| --- | --- | --- | --- | --- |
+| 1 | asset_id | string: UUID |  | Identifier of the Asset this value is for Foreign Key: Table: assets Column: id |
+| 2 | classification_tree_id | string: UUID |  | the Classification Structure reference |
+| 3 | classification_node_id | string: UUID |  | the tagged node on a classification structure |
+| 4 | bim360_account_id | string: UUID |  | Added for account scoping of Assets data |
+| 5 | bim360_project_id | string: UUID |  | Added for account scoping of Assets data |
 
 ## asset_custom_attribute_values
 
@@ -118,6 +133,19 @@ Asset Stage Definitions
 | 23 | bim360_account_id | string: UUID |  | Added for account scoping of Assets data |
 | 24 | bim360_project_id | string: UUID |  | Added for account scoping of Assets data |
 
+## asset_status_completion_tracking
+
+progress values for assets-status mappings
+
+| ordinal_position | column_name | data_type | constraints | notes |
+| --- | --- | --- | --- | --- |
+| 1 | bim360_account_id | string: UUID |  | Added for account scoping of Assets data |
+| 2 | bim360_project_id | string: UUID |  | Added for account scoping of Assets data |
+| 3 | asset_id | string: UUID |  | Identifier of the Asset this value is for Foreign Key: Table: assets Column: id |
+| 4 | status_id | string: UUID |  | Identifier of the Assets Status this System is assigned to Foreign Key: Table: asset_statuses Column: id |
+| 5 | entity_type | string |  | descriptor for value_numeric, provides context on tracked metric |
+| 6 | value_numeric | number |  | the numeric measurement of status progress for this asset |
+
 ## asset_statuses
 
 Statuses available for Assets
@@ -138,6 +166,7 @@ Statuses available for Assets
 | 12 | deleted_at | timestamp: SQL | Nullable | Deletion time. If deleted_at === null, the entity is considered active. |
 | 13 | deleted_by | string: null |  | User (Oxygen) ID of the delete actor |
 | 14 | sort_order | number |  | Sort order of the Asset Status within the Status Set |
+| 15 | completion_tracking | string |  | nullable text column |
 
 ## assets
 
@@ -185,6 +214,26 @@ Hierarchical Tree for Categorizing Systems and Assets
 | 14 | uid | string: UUID |  | Internal identifier (Globally Unique) |
 | 15 | category_type | enum: string | asset, system | Type of category. Systems and assets have distinct category trees. |
 | 16 | parent_uid | string: UUID | Nullable | Identifier (Globally Unique) of the Parent Category. If not present, Category is ROOT. Foreign Key: Table: categories Column: uid |
+
+## category_classification_structures
+
+Assignments of Classification Structures to Category
+
+| ordinal_position | column_name | data_type | constraints | notes |
+| --- | --- | --- | --- | --- |
+| 1 | id | string: UUID |  | Internal Identifier |
+| 2 | version | number |  | Sequential version. Incremented each time the item is modified in any way. |
+| 3 | bim360_account_id | string: UUID |  | Added for account scoping of Assets data |
+| 4 | bim360_project_id | string: UUID |  | Added for account scoping of Assets data |
+| 5 | classification_tree_id | string: UUID |  | the Classification Structure reference |
+| 6 | created_at | timestamp: SQL |  | Creation time |
+| 7 | created_by | string |  | User (Oxygen) ID of the create actor |
+| 8 | updated_at | timestamp: SQL |  | Most recent update time |
+| 9 | updated_by | string |  | User (Oxygen) ID of the most recent update actor |
+| 10 | deleted_at | timestamp: SQL | Nullable | Deletion time. If deleted_at === null, the entity is considered active. |
+| 11 | deleted_by | string: null |  | User (Oxygen) ID of the delete actor |
+| 12 | category_type | string |  | Type of category. Systems and assets have distinct category trees. |
+| 13 | category_uid | string: UUID |  | Identifier (Globally Unique) of the Category this Classification Structure is assigned to Foreign Key: Table: categories Column: uid |
 
 ## category_custom_attribute_assignments
 

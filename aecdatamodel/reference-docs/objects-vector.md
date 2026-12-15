@@ -8,7 +8,7 @@ Objects
 
 # Vector
 
-[](#)
+[](https://graphql.org/)
 
 Represents a vector in 3D space.
 

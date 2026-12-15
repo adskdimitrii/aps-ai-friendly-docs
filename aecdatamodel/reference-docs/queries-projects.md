@@ -8,7 +8,7 @@ Queries
 
 # projects
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves all projects that match the specified filter criteria from a specified hub.
 

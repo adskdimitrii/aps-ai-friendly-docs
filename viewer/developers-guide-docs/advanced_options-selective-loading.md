@@ -33,12 +33,12 @@ It describes a condition for testing an axis-aligned bounding box (`aabbox`) aga
 Objects that do not fulfill the condition are not loaded and only the objects in the shaded area are loaded.
 
 ```
+await Autodesk.Viewing.Initializer(options);
+
 const viewer = new Autodesk.Viewing.GuiViewer3D(document.getElementById('viewer'));
-Autodesk.Viewing.Initializer(options, () => {
-    viewer.start();
-    Autodesk.Viewing.Document.load(documentID, onDocumentLoadSuccess,
-        () => console.error('Failed to fetch the manifest.'));
-});
+viewer.start();
+Autodesk.Viewing.Document.load(documentID, onDocumentLoadSuccess,
+    () => console.error('Failed to fetch the manifest.'));
 
 function onDocumentLoadSuccess(viewerDocument) {
     const defaultModel = viewerDocument.getRoot().getDefaultGeometry();

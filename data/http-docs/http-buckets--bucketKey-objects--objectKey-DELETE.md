@@ -1,31 +1,30 @@
-# buckets/:bucketKey/objects/:objectKey
+# oss/v2/buckets/{bucketKey}/objects/{objectKey}
 
 Source: https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-DELETE/
 
 ---
 
-Objects
+Delete Object
 
 DELETE
 
-# buckets/:bucketKey/objects/:objectKey
+# oss/v2/buckets/{bucketKey}/objects/{objectKey}
 
-Deletes an object from the bucket.
-
-Warning:This operation is irreversable and cannot be undone.
+Deletes the specified object from the bucket.
 
 ## [Resource Information](#resource-information)
 
-| Method and URI | DELETE https://developer.api.autodesk.com/oss/v2/buckets/:bucketKey/objects/:objectKey |
+| Method and URI | DELETE https://developer.api.autodesk.com/oss/v2/buckets/{bucketKey}/objects/{objectKey} |
 | --- | --- |
-| Authentication Context | app-only |
+| Authentication Context | App only |
 | Required OAuth Scopes | `data:write` |
+| Data Format | JSON |
 
 ### Request
 
 ## [Headers](#headers)
 
-| Authorization*   string | Must be “Bearer `<token>`”, where `<token>` is obtained via [POST token](../../oauth/http-docs/http-gettoken-POST.md). |
+| Authorization*   string | Must be `Bearer <token>`, where `<token>` is a two-legged access token obtained via a [Client Credentials Grant flow](../../oauth/how-to-docs/get-2-legged-token.md). |
 | --- | --- |
 
 * Required
@@ -34,29 +33,27 @@ Warning:This operation is irreversable and cannot be undone.
 
 ## [URI Parameters](#uri-parameters)
 
-| bucketKey*   string | URL-encoded bucket where object was uploaded into. |
+| bucketKey   string | The unique ID of the bucket that contains the objects you are operating on. `bucketKey` must be URL-encoded. |
 | --- | --- |
-| objectKey*   string | URL-encoded object key to to be deleted. |
-
-* Required
+| objectKey   string | The URL-encoded human friendly name of the object. |
 
 ### Response
 
 ## [HTTP Status Code Summary](#http-status-code-summary)
 
-| 200   OK | Successful operation. |
+| 200   OK | The object was successfully deleted. |
 | --- | --- |
-| 400   BAD REQUEST | The request could not be understood by the server due to malformed syntax or missing request headers. The client SHOULD NOT repeat the request without modifications. The response body may give an indication of what is wrong with the request. |
-| 401   UNAUTHORIZED | The supplied Authorization header was not valid or the supplied token scope was not acceptable. Verify authentication and try again. |
-| 403   FORBIDDEN | The Authorization was successfully validated but permission is not granted. Don’t try again unless you solve permissions first. |
-| 404   NOT FOUND | The specified bucketKey/objectKey does not exist. |
-| 500   INTERNAL SERVER ERROR | Internal failure while processing the request, reason depends on error. |
+| 400   Bad Request | OSS was unable to process the request. The syntax of the request is malformed or the request is missing a required header. Do not repeat the request without fixing the issue. The response body may indicate what is wrong with the request |
+| 401   Unauthorized | The supplied authorization header was not valid or the supplied token scope was not acceptable. Verify authentication and try again. |
+| 403   Forbidden | The request was successfully validated but lacking the required permissions. Verify your credentials and permissions before you send this request again. |
+| 404   Not Found | The specified `bucketKey` or `objectKey` does not exist. |
+| 500   Internal Server Error | An unexpected error occurred on the server, preventing it from completing your request. Please try again later. If the issue persists, contact the support team for assistance. |
 
 ### Response
 
 ## [Body Structure (200)](#body-structure-200)
 
-For a successful delete request, an HTTP 200 will be returned with an empty text in response body:
+Response for 200 has no body.
 
 ## [Example](#example)
 

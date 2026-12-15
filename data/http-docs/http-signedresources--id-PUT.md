@@ -1,41 +1,41 @@
-# signedresources/:id
+# oss/v2/signedresources/{hash}
 
 Source: https://aps.autodesk.com/en/docs/data/v2/reference/http/signedresources-:id-PUT/
 
 ---
 
-Objects
+Replace Object Using Signed URL
 
 PUT
 
-# signedresources/:id
+# oss/v2/signedresources/{hash}
 
-Overwrite a existing object using a signed URL.
+Replaces an object that already exists on OSS, using an OSS signed URL.
 
-Conditions to call this operation:
+The signed URL must fulfil the following conditions:
 
-- Object is available
-- Expiration period is valid
-- Signed URL should be created with `write` or `readwrite` access.
-- If you set the URL to expire after it is used the first time, it will expire when the upload is complete.
+- The signed URL is valid (it has not expired as yet).
+- It was generated with `write` or `readwrite` for the `access` parameter.
 
 ## [Resource Information](#resource-information)
 
-| Method and URI | PUT https://developer.api.autodesk.com/oss/v2/signedresources/:id |
+| Method and URI | PUT https://developer.api.autodesk.com/oss/v2/signedresources/{hash} |
 | --- | --- |
-| Authentication Context | *none* |
+| Authentication Context | App only |
+| Required OAuth Scopes | `data:write` |
 | Data Format | JSON |
 
 ### Request
 
 ## [Headers](#headers)
 
-| Content-Type*   string | Must be `application/json`. |
+| Authorization*   string | Must be `Bearer <token>`, where `<token>` is a two-legged access token obtained via a [Client Credentials Grant flow](../../oauth/how-to-docs/get-2-legged-token.md). |
 | --- | --- |
-| Content-Length*   string | Indicates the size of the entity-body. |
-| Content-Disposition   string | OSS will record the value of the header and on download, would send the header contents down. |
-| x-ads-region   enum | The region where the bucket containing the object resides.   Acceptable values:       - `US` - Data center for the US region.   - `EMEA` - Data center for the Europe, Middle East, and Africa regions.   - `AUS` - (Beta) Data center for the Australia region.   - `CAN` - Data centre for the Canada region.   - `DEU` - Data centre for the Germany region.   - `IND` - Data centre for the India region.   - `JPN` - Data centre for the Japan region.   - `GBR` - Data centre for the United Kingdom region.       **Note**:       - Beta features are subject to change. Please avoid using them in production environments. |
-| If-Match   string | When overwriting an object, use the latest SHA-1 hash to verify that you are overwriting the latest data.   A SHA-1 hash is returned every time you upload or overwrite an object. If the SHA-1 hash in the header does not match the current SHA-1 hash stored for this object in OSS, the request fails (status code `412`). |
+| Content-Length*   integer | The size of the data contained in the request body, in bytes. |
+| Content-Disposition   string | The suggested file name to use when this object is downloaded as a file. |
+| x-ads-region   string | Specifies where the bucket containing the object is stored. Possible values are: <br>`US` - (Default) Data center for the US region.`EMEA` - Data center for the European Union, Middle East, and Africa.`AUS` - Data center for Australia.`CAN` - Data center for the Canada region.`DEU` - Data center for the Germany region.`IND` - Data center for the India region.`JPN` - Data center for the Japan region.`GBR` - Data center for the United Kingdom region. |
+| If-Match   string | The current value of the `sha1` attribute of the object you want to replace. OSS checks the `If-Match` header against the `sha1` attribute of the object in OSS. If they match, OSS allows the object to be overwritten. Otherwise, it means that the object on OSS has been modified since you retrieved the `sha1` and the request fails. |
+| Content-Type*   string | Must be `application/x-www-form-urlencoded` |
 
 * Required
 
@@ -43,75 +43,43 @@ Conditions to call this operation:
 
 ## [URI Parameters](#uri-parameters)
 
-| id*   string | Id of signed resource |
+| hash   string | The ID component of the signed URL. <br>**Note:** The signed URL returned by [Generate Signed OSS URL](http-signedresources--id-GET.md) contains `hash` as a URI parameter. |
 | --- | --- |
-
-* Required
 
 ### Request
 
 ## [Body Structure](#body-structure)
 
-Contents of the file to upload
+| body*   string | The object to upload. |
+| --- | --- |
+
+* Required
 
 ### Response
 
 ## [HTTP Status Code Summary](#http-status-code-summary)
 
-| 200   OK | Successful operation |
+| 200   OK | The object was successfully replaced. |
 | --- | --- |
-| 400   BAD REQUEST | The request could not be understood by the server due to malformed syntax or missing request headers. The client SHOULD NOT repeat the request without modifications. The response body may give an indication of what is wrong with the request. |
-| 401   UNAUTHORIZED | The supplied Authorization header was not valid or the supplied token scope was not acceptable. Verify Authentication and try again. |
-| 403   FORBIDDEN | The Authorization was successfully validated but permission is not granted. Don’t try again unless you solve permissions first. |
-| 404   NOT FOUND | The specified bucket does not exist. |
-| 412   PRECONDITION FAILED | Conditional update failed because the hash value supplied in the header does not match the SHA1 hash value of the current object in OSS. |
-| 500   INTERNAL SERVER ERROR | Internal failure while processing the request, reason depends on error. |
+| 400   Bad Request | OSS was unable to process the request. The syntax of the request is malformed or the request is missing a required header. Do not repeat the request without fixing the issue. The response body may indicate what is wrong with the request |
+| 401   Unauthorized | The supplied authorization header was not valid or the supplied token scope was not acceptable. Verify authentication and try again. |
+| 403   Forbidden | The request was successfully validated but lacking the required permissions. Verify your credentials and permissions before you send this request again. |
+| 404   Not Found | The requested resource could not be found. Verify the IDs of the resources you requested before you send this request again. |
+| 412 | The precondition failed. The value sent for the If-Match header does not match the `sha1` value stored in OSS for this object. |
+| 500   Internal Server Error | An unexpected error occurred on the server, preventing it from completing your request. Please try again later. If the issue persists, contact the support team for assistance. |
 
 ### Response
 
 ## [Body Structure (200)](#body-structure-200)
 
-```
-{
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "type": "object",
-  "properties": {
-    "bucketKey": {
-        "type": "string"
-    },
-    "objectId": {
-        "type": "string"
-    },
-    "objectKey": {
-        "type": "string"
-    },
-    "sha1": {
-        "type": "string"
-    },
-    "size": {
-        "type": "integer"
-    },
-    "contentType": {
-        "type": "string"
-    },
-    "location": {
-        "type": "string"
-    }
-  }
-}
-
-```
-
-Show More
-
-| bucketKey   string | Bucket Key |
+| bucketKey   string | The bucket key of the bucket that contains the object. |
 | --- | --- |
-| objectId   string | Object URN |
-| objectKey   string | Object Key |
-| sha1   string | SHA-1 hash of the object, to be used as the value of the `If-Match` header in subsequent calls to overwrite the object. |
-| size   integer | Object size |
-| contentType   string | Object content-type |
-| location   string | URL to download the object |
+| objectId   string | An identifier (URN) that uniquely and persistently identifies the object. |
+| objectKey   string | A URL-encoded human-friendly name that identifies the object. |
+| sha1   string | A hash value computed from the data of the object. |
+| size   int | The total amount of storage space occupied by the object, in bytes. |
+| contentType   string | The format of the data stored within the object, expressed as a MIME type. |
+| location   string | A URL that points to the actual location of the object. |
 
 ## [Example 1](#example-1)
 
@@ -171,7 +139,7 @@ Connection: keep-alive
 
 Show More
 
-## [Example 1](#id7)
+## [Example 2](#example-2)
 
 Forbidden Upload to Signed URL (403)
 

@@ -12,20 +12,16 @@ Config source: https://developer.doc.config.autodesk.com/bPlouYTd/data_v2.json
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-DELETE/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-details-GET/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-DELETE/
-- https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-GET/
-- https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-PUT/
-- https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-batchcompleteupload-POST/
-- https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-batchsigneds3upload-POST/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-copyto-:newObjectKey-PUT/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-details-GET/
-- https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-resumable-PUT/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-signed-POST/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-signeds3download-GET/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-signeds3upload-GET/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-signeds3upload-POST/
-- https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-status-:sessionId-GET/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-GET/
+- https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-batchcompleteupload-POST/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-batchsigneds3download-POST/
+- https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-batchsigneds3upload-POST/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-GET/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-POST/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/hubs-GET/
@@ -34,6 +30,7 @@ Config source: https://developer.doc.config.autodesk.com/bPlouYTd/data_v2.json
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/hubs-hub_id-projects-project_id-GET/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/hubs-hub_id-projects-project_id-hub-GET/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/hubs-hub_id-projects-project_id-topFolders-GET/
+- https://aps.autodesk.com/en/docs/data/v2/reference/http/post-oss-v2-buckets-bucketkey-pr-POST/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/projects-project_id-downloads-POST/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/projects-project_id-downloads-download_id-GET/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/projects-project_id-folders-POST/
@@ -72,3 +69,4 @@ Config source: https://developer.doc.config.autodesk.com/bPlouYTd/data_v2.json
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/signedresources-:id-GET/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/signedresources-:id-PUT/
 - https://aps.autodesk.com/en/docs/data/v2/reference/http/signedresources-:id-resumable-PUT/
+- https://aps.autodesk.com/en/docs/data/v2/reference/http/transferbucketownership-POST/

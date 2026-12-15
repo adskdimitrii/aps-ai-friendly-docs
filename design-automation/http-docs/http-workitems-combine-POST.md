@@ -53,13 +53,17 @@ More explanation is at [WorkItem Combine API Reference](https://aps.autodesk.com
 
 * Required
 
+`(Beta)` Each WorkItem accepts the optional `priority` field described in [POST workitems](http-workitems-POST.md). On a combine request, the first item in `parts` decides the tier for the whole request, the combinator included. The `priority` values of later parts and of the combinator are validated but do not change routing. If that tier is `P1` and Priority Pass is not available for the engine, the whole request is rejected with `400`. Available for Revit. Coming soon for the other engines during the public beta. To check an engine, call [GET engines/:id](http-engines-id-GET.md) and look for `"priorityPass": true`.
+
+`(Beta)` `memoryGb` and `gpu` are not yet supported on this endpoint. A request where any WorkItem sets `memoryGb`, even to `32`, or sets `gpu` to `true`, returns `400`. To use them, submit each WorkItem with [POST workitems](http-workitems-POST.md).
+
 ### Response
 
 ## [HTTP Status Code Summary](#http-status-code-summary)
 
 | 200   OK | Successfully create a new WorkItem. |
 | --- | --- |
-| 400   Bad Request | The request is invalid. |
+| 400   Bad Request | The request is invalid. `(Beta)` For example, when: <br>the request contains an unsupported `priority` value.the first item in `parts` sets `priority` to `P1` and Priority Pass is not available for the engine.the request would exceed the limit of one `P1` WorkItem per Client ID during the beta period.any WorkItem sets `memoryGb`, or sets `gpu` to `true`. |
 | 403   Forbidden | The user is not authorized to create the WorkItem. |
 | 413 | Payload is too large. |
 
@@ -80,7 +84,7 @@ Successfully create a new WorkItem.
 ```
 curl -v 'https://developer.api.autodesk.com/da/us-east/v3/workitems/combine' \
   -X 'POST' \
-  -H 'Authorization: Bearer AuIPTf4KYLTYGVnOHQ0cuolwCW2a' \
+  -H 'Authorization: Bearer <YOUR_ACCESS_TOKEN>' \
   -H 'Content-Type: application/json' \
   -d '{
         "parts": [

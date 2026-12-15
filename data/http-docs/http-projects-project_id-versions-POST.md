@@ -12,7 +12,7 @@ POST
 
 Creates new versions of a file (item), except for the first version of the item. To create the first version of the item, use [POST items](http-projects-project_id-items-POST.md).
 
-Before creating each version you need to [create a new storage location](http-projects-project_id-storage-POST.md) for the version, and [upload the file to the storage object](http-buckets--bucketKey-objects--objectKey-PUT.md). For more details about the workflow, see the tutorial on [uploading a file](../how-to-docs/upload-file.md).
+Before creating each version you need to [create a new storage location](http-projects-project_id-storage-POST.md) for the version, and [upload the file to the storage object](https://aps.autodesk.com/en/docs/data/v2/reference/http/buckets-:bucketKey-objects-:objectKey-PUT/). For more details about the workflow, see the tutorial on [uploading a file](../how-to-docs/upload-file.md).
 
 This endpoint also copies versions of items to exisitng items in other folders. The endpoint creates a new version of the existing item in the target folder. You cannot copy versions of items across different projects and accounts.
 

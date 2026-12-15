@@ -55,7 +55,7 @@ The [elementGroupnAtTip](https://aps.autodesk.com/en/docs/aecdatamodel/v1/refere
 
 2.
 
-In the Query variables pane, set the value of the `elementGroupId` obtained in [Navigate to Elementgroups within projects](https://aps.autodesk.com/en/docs/aecdatamodel/v1/tutorials/tutorial-01/nav-elements/)
+In the Query variables pane, set the value of the `elementGroupId` obtained in [Navigate to Elementgroups within projects](tutorial01-nav-elements.md)
 :   **Query Variables**
     > ```
     > {

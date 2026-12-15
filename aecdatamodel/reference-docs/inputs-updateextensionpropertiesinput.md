@@ -8,7 +8,7 @@ Inputs
 
 # UpdateExtensionPropertiesInput
 
-[](#)
+[](https://graphql.org/)
 
 Input for updating extension properties on elements.
 

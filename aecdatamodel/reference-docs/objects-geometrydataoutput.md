@@ -8,7 +8,7 @@ Objects
 
 # GeometryDataOutput
 
-[](#)
+[](https://graphql.org/)
 
 Represents geometry data for a specific element.
 

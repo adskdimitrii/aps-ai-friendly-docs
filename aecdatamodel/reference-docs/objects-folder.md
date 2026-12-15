@@ -8,7 +8,7 @@ Objects
 
 # Folder
 
-[](#)
+[](https://graphql.org/)
 
 Represents a folder.
 

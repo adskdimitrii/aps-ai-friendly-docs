@@ -8,7 +8,7 @@ Inputs
 
 # GeometryComponentsFilterInput
 
-[](#)
+[](https://graphql.org/)
 
 Represents input to filter geometry components.
 

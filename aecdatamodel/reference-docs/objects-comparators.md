@@ -8,7 +8,7 @@ Objects
 
 # Comparators
 
-[](#) Valid comparators when filtering by a value
+[](https://graphql.org/) Valid comparators when filtering by a value
 
 ## [Valid Values](#valid-values)
 

@@ -8,7 +8,7 @@ Objects
 
 # Line
 
-[](#)
+[](https://graphql.org/)
 
 Represents a Line geometry
 

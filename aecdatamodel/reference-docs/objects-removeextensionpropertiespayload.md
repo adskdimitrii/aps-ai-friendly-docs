@@ -8,7 +8,7 @@ Objects
 
 # RemoveExtensionPropertiesPayload
 
-[](#)
+[](https://graphql.org/)
 
 Payload for removing extension properties from elements.
 

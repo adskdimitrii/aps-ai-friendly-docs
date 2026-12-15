@@ -6,10 +6,11 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=cdc
 
 # cdcsubmittalsacc Schema Description
 
-**Documentation Updated:** 2025-12-19  
+**Documentation Updated:** 2026-11-04  
 
 - [attachments](#attachments)
 - [comments](#comments)
+- [compliance_check](#compliance_check)
 - [custom_identifier_settings](#custom_identifier_settings)
 - [item_custom_attribute_value](#item_custom_attribute_value)
 - [item_revision](#item_revision)
@@ -19,7 +20,9 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=cdc
 - [packages](#packages)
 - [parameters_collections](#parameters_collections)
 - [specs](#specs)
+- [step_revision](#step_revision)
 - [steps](#steps)
+- [task_revision](#task_revision)
 - [tasks](#tasks)
 
 **Beta Release**  
@@ -67,6 +70,30 @@ Comments for ACC Build Submittal items. - This is the Change Data Capture (CDC) 
 | 9 | body | string |  | Body of the comment |
 | 10 | deleted_at | timestamp: SQL |  | Timestamp when the comment was deleted Column used for filtering Date Range Extraction requests |
 | 11 | adsk_row_id | string |  | Unique row identifier to be used in CDC operations |
+
+## compliance_check
+
+AI Evaluation Agent compliance-check results per submittal item revision  Date Range Extractions Supported
+
+| ordinal_position | column_name | data_type | constraints | notes |
+| --- | --- | --- | --- | --- |
+| 1 | bim360_account_id | string: UUID |  | ACC account ID the submittal belongs to |
+| 2 | bim360_project_id | string: UUID |  | ACC project ID the submittal belongs to |
+| 3 | evaluation_id | string: UUID |  | Unique ID of this compliance-check evaluation run |
+| 4 | item_id | string: UUID |  | Submittal item this evaluation was run against |
+| 5 | revision | number |  | Item revision number this evaluation was run against |
+| 6 | status | string |  | Evaluation status (pending / in_progress / completed / failed / not_eligible) |
+| 7 | not_eligible_reason | string |  | Reason the item was not eligible for AI evaluation, when status is not_eligible |
+| 8 | overall_rating | string |  | Current overall compliance rating, reflecting any manager overrides to individual findings |
+| 9 | original_overall_rating | string |  | Overall compliance rating as originally produced by the AI, before any manager overrides |
+| 10 | completed_at | timestamp: SQL |  | Timestamp the evaluation run completed |
+| 11 | created_at | timestamp: SQL |  | Timestamp the evaluation run was created |
+| 12 | count_compliant | number |  | Count of findings the AI originally rated compliant |
+| 13 | count_not_compliant | number |  | Count of findings the AI originally rated not compliant |
+| 14 | count_unverified | number |  | Count of findings the AI originally rated unverified |
+| 15 | count_not_applicable | number |  | Count of findings the AI originally rated not applicable |
+| 16 | deleted_at | timestamp: SQL |  | Timestamp when the comment was deleted Column used for filtering Date Range Extraction requests |
+| 17 | adsk_row_id | string |  | Unique row identifier to be used in CDC operations |
 
 ## custom_identifier_settings
 
@@ -303,6 +330,28 @@ Submittal Spec Sections for the ACC Build system. - This is the Change Data Capt
 | 10 | deleted_at | timestamp: SQL |  | Timestamp when the spec was deleted Column used for filtering Date Range Extraction requests |
 | 11 | adsk_row_id | string |  | Unique row identifier to be used in CDC operations |
 
+## step_revision
+
+Historical snapshot of review steps for a specific item revision  Date Range Extractions Supported
+
+| ordinal_position | column_name | data_type | constraints | notes |
+| --- | --- | --- | --- | --- |
+| 1 | bim360_account_id | string: UUID |  | BIM 360 HQ Account ID. |
+| 2 | bim360_project_id | string: UUID |  | BIM 360 HQ Project ID. |
+| 3 | id | number |  | ID for the step revision snapshot |
+| 4 | item_id | string: UUID |  | Parent item ID |
+| 5 | step_id | string: UUID |  | Parent step ID |
+| 6 | revision | number |  | Item revision number |
+| 7 | step_number | number |  | Step order in workflow |
+| 8 | days_to_respond | number |  | Days reviewers have to respond |
+| 9 | due_date | date: string |  | Due date |
+| 10 | started_at | timestamp: SQL |  | When step started |
+| 11 | completed_at | timestamp: SQL |  | When step completed |
+| 12 | created_at | timestamp: SQL |  | When created |
+| 13 | updated_at | timestamp: SQL |  | When last updated |
+| 14 | deleted_at | timestamp: SQL |  | Timestamp when the spec revision was deleted |
+| 15 | adsk_row_id | string |  | Unique row identifier to be used in CDC operations |
+
 ## steps
 
 Review steps for ACC Build Submittal items. - This is the Change Data Capture (CDC) enabled version of the submittalsacc.steps table.  Date Range Extractions Supported
@@ -325,6 +374,35 @@ Review steps for ACC Build Submittal items. - This is the Change Data Capture (C
 | 14 | item_id | string: UUID |  | The ID for the parent Item Foreign Key: Table: items Column: id |
 | 15 | deleted_at | timestamp: SQL |  | Timestamp when the step was deleted Column used for filtering Date Range Extraction requests |
 | 16 | adsk_row_id | string |  | Unique row identifier to be used in CDC operations |
+
+## task_revision
+
+Historical snapshot of review tasks for a specific item revision  Date Range Extractions Supported
+
+| ordinal_position | column_name | data_type | constraints | notes |
+| --- | --- | --- | --- | --- |
+| 1 | bim360_account_id | string: UUID |  | BDP Data Enhancement: BIM 360 HQ Account ID. This column is added to enable simple data extraction by the Data Connector. |
+| 2 | bim360_project_id | string: UUID |  | BDP Data Enhancement: BIM 360 HQ Project ID. This column is added to enable simple data extraction by the Data Connector. |
+| 3 | id | number |  | ID for the task revision snapshot. |
+| 4 | item_id | string: UUID |  | The ID for the parent Item. Foreign Key: Table: items Column: id |
+| 5 | step_id | string: UUID |  | ID of the parent step. Foreign Key: Table: steps Column: id |
+| 6 | task_id | string: UUID |  | ID of the parent task this revision snapshot belongs to. Foreign Key: Table: tasks Column: id |
+| 7 | revision | number |  | Revision of the parent item when this task snapshot was captured. |
+| 8 | assigned_to | string |  | Autodesk User ID / Role member group ID / Company member group ID that the task was assigned to. |
+| 9 | assigned_to_type | enum: string |  | Indication for assigned_to id type. Possible Values: 1 - user 2 - company 3 - role |
+| 10 | is_required | boolean |  | Is the task a required task in the review step. |
+| 11 | response_id | string: UUID |  | ID of the response, if was added. Foreign Key: Table: response Column: id |
+| 12 | response_value | string |  | Value of the response_id. |
+| 13 | response_comment | string |  | Response comment of the task (in addition to response id). |
+| 14 | responded_at | timestamp: SQL |  | Date and time when response was added. |
+| 15 | responded_by | string |  | Autodesk User ID of the user that responded. |
+| 16 | started_at | timestamp: SQL |  | Date and time when the task started. |
+| 17 | completed_at | timestamp: SQL |  | Date and time when the task finished. |
+| 18 | completed_by | string |  | Autodesk User ID of the user that closed the task. |
+| 19 | created_at | timestamp: SQL |  | Date and time when the task revision snapshot was created. |
+| 20 | updated_at | timestamp: SQL |  | Date and time when the task revision snapshot was last updated. |
+| 21 | deleted_at | timestamp: SQL |  | Timestamp when the task revision was deleted Column used for filtering Date Range Extraction requests |
+| 22 | adsk_row_id | string |  | Unique row identifier to be used in CDC operations |
 
 ## tasks
 

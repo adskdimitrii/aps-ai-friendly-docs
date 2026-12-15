@@ -6,7 +6,7 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=cos
 
 # cost Schema Description
 
-**Documentation Updated:** 2026-01-29  
+**Documentation Updated:** 2026-11-05  
 
 - [approval_workflows](#approval_workflows)
 - [budget_code_segment_codes](#budget_code_segment_codes)
@@ -21,6 +21,7 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=cos
 - [change_order_properties](#change_order_properties)
 - [change_orders](#change_orders)
 - [contract_properties](#contract_properties)
+- [contract_schedule_of_values](#contract_schedule_of_values)
 - [contracts](#contracts)
 - [cost_item_properties](#cost_item_properties)
 - [cost_items](#cost_items)
@@ -32,6 +33,7 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=cos
 - [expense_items](#expense_items)
 - [expense_properties](#expense_properties)
 - [expenses](#expenses)
+- [forecast_adjustments](#forecast_adjustments)
 - [main_contract_items](#main_contract_items)
 - [main_contract_properties](#main_contract_properties)
 - [main_contracts](#main_contracts)
@@ -39,6 +41,7 @@ Source: https://developer.api.autodesk.com/data-connector/v1/doc/schema?name=cos
 - [permissions](#permissions)
 - [schedule_of_values_properties](#schedule_of_values_properties)
 - [sub_distribution_items](#sub_distribution_items)
+- [tracking_item_instances](#tracking_item_instances)
 - [transferences](#transferences)
 
 ## approval_workflows
@@ -127,15 +130,21 @@ Budget Payment Item as defined in BIM 360
 | 21 | previous_unit_price | number |  | The unit price of previous work complete. |
 | 22 | previous_materials_on_store | number |  | The material on store of previus period. |
 | 23 | completed_work_retention_percent | number |  | The retention % of work complete. |
-| 24 | materials_on_store_retention_percent | number |  | The retention % of material on store. |
+| 24 | materials_on_store_retention_percent | number |  | The retention % of material on store. Deprecated, use materials_retention_percent instead. |
 | 25 | completed_work_released | number |  | The released amount for work completed in this period. |
-| 26 | materials_on_store_released | number |  | The released amount for material on store in this period. |
+| 26 | materials_on_store_released | number |  | The released amount for material on store in this period. Deprecated, use materials_released instead. |
 | 27 | net_amount | number |  | The net amount: work completed + material on store - retention + release. |
 | 28 | status | string |  | The status of the the payment item. |
 | 29 | creator_id | string |  | Autodesk User ID of a user managed by BIM 360 Admin |
 | 30 | changed_by | string |  | Autodesk User ID of a user managed by BIM 360 Admin |
 | 31 | created_at | timestamp: SQL |  | The date/time the payment item is created. |
 | 32 | updated_at | timestamp: SQL |  | The date/time the payment item is last modified. |
+| 33 | materials_billed | number |  | The amount of the materials billed in this period. |
+| 34 | materials_billed_qty | number |  | The quantity of the materials billed in this period. |
+| 35 | materials_billed_unit_price | number |  | The unit price of the materials billed in this period. |
+| 36 | previous_materials_billed | number |  | The amount of total materials billed prior to this period. |
+| 37 | materials_retention_percent | number |  | The percentage of the materials (stored or billed) retained (pre-release) in this application. |
+| 38 | materials_released | number |  | The retained amount of the materials (stored or billed) released in this period. |
 
 ## budget_payment_properties
 
@@ -202,6 +211,8 @@ Budget Payment as defined in BIM 360
 | 41 | external_system | string |  | The name of the external system. |
 | 42 | message | string |  | The comment added by the integration. |
 | 43 | last_sync_time | timestamp: SQL |  | The timestamp of last time when the sync happened between cost management and external system |
+| 44 | total_advance_amount | number |  | The sum of the advanced amount of previous period and this period. |
+| 45 | total_recoupment_amount | number |  | The sum of the recoupments amount of previous period and this period. |
 
 ## budget_properties
 
@@ -302,6 +313,8 @@ Budgets defined in a BIM 360 Project.
 | 49 | approved_budget_payment_application | number |  | Total net amount of approved or paid budget payment applications |
 | 50 | locations | string |  | Locations assigned to the budget |
 | 51 | forecast_adjustment_qty | number |  | Cost Forecast Adjustments Qty of the budget |
+| 52 | custom_base_values | string |  | Custom base values of the budget |
+| 53 | scope | string |  | Scope of the budget |
 
 ## change_order_cost_items
 
@@ -395,6 +408,33 @@ Custom properties for a Contract
 | 8 | type | string |  | The type of the custom attribute. Inherited from the custom attribute definition. |
 | 9 | value | string |  | The value of the custom attribute. |
 
+## contract_schedule_of_values
+
+Schedule of values for contracts in cost management
+
+| ordinal_position | column_name | data_type | constraints | notes |
+| --- | --- | --- | --- | --- |
+| 1 | id | string: UUID |  | Unique identifier of a schedule of value |
+| 2 | bim360_account_id | string: UUID |  | BIM 360 HQ Account ID. |
+| 3 | bim360_project_id | string: UUID |  | Added for project scoping of issues data |
+| 4 | contract_id | string: UUID |  | The ID of the contract the schedule of value belongs |
+| 5 | budget_id | string: UUID |  | The ID of the budget |
+| 6 | parent_id | string: UUID |  | The ID of the parent of the schedule of value |
+| 7 | code | string |  | The code of the schedule of value |
+| 8 | description | string |  | The description of the schedule of value |
+| 9 | value | number |  | The value of the schedule of value |
+| 10 | qty | number |  | The quantity of the schedule of value |
+| 11 | unit_price | number |  | The unit price of the schedule of value |
+| 12 | unit | string |  | The unit of the schedule of value |
+| 13 | allocated_amount | number |  | The allocated amount of the schedule of value |
+| 14 | quantity_per_bulk | number |  | The quantity per bulk of the schedule of value |
+| 15 | association_id | string: UUID |  | The association ID of the schedule of value |
+| 16 | association_type | string |  | The association type of the schedule of value |
+| 17 | exchange_rate | number |  | The exchange rate of the schedule of value |
+| 18 | has_budget_linked | boolean |  | The flag to indicate budget linkage of the schedule of value |
+| 19 | created_at | timestamp: SQL |  | The date/time the item is created |
+| 20 | updated_at | timestamp: SQL |  | The date/time the item is last modified |
+
 ## contracts
 
 Supplier Contract defined in the project.
@@ -461,6 +501,8 @@ Supplier Contract defined in the project.
 | 58 | compliance_status | enum: string | Possible Values: compliant notApplicable notRequired pending | The compliance status of the contract |
 | 59 | awarded_tax_total | number |  | Tax Amount of the original Contract |
 | 60 | response_due | timestamp: SQL |  | The time when the response is due |
+| 61 | custom_base_values | string |  | Custom base values of the contract |
+| 62 | company_uid | string: UUID |  | Uid of a supplier company managed by BIM 360 Admin |
 
 ## cost_item_properties
 
@@ -543,9 +585,9 @@ Budget Payment Items as defined in BIM 360
 | 21 | previous_unit_price | number |  | The unit price of previous work complete. |
 | 22 | previous_materials_on_store | number |  | The material on store of previus period. |
 | 23 | completed_work_retention_percent | number |  | The retention % of work complete. |
-| 24 | materials_on_store_retention_percent | number |  | The retention % of material on store. |
+| 24 | materials_on_store_retention_percent | number |  | The retention % of material on store. Deprecated, use materials_retention_percent instead. |
 | 25 | completed_work_released | number |  | The released amount for work completed in this period. |
-| 26 | materials_on_store_released | number |  | The released amount for material on store in this period. |
+| 26 | materials_on_store_released | number |  | The released amount for material on store in this period. Deprecated, use materials_released instead. |
 | 27 | net_amount | number |  | The net amount: work completed + material on store - retention + release. |
 | 28 | status | string |  | The status of the the payment item. |
 | 29 | creator_id | string |  | Autodesk User ID of a user managed by BIM 360 Admin |
@@ -553,6 +595,12 @@ Budget Payment Items as defined in BIM 360
 | 31 | created_at | timestamp: SQL |  | The date/time the payment item is created. |
 | 32 | updated_at | timestamp: SQL |  | The date/time the payment item is last modified. |
 | 33 | tax_summary | string |  | A JSON string which contains tax on the payment item |
+| 34 | materials_billed | number |  | The amount of the materials billed in this period. |
+| 35 | materials_billed_qty | number |  | The quantity of the materials billed in this period. |
+| 36 | materials_billed_unit_price | number |  | The unit price of the materials billed in this period. |
+| 37 | previous_materials_billed | number |  | The amount of total materials billed prior to this period. |
+| 38 | materials_retention_percent | number |  | The percentage of the materials (stored or billed) retained (pre-release) in this application. |
+| 39 | materials_released | number |  | The retained amount of the materials (stored or billed) released in this period. |
 
 ## cost_payment_properties
 
@@ -621,6 +669,8 @@ Cost Payment as defined in BIM 360
 | 43 | last_sync_time | timestamp: SQL |  | The timestamp of last time when the sync happened between cost management and external system |
 | 44 | tax_summary | string |  | A JSON string which contains tax on the payment |
 | 45 | compliance_status | enum: string | Possible Values: compliant notApplicable notRequired pending | The compliance status of the payment |
+| 46 | total_advance_amount | number |  | The sum of the advanced amount of previous period and this period. |
+| 47 | total_recoupment_amount | number |  | The sum of the recoupments amount of previous period and this period. |
 
 ## distribution_item_curves
 
@@ -743,6 +793,39 @@ Expenses as defined in BIM 360
 | 29 | message | string |  | The comment added by the integration. |
 | 30 | last_sync_time | timestamp: SQL |  | The timestamp of last time when the sync happened between cost management and external system |
 | 31 | payment_due | timestamp: SQL |  | The timestamp of the payment of the expense is due |
+
+## forecast_adjustments
+
+Forecast adjustment in cost management
+
+| ordinal_position | column_name | data_type | constraints | notes |
+| --- | --- | --- | --- | --- |
+| 1 | id | string: UUID |  | The Id of the forecast adjustment. |
+| 2 | bim360_account_id | string: UUID |  | BIM 360 HQ Account ID. |
+| 3 | bim360_project_id | string: UUID |  | Added for project scoping of issues data. |
+| 4 | budget_id | string: UUID |  | The budget id of the forecast adjustment. |
+| 5 | contract_id | string: UUID |  | The contract id of the forecast adjustment. |
+| 6 | name | string |  | The name of the forecast adjustment. |
+| 7 | description | string |  | The description of the forecast adjustment. |
+| 8 | note | string |  | The note of the forecast adjustment. |
+| 9 | cost_quantity | number |  | The cost side quantity of the forecast adjustment. |
+| 10 | cost_unit_price | number |  | The cost side unit cost of the forecast adjustment. |
+| 11 | cost_amount | number |  | The cost side amount of the forecast adjustment. |
+| 12 | cost_unit | string |  | The cost side unit of the forecast adjustment. |
+| 13 | budget_quantity | number |  | The budget side quantity of the forecast adjustment. |
+| 14 | budget_unit_price | number |  | The budget side unit cost of the forecast adjustment. |
+| 15 | budget_amount | number |  | The budget side amount of the forecast adjustment. |
+| 16 | budget_unit | string |  | The budget side unit of the forecast adjustment. |
+| 17 | creator_id | string |  | Autodesk User ID of a user managed by BIM 360 Admin |
+| 18 | changed_by | string |  | Autodesk User ID of a user managed by BIM 360 Admin |
+| 19 | integration_state | string |  | A field indicate the record integration status, possible values: "integrated", "locked", "failed", null |
+| 20 | integration_state_changed_by | string |  | The integration user who changed the integration state |
+| 21 | integration_state_changed_at | timestamp: SQL |  | The timestamp when the integration state changed |
+| 22 | external_id | string |  | The ID of the entity in external system. |
+| 23 | external_system | string |  | The name of the external system. |
+| 24 | last_sync_time | timestamp: SQL |  | The timestamp of last time when the sync happened between cost management and external system |
+| 25 | created_at | timestamp: SQL |  | The date/time the forecast adjustment is created. |
+| 26 | updated_at | timestamp: SQL |  | The date/time the forecast adjustment is updated. |
 
 ## main_contract_items
 
@@ -893,6 +976,32 @@ Sub distribution items in cost management
 | 18 | actual_total_input_qty | number |  | The actual total input quantity to be distributed. |
 | 19 | distribution_total_input_qty | number |  | The total distributed input quantity for this sub distribution item. |
 | 20 | periods_input_qty | string |  | The JSON object that contains the periods of this sub distribution items. The key is period, value is input quantity. |
+
+## tracking_item_instances
+
+Performance tracking item instances in cost management
+
+| ordinal_position | column_name | data_type | constraints | notes |
+| --- | --- | --- | --- | --- |
+| 1 | id | string: UUID |  | The ID of the performance tracking item instance. |
+| 2 | bim360_account_id | string: UUID |  | BIM 360 HQ Account ID. |
+| 3 | bim360_project_id | string: UUID |  | Added for project scoping of issues data. |
+| 4 | number | string |  | The number of the performance tracking item instance. |
+| 5 | name | string |  | The name of the performance tracking item instance. |
+| 6 | budget_id | string: UUID |  | The ID of the budget. |
+| 7 | input_qty | number |  | The input quantity of the performance tracking item instance. |
+| 8 | input_unit | string |  | The input unit of the performance tracking item instance. |
+| 9 | input_unit_price | number |  | The input unit cost of the performance tracking item instance. |
+| 10 | output_qty | number |  | The output quantity of the performance tracking item instance. |
+| 11 | output_unit | string |  | The output unit of the performance tracking item instance. |
+| 12 | output_unit_price | number |  | The output unit cost of the performance tracking item instance. |
+| 13 | tracked_input_qty | number |  | The tracked input quantity of the performance tracking item instance. |
+| 14 | tracked_output_qty | number |  | The tracked output quantity of the performance tracking item instance. |
+| 15 | adjusted_output_qty | number |  | The adjusted output quantity of the performance tracking item instance. |
+| 16 | performance_ratio | number |  | The performance ratio of the performance tracking item instance. |
+| 17 | locations | string |  | Locations assigned to the performance tracking item. |
+| 18 | created_at | timestamp: SQL |  | The date/time the performance tracking item instance is created. |
+| 19 | updated_at | timestamp: SQL |  | The date/time the performance tracking item instance is updated. |
 
 ## transferences
 

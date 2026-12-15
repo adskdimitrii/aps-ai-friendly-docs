@@ -8,7 +8,7 @@ Objects
 
 # PrimitiveType
 
-[](#) Enum which represents the possible types of a Primitive.
+[](https://graphql.org/) Enum which represents the possible types of a Primitive.
 
 ## [Valid Values](#valid-values)
 

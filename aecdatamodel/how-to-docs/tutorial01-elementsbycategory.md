@@ -62,7 +62,7 @@ For this exercise, we request all elements instances with
 > > ```
 > > Show More
 >
-> 2. In the Query Variables Pane, replace the value of the `elementGroupId` obtained in [Navigate to Elementgroups within projects](https://aps.autodesk.com/en/docs/aecdatamodel/v1/tutorials/tutorial-01/nav-elements/) and property filter with the ID of your choice. For ease of understanding, we have used *“property.name.category==Walls”*.
+> 2. In the Query Variables Pane, replace the value of the `elementGroupId` obtained in [Navigate to Elementgroups within projects](tutorial01-nav-elements.md) and property filter with the ID of your choice. For ease of understanding, we have used *“property.name.category==Walls”*.
 >
 >
 >

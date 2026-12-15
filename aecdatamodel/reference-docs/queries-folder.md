@@ -8,7 +8,7 @@ Queries
 
 # folder
 
-[](#)
+[](https://graphql.org/)
 
 Retrieve folder specified by the provided Id
 

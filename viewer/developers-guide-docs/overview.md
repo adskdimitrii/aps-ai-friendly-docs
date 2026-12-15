@@ -35,10 +35,9 @@ You can interact with the viewer in the following example. Click the drop-down i
 **Tip**: To experiment with customizing the Viewer, copy the following snippet and then click EDIT ON CODEPEN at upper right in the example. When CodePen opens, paste the snippet to the end of the original code in the **JS** tab. This snippet isolates all objects that contain the word “concrete” in their metadata.
 
 ```
-viewer.addEventListener(Autodesk.Viewing.GEOMETRY_LOADED_EVENT, function () {
- viewer.search('concrete', function (ids) {
-     viewer.isolate(ids);
- });
+viewer.addEventListener(Autodesk.Viewing.GEOMETRY_LOADED_EVENT, async function (event) {
+ const ids = await event.model.searchAsync('concrete');
+ viewer.isolate(ids, event.model);
 });
 
 ```

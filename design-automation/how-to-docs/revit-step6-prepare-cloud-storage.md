@@ -94,7 +94,7 @@ Before you upload a file to OSS, you must obtain a signed upload URL from OSS. Y
 ```
 curl -X GET \
      "https://developer.api.autodesk.com/oss/v2/buckets/<YOUR_BUCKET_KEY>/objects/YOUR_OBJECT_KEY/signeds3upload"
-     -H "Authorization: Bearer nFRJxzCD8OOUr7hzBwbr06D76zAT"
+     -H "Authorization: Bearer <YOUR_ACCESS_TOKEN>"
 
 ```
 

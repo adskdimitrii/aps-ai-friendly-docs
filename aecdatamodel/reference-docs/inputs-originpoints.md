@@ -8,7 +8,7 @@ Inputs
 
 # OriginPoints
 
-[](#)
+[](https://graphql.org/)
 
 ## [Fields](#fields)
 

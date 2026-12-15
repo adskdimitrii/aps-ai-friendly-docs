@@ -8,7 +8,7 @@ Queries
 
 # elementGroupsByFolderAndSubFolders
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves elementGroups in the given folder and it's sub-folders recursively, using additional RSQL filters if provided.
 

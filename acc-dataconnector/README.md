@@ -7,76 +7,97 @@ The Data Connector provides bulk data extraction for ACC projects. This folder d
 <!-- GENERATED:CONTENT_SUMMARY:START -->
 ## Content Summary
 
-All documentation in this domain covers **ACC Data Connector schema definitions** — field-level reference for the tables and columns exposed by the Data Connector extraction pipeline. Files are in [`schema-docs/`](schema-docs/).
-
-### Overview
-
-- [Index](schema-docs/_index.md) — top-level index of all available Data Connector schemas.
+The `acc-dataconnector` domain contains 52 schema docs describing the tables exposed by the Autodesk Construction Cloud (ACC) Data Connector. Every file lives in `schema-docs/`. Start with the [schema index](schema-docs/_index.md), which lists all available schemas.
 
 ### Activities
 
-Schema for the unified activity feed and per-module verb column details (10 files).
+About 10 files cover the activity log, which records user actions across ACC modules. The main [activities](schema-docs/activities.md) doc describes the table. Nine companion docs give column details for each activity verb, grouped by module:
+- [Admin verbs](schema-docs/activities_admin_verb_column_details.md)
+- [Assets verbs](schema-docs/activities_assets_verb_column_details.md)
+- [Bridge verbs](schema-docs/activities_bridge_verb_column_details.md)
+- [Cost verbs](schema-docs/activities_cost_verb_column_details.md)
+- [Docs verbs](schema-docs/activities_docs_verb_column_details.md)
+- [Issues verbs](schema-docs/activities_issues_verb_column_details.md)
+- [RFIs verbs](schema-docs/activities_rfis_verb_column_details.md)
+- [Sheets verbs](schema-docs/activities_sheets_verb_column_details.md)
+- [Submittals verbs](schema-docs/activities_submittals_verb_column_details.md)
 
-- [Activities](schema-docs/activities.md) — base activity table schema
-- [Admin verb details](schema-docs/activities_admin_verb_column_details.md), [Assets](schema-docs/activities_assets_verb_column_details.md), [Bridge](schema-docs/activities_bridge_verb_column_details.md), [Cost](schema-docs/activities_cost_verb_column_details.md), [Docs](schema-docs/activities_docs_verb_column_details.md), [Issues](schema-docs/activities_issues_verb_column_details.md), [RFIs](schema-docs/activities_rfis_verb_column_details.md), [Sheets](schema-docs/activities_sheets_verb_column_details.md), [Submittals](schema-docs/activities_submittals_verb_column_details.md)
+### Admin and project setup
 
-### Admin & Projects
+About 3 files cover accounts, projects, users, companies and roles.
+- [admin](schema-docs/admin.md): the core admin schema.
+- [cdcadmin](schema-docs/cdcadmin.md): the change data capture (CDC) variant.
+- [cdcv2admin](schema-docs/cdcv2admin.md): the CDC v2 variant.
 
-Schema for project and account administration tables (3 files).
+### Cost management and estimating
 
-- [Admin](schema-docs/admin.md), [CDC Admin](schema-docs/cdcadmin.md), [CDC v2 Admin](schema-docs/cdcv2admin.md)
+About 4 files cover budgets, contracts, change orders, cost items, estimates and quantity takeoff.
+- [cost](schema-docs/cost.md)
+- [cdccost](schema-docs/cdccost.md)
+- [estimates](schema-docs/estimates.md)
+- [takeoff](schema-docs/takeoff.md)
 
-### Cost Management
+### Issues and RFIs
 
-Schema for cost, estimates, and change management tables (5 files).
+About 5 files cover issue tracking and requests for information.
+- [issues](schema-docs/issues.md)
+- [issuesbim360](schema-docs/issuesbim360.md): legacy BIM 360 issues.
+- [cdcissues](schema-docs/cdcissues.md)
+- [rfis](schema-docs/rfis.md)
+- [cdcrfis](schema-docs/cdcrfis.md)
 
-- [Cost](schema-docs/cost.md), [CDC Cost](schema-docs/cdccost.md), [Estimates](schema-docs/estimates.md), [Changes](schema-docs/changes.md), [Packages](schema-docs/packages.md)
+### Submittals, reviews and transmittals
 
-### Issues & RFIs
+About 7 files cover submittal workflows, review processes, transmittals and packages.
+- [submittals](schema-docs/submittals.md)
+- [submittalsacc](schema-docs/submittalsacc.md)
+- [cdcsubmittalsacc](schema-docs/cdcsubmittalsacc.md)
+- [reviews](schema-docs/reviews.md)
+- [transmittals](schema-docs/transmittals.md)
+- [cdctransmittals](schema-docs/cdctransmittals.md)
+- [packages](schema-docs/packages.md)
 
-Schema for issues (ACC and BIM 360) and RFI tables (5 files).
+### Sheets, markups and photos
 
-- [Issues](schema-docs/issues.md), [Issues (BIM 360)](schema-docs/issuesbim360.md), [CDC Issues](schema-docs/cdcissues.md), [RFIs](schema-docs/rfis.md), [CDC RFIs](schema-docs/cdcrfis.md)
+About 6 files cover drawing sheets, markups and project photos.
+- [sheets](schema-docs/sheets.md)
+- [cdcsheets](schema-docs/cdcsheets.md)
+- [markups](schema-docs/markups.md)
+- [cdcmarkups](schema-docs/cdcmarkups.md)
+- [photos](schema-docs/photos.md)
+- [clashes](schema-docs/clashes.md)
 
-### Assets
+### Assets, locations and classifications
 
-- [Assets](schema-docs/assets.md) — schema for asset tracking tables.
+About 4 files cover asset tracking, location breakdown structures and classification systems.
+- [assets](schema-docs/assets.md)
+- [locations](schema-docs/locations.md)
+- [cdclocations](schema-docs/cdclocations.md)
+- [classifications](schema-docs/classifications.md)
 
-### Sheets & Markups
+### Field, quality and meetings
 
-Schema for sheet management, markups, and photos (5 files).
+About 6 files cover forms, checklists, daily logs and meeting minutes.
+- [forms](schema-docs/forms.md)
+- [checklists](schema-docs/checklists.md)
+- [dailylogs](schema-docs/dailylogs.md)
+- [meetingminutes](schema-docs/meetingminutes.md)
+- [cdcmeetingminutes](schema-docs/cdcmeetingminutes.md)
+- [changes](schema-docs/changes.md)
 
-- [Sheets](schema-docs/sheets.md), [CDC Sheets](schema-docs/cdcsheets.md), [Markups](schema-docs/markups.md), [CDC Markups](schema-docs/cdcmarkups.md), [Photos](schema-docs/photos.md)
+### Schedule, relationships and insights
 
-### Submittals & Transmittals
+About 7 files cover project schedules, cross-entity relationships and Insight (IQ) data.
+- [schedule](schema-docs/schedule.md)
+- [cdcschedule](schema-docs/cdcschedule.md)
+- [relationships](schema-docs/relationships.md)
+- [cdcrelationships](schema-docs/cdcrelationships.md)
+- [iq](schema-docs/iq.md)
+- [cdciq](schema-docs/cdciq.md)
 
-Schema for submittal and transmittal workflows (5 files).
+### Naming conventions
 
-- [Submittals](schema-docs/submittals.md), [Submittals ACC](schema-docs/submittalsacc.md), [CDC Submittals ACC](schema-docs/cdcsubmittalsacc.md), [Transmittals](schema-docs/transmittals.md), [CDC Transmittals](schema-docs/cdctransmittals.md)
-
-### Schedule
-
-- [Schedule](schema-docs/schedule.md), [CDC Schedule](schema-docs/cdcschedule.md)
-
-### Field Management
-
-Schema for daily field operations (4 files).
-
-- [Checklists](schema-docs/checklists.md), [Forms](schema-docs/forms.md), [Reviews](schema-docs/reviews.md), [Daily Logs](schema-docs/dailylogs.md)
-
-### Locations & Classifications
-
-- [Locations](schema-docs/locations.md), [CDC Locations](schema-docs/cdclocations.md), [Classifications](schema-docs/classifications.md)
-
-### Relationships & Clashes
-
-- [Relationships](schema-docs/relationships.md), [CDC Relationships](schema-docs/cdcrelationships.md), [Clashes](schema-docs/clashes.md)
-
-### Meeting Minutes
-
-- [Meeting Minutes](schema-docs/meetingminutes.md), [CDC Meeting Minutes](schema-docs/cdcmeetingminutes.md)
-
-### Insight & Quality (IQ) and Takeoff
-
-- [IQ](schema-docs/iq.md), [CDC IQ](schema-docs/cdciq.md), [Takeoff](schema-docs/takeoff.md)
+- Files prefixed `cdc` are the change data capture variants of a schema. They cover incremental changes rather than full snapshots.
+- Files without the prefix are the standard full-extract schemas.
+- Files ending in `_verb_column_details` list the columns that apply to specific activity verbs.
 <!-- GENERATED:CONTENT_SUMMARY:END -->

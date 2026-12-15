@@ -1,4 +1,4 @@
-# NPR
+# NPR (Deprecated)
 
 Source: https://aps.autodesk.com/en/docs/viewer/v7/reference/Extensions/NPR/
 
@@ -6,13 +6,15 @@ Source: https://aps.autodesk.com/en/docs/viewer/v7/reference/Extensions/NPR/
 
 Autodesk.Viewing.Extensions
 
-# NPR
+# NPR (Deprecated)
 
-## [new NPR(viewer, options)](#new-npr-viewer-options)
+**Deprecated.** This extension is deprecated and will be removed in a future release.
 
 Provides UI controls for NPR settings
 
 The extension id is: `Autodesk.NPR`
+
+## [new NPR(viewer, options)](#new-npr-viewer-options)
 
 ### Parameters
 

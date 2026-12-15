@@ -8,7 +8,7 @@ Objects
 
 # ElementGroupExtractionStatus
 
-[](#)
+[](https://graphql.org/)
 
 Information about elementGroup extraction status.
 

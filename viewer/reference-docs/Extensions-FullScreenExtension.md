@@ -1,4 +1,4 @@
-# FullScreenExtension
+# FullScreenExtension (Deprecated)
 
 Source: https://aps.autodesk.com/en/docs/viewer/v7/reference/Extensions/FullScreenExtension/
 
@@ -6,23 +6,15 @@ Source: https://aps.autodesk.com/en/docs/viewer/v7/reference/Extensions/FullScre
 
 Autodesk.Viewing.Extensions
 
-# FullScreenExtension
+# FullScreenExtension (Deprecated)
 
-## [new FullScreenExtension(viewer, options)](#new-fullscreenextension-viewer-options)
+**Deprecated.** This extension is deprecated and will be removed in a future release.
 
 Use its `activate()` method to enter fullscreen mode. It performs the same action as the toolbar’s fullscreen button.
 
 The extension id is: `Autodesk.FullScreen`
 
-### Parameters
-
-| viewer*   [Viewer3D](Viewing-Viewer3D.md) | Viewer instance |
-| --- | --- |
-| options*   object | Configurations for the extension |
-
-* Required
-
-### Examples
+## [Examples](#examples)
 
 ```
 viewer.loadExtension('Autodesk.FullScreen')
@@ -33,10 +25,18 @@ viewer.loadExtension('Autodesk.FullScreen')
 
 # Methods
 
-## [activate()](#activate)
+Loads the extension.
+
+## [Returns](#returns)
+
+| type | description |
+| --- | --- |
+| boolean | True if the load was successful. |
+
+### activate()
 
 Enters fullscreen mode.
 
-## [deactivate()](#deactivate)
+### deactivate()
 
 Exits fullscreen mode.

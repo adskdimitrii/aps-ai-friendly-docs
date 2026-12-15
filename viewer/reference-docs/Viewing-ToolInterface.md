@@ -48,11 +48,11 @@ This method should return the priority of the tool inside the tool stack. A tool
 
 ## [register()](#register)
 
-This method is called by [Autodesk.Viewing.ToolController#registerTool](Viewing-ToolController.md#registerTool/). Use this for initialization.
+This method is called by [ToolController#registerTool](Viewing-ToolController.md#registerTool/). Use this for initialization.
 
 ## [deregister()](#deregister)
 
-This method is called by [Autodesk.Viewing.ToolController#deregisterTool](Viewing-ToolController.md#deregisterTool/). Use this to clean up your tool.
+This method is called by [ToolController#deregisterTool](Viewing-ToolController.md#deregisterTool/). Use this to clean up your tool.
 
 ## [activate(name, viewerApi)](#activate-name-viewerapi)
 
@@ -62,7 +62,7 @@ The activate method is called by the ToolController when it adds this tool to th
 
 | name*   string | The name under which the tool has been activated. |
 | --- | --- |
-| viewerApi*   [Autodesk.Viewing.Viewer3D](Viewing-Viewer3D.md) | Viewer instance. |
+| viewerApi*   [Viewer3D](Viewing-Viewer3D.md) | Viewer instance. |
 
 * Required
 

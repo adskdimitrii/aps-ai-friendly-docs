@@ -14,7 +14,7 @@ Using the Scene Builder extension, you can create models and add your own object
 - The same BufferGeometry can’t be used for lines and triangles.
 - Similarly, use the BufferGeometry property `isPoint: true` to draw points.
 - The model doesn’t have a property database. You can assign database ids and they can be used to collect multiple objects together, but there are no properties associated with the objects.
-- The model is flat and doesn’t have an instance tree.
+- The model is flat and doesn’t have an object tree.
 - The only materials that you can use with the Scene Builder are MeshPhong, MeshBasic, LineBasic and Prism.
 
 The objects you add using the SceneBuilder render just like models that are downloaded. Unlike using overlays,
@@ -82,7 +82,7 @@ Similarly, a geometry id or a THREE geometry object can be used interchangeably.
 When you add a material to the model you assign it a name. If the name is already in use or the material was added to a different model, the operation fails to add the material.
 
 ```
-purple = new THREE.MeshPhongMaterial({
+purple = new Autodesk.Viewing.Scene.StandardMaterial({
     color: new THREE.Color(1, 0, 1)
 });
 modelBuilder.addMaterial('purple', purple);
@@ -118,7 +118,7 @@ been added and adds them if they haven’t. You can’t share THREE objects betw
 model. ModelBuilder generates a name to use when adding the material. The generated name is `!!mtl-n`, where n is the value of the `id` property of the material.
 
 ```
-red = new THREE.MeshPhongMaterial({
+red = new Autodesk.Viewing.Scene.StandardMaterial({
     color: new THREE.Color(1, 0, 0)
 });
 torus = new THREE.BufferGeometry().fromGeometry(new THREE.TorusGeometry(10, 2, 32, 32));

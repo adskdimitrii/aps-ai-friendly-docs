@@ -12,7 +12,7 @@ Autodesk.Viewing
 
 Profiles encapsulate viewer settings, extensions to unload, and extensions to load.
 
-The `profileSettings.settings` parameter will override the existing [preferences](Private-Preferences.md) upon calling the [apply](Viewing-Profile.md#apply/) method. The `profileSettings.extensions.load` and `profileSettings.extensions.unload` arrays are used to load and unload extensions. Make sure to set the profile by using the [Autodesk.Viewing.Viewer3D#setProfile](Viewing-Viewer3D.md#setProfile/) method.
+The `profileSettings.settings` parameter will override the existing [preferences](Viewing-Preferences.md) upon calling the [apply](Viewing-Profile.md#apply/) method. The `profileSettings.extensions.load` and `profileSettings.extensions.unload` arrays are used to load and unload extensions. Make sure to set the profile by using the [Viewer3D#setProfile](Viewing-Viewer3D.md#setProfile/) method.
 
 ### Parameters
 
@@ -50,11 +50,11 @@ const profile = new Autodesk.Viewing.Profile(profileSettings);
 
 ## [apply(prefs, override)](#apply-prefs-override)
 
-Applies the profile’s settings to the viewer preferences. To make the viewer react to the updated preferences please reference [Autodesk.Viewing.Viewer3D#setProfile](Viewing-Viewer3D.md#setProfile/).
+Applies the profile’s settings to the viewer preferences. To make the viewer react to the updated preferences please reference [Viewer3D#setProfile](Viewing-Viewer3D.md#setProfile/).
 
 ### Parameters
 
-| prefs*   [Autodesk.Viewing.Private.Preferences](Private-Preferences.md) | preferences instance. |
+| prefs*   [Preferences](Viewing-Preferences.md) | preferences instance. |
 | --- | --- |
 | override   boolean | Override all existing preferences with the profile’s preferences. |
 

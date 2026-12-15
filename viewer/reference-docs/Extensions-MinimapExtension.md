@@ -12,9 +12,7 @@ Provides a 2d Minimap to show the view of the current document.
 
 The extension id is: `Autodesk.BIM360.Minimap`
 
-## [new MinimapExtension()](#new-minimapextension)
-
-### Examples
+## [Examples](#examples)
 
 ```
 viewer.loadExtension('Autodesk.BIM360.Minimap')
@@ -25,37 +23,35 @@ viewer.loadExtension('Autodesk.BIM360.Minimap')
 
 # Methods
 
-## [load()](#load)
-
 Load the minimap extension.
 
-### Returns
+## [Returns](#returns)
 
 | type | description |
 | --- | --- |
 | boolean | True if minimap extension is loaded successfully. |
 
-## [unload()](#unload)
+### unload()
 
 Unload the minimap extension.
 
-### Returns
+## [Returns](#id1)
 
 | type | description |
 | --- | --- |
 | boolean | True if minimap extension is unloaded successfully. |
 
-## [onCameraChange(withTransition)](#oncamerachange-withtransition)
+### onCameraChange(withTransition)
 
 Occurs when camera changes
 
-### Parameters
+## [Parameters](#parameters)
 
 | withTransition*   boolean | True if cameara changed with a transition. |
 | --- | --- |
 
 * Required
 
-## [destroyUI()](#destroyui)
+### destroyUI()
 
 Destroys minimap’s UI

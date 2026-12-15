@@ -70,6 +70,12 @@ To create a WorkItem to execute the Activity ChangeParamActivity:
 > Show More
 
 **Note**
+> | Attribute | Description |
+> | --- | --- |
+> | `activityId` | The fully qualified id of the activity (owner.activity+alias) this WorkItem will execute. |
+> | `arguments` | The argument list that is required by the Activity (`ChangeParamActivity`):       - `InventorDoc` - The signed URL to download the input file that will be processed by the WorkItem.   - `InventorParams` - The new height and width specified as a JSON object.   - `OutputIpt` - Information required to upload the resized IPT file to OSS.   - `OutputBmp` - Information required to upload the generated BMP image to OSS. |
+> | `priority` | `(Beta)` Coming soon. Optional. The priority tier of this WorkItem.       - Supported values are `P1` and `P3`, case-insensitive.   - `P3`, the standard queue, is equivalent to leaving it out.   - Any other value is rejected with an error.   - See [beta limits and terms](https://aps.autodesk.com/en/docs/design-automation/v3/developers_guide/beta-compute-options/).   - Send feedback and questions about the beta at [feedback.autodesk.com/flexiblecompute](https://feedback.autodesk.com/flexiblecompute). |
+>
 > The response contains the `id` of the posted WorkItem:
 >
 > ```
@@ -132,3 +138,24 @@ Show More
 | --- | --- |
 | `status` | Indicates if execution is pending, successful, failed or cancelled. |
 | `reportUrl` | The URL to get the report log for this WorkItem’s execution. |
+
+## [Additional notes](#additional-notes)
+
+`(Beta)` Priority Pass is coming soon for Inventor during the public beta. Until then, a `P1` request for Inventor is rejected with an error. To check whether it is available, call [GET engines/:id](../http-docs/http-engines-id-GET.md) and look for `"priorityPass": true`.
+
+The optional WorkItem attribute `priority` places a WorkItem in a priority queue. Priority affects the position of the WorkItem in the queue; it is not a commitment on queue time, processing time or completion time. During the beta, each client ID can have one `P1` WorkItem. A second `P1` request is rejected with an error that includes the reason.
+
+**Process a priority WorkItem**
+
+To use a priority queue, add `"priority": "P1"` to the WorkItem payload.
+
+```
+{
+  "activityId": "<YOUR_APP_NICKNAME>.ChangeParamActivity+my_current_version",
+  "arguments": { ... },
+  "priority": "P1"
+}
+
+```
+
+For when to use Priority Pass, the beta limits and the beta terms, see [High Memory, GPU and Priority Pass (Beta)](https://aps.autodesk.com/en/docs/design-automation/v3/developers_guide/beta-compute-options/). Send feedback and questions about the beta at [feedback.autodesk.com/flexiblecompute](https://feedback.autodesk.com/flexiblecompute).

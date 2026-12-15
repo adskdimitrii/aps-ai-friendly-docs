@@ -99,31 +99,30 @@ To use the registered file profiles be sure to set the following config flag:
 const config3d = {
     useFileProfile: true
 };
-const viewer = new Autodesk.Viewing.GuiViewer3D(viewerElement, config3d);
+await Autodesk.Viewing.Initializer(initOptions);
+viewer = new Autodesk.Viewing.GuiViewer3D(viewerElement, config3d);
 
 ```
 
-During initialization, register the custom profile with the dwf file type.
+Before starting the viewer, register the custom profile with the dwf file type.
 
 ```
-Autodesk.Viewing.Initializer(initOptions, function() {
-    const profileSettings = {
-        name: 'DWF',
-        settings: {
-            // Turn off progressive rendering
-            progressiveRendering: false,
-            // Open the properties panel when selecting an object.
-            openPropertiesOnSelect: true
-        }
-    };
-    viewer.profileManager.registerProfile('dwf', profileSettings);
-    viewer.start();
-    // The urn should be a bubble node derived from a dwf model.
-    Autodesk.Viewing.Document.load(urn, (lmvDocument) => {
-        const geometryItems = lmvDocument.getRoot().search({ type: 'geometry' });
-        const defaultItem = geometryItems[0];
-        viewer.loadDocumentNode(lmvDocument, defaultItem, config3d);
-    });
+const profileSettings = {
+    name: 'DWF',
+    settings: {
+        // Turn off progressive rendering
+        progressiveRendering: false,
+        // Open the properties panel when selecting an object.
+        openPropertiesOnSelect: true
+    }
+};
+viewer.profileManager.registerProfile('dwf', profileSettings);
+viewer.start();
+// The urn should be a bubble node derived from a dwf model.
+Autodesk.Viewing.Document.load(urn, (lmvDocument) => {
+    const geometryItems = lmvDocument.getRoot().search({ type: 'geometry' });
+    const defaultItem = geometryItems[0];
+    viewer.loadDocumentNode(lmvDocument, defaultItem, config3d);
 });
 
 ```

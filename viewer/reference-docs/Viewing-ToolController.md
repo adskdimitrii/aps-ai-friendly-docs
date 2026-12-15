@@ -206,7 +206,7 @@ Get the current state of the controller lock.
 
 ## [handleCmdKeyEvent(cmdEvent, eventType)](#handlecmdkeyevent-cmdevent-eventtype)
 
-Catches a CMD event and generate a Control one instead.
+Catches a CMD event and generates a control event instead.
 
 ### Parameters
 
@@ -229,7 +229,7 @@ Whether mouse scroll wheel (and/or two-finger vertical swipe) will trigger a cam
 
 ## [setModalityMap(map)](#setmodalitymap-map)
 
-Set the modality map for each tool. This function will clear any existing modality map. The map object consists of a key which represents the tool name and a value which is an object that represents which tools to enable and disable. To get the tool names @see [Autodesk.Viewing.ToolController#getToolNames](Viewing-ToolController.md#getToolNames/)
+Set the modality map for each tool. This function will clear any existing modality map. The map object consists of a key which represents the tool name and a value which is an object that represents which tools to enable and disable. To get the tool names @see [ToolController#getToolNames](Viewing-ToolController.md#getToolNames/)
 
 ### Parameters
 

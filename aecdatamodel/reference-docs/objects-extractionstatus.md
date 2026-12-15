@@ -8,7 +8,7 @@ Objects
 
 # ExtractionStatus
 
-[](#) Extraction status.
+[](https://graphql.org/) Extraction status.
 
 ## [Valid Values](#valid-values)
 

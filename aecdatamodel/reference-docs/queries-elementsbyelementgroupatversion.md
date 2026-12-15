@@ -8,7 +8,7 @@ Queries
 
 # elementsByElementGroupAtVersion
 
-[](#)
+[](https://graphql.org/)
 
 Retrieves elements from given elementGroup at given elementGroup version, using additional RSQL filters if provided.
 

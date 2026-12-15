@@ -14,17 +14,31 @@ Core class representing the geometry.
 
 # Methods
 
-## [getInstanceTree()](#getinstancetree)
+## [getInstances()](#getinstances)
+
+Returns the collection of renderable instances of the model.
+
+Note: This is only available with v8 or if the model was created without a loader or if the FeatureFlags.isEnabled(PublicFeatureFlags.SceneAPI) is true.
 
 ### Returns
 
 | type | description |
 | --- | --- |
-| [InstanceTree](Private-InstanceTree.md) | Instance tree of the model if available, otherwise null. |
+| [InstanceCollection3D](Scene-InstanceCollection3D.md), null | Returns null if InstanceCollection3D is not available. |
+
+## [getInstanceTree() (Deprecated)](#getinstancetree-deprecated)
+
+**Deprecated.** Use [Model#getObjectTree](Viewing-Model.md#getObjectTree/) instead.
+
+### Returns
+
+| type | description |
+| --- | --- |
+| [ObjectTree](Viewing-ObjectTree.md) | Object tree of the model if available, otherwise null. |
 
 ## [getFuzzyBox(options)](#getfuzzybox-options)
 
-Computes Bounding box of all fragments, but excluding outliers.
+Computes Bounding box of all instances, but excluding outliers.
 
 ### Parameters
 
@@ -32,16 +46,16 @@ Expand all
 
 | options   Object |  |
 | --- | --- |
-| quantil   float | in [0,1]. Relative amount of fragments that we consider computation. By default, we consider the 75% of fragments that are closest to the center. |
-| center   float | Center from which we collect the closest shapes. By default, we use the center of mass. |
+| quantil   number | in [0,1]. Relative amount of instances that we consider for the computation. By default, we consider the 75% of instances that are closest to the center. |
+| center   number | Center from which we collect the closest shapes. By default, we use the center of mass. |
 | ignoreTransforms   boolean | Ignore modelMatrix and animation transforms |
-| allowlist   Array.<number> | Fragments to include in fuzzybox, by index. |
+| allowlist   Array.<number> | Instances to include in fuzzybox, by index. |
 
 ### Returns
 
 | type | description |
 | --- | --- |
-| THREE.Box3 |  |
+| [Box3](Math-Box3.md) |  |
 
 ## [getBoundingBox(ignoreTransform, excludeShadow)](#getboundingbox-ignoretransform-excludeshadow)
 
@@ -55,7 +69,7 @@ Expand all
 
 | type | description |
 | --- | --- |
-| THREE.Box3 | Bounding box of the model if available, otherwise null. |
+| [Box3](Math-Box3.md) | Bounding box of the model if available, otherwise null. |
 
 ## [is2d()](#is2d)
 
@@ -130,7 +144,9 @@ By default, Leaflet documents are being loaded in a normalized coordinate system
 | --- | --- |
 | boolean | True if the model is loaded in page coordinates. |
 
-## [isSceneBuilder()](#isscenebuilder)
+## [isSceneBuilder() (Deprecated)](#isscenebuilder-deprecated)
+
+**Deprecated.** The SceneBuilder extension is not part of v8.
 
 ### Returns
 
@@ -156,7 +172,7 @@ Returns an object wrapping the bubble/manifest entry for the loaded geometry. Co
 
 | type | description |
 | --- | --- |
-| [Autodesk.Viewing.BubbleNode](Viewing-BubbleNode.md) |  |
+| [BubbleNode](Viewing-BubbleNode.md) |  |
 
 ## [getRoot()](#getroot)
 
@@ -178,7 +194,9 @@ Returns the root of the geometry node graph.
 | --- | --- |
 | number | The ID of the root or 0 if it doesn’t exist. |
 
-## [getUnitData(unit)](#getunitdata-unit)
+## [getUnitData(unit) (Deprecated)](#getunitdata-unit-deprecated)
+
+**Deprecated.** This method is deprecated and not available in v8.
 
 Returns an object that contains the standard unit string (unitString) and the scale value (unitScale).
 
@@ -274,9 +292,25 @@ Note: This returns the up vector as stored in the metadata (or the overridden up
 
 Returns north vector as an array of 3.
 
+If an up-direction override is set on the model (see [Model#getUpVector](Viewing-Model.md#getUpVector/)), the returned vector is projected onto the plane orthogonal to the override up vector and normalized. When both north and front metadata are present, they are additionally orthogonalized as a pair, so both are guaranteed to be perpendicular to each other and to up. Without an override, the raw metadata vector is returned unchanged.
+
+### Returns
+
+| type | description |
+| --- | --- |
+| Array.<number>, null | 3-element array, or `null` if no north vector is available. |
+
 ## [getFrontVector()](#getfrontvector)
 
 Returns front vector as an array of 3.
+
+If an up-direction override is set on the model (see [Model#getUpVector](Viewing-Model.md#getUpVector/)), the returned vector is projected onto the plane orthogonal to the override up vector and normalized. When both north and front metadata are present, they are additionally orthogonalized as a pair, so both are guaranteed to be perpendicular to each other and to up. Without an override, the raw metadata vector is returned unchanged.
+
+### Returns
+
+| type | description |
+| --- | --- |
+| Array.<number>, null | 3-element array, or `null` if no front vector is available. |
 
 ## [geomPolyCount()](#geompolycount)
 
@@ -323,13 +357,13 @@ Returns true if the model with all its geometries has loaded.
 
 ## [getPropertyDb()](#getpropertydb)
 
-Returns an instance of [PropertyDatabase Loader](Private-PropDbLoader.md), responsible for communicating with the PropertyDatabase instance hosted in a browser worker thread.
+Returns an instance of [PropertyDatabase Loader](Viewing-PropDbLoader.md), responsible for communicating with the PropertyDatabase instance hosted in a browser worker thread.
 
 ### Returns
 
 | type | description |
 | --- | --- |
-| [Autodesk.Viewing.Private.PropDbLoader](Private-PropDbLoader.md) |  |
+| [PropDbLoader](Viewing-PropDbLoader.md) |  |
 
 ## [getPropertyHashes(nameRE, categoryRE)](#getpropertyhashes-namere-categoryre)
 
@@ -363,7 +397,9 @@ Enumerates all attributes (types of properties) used for the given model. If the
 
 ---
 
-## [getProperties(dbId, onSuccessCallback, onErrorCallback)](#getproperties-dbid-onsuccesscallback-onerrorcallback)
+## [getProperties(dbId, onSuccessCallback, onErrorCallback) (Deprecated)](#getproperties-dbid-onsuccesscallback-onerrorcallback-deprecated)
+
+**Deprecated.** Use getPropertiesAsync instead. Unlike this method, getPropertiesAsync only loads the externalId table if options.needsExternalId is set.
 
 Asynchronous method that gets object properties
 
@@ -376,7 +412,9 @@ Asynchronous method that gets object properties
 
 * Required
 
-## [getProperties2(dbId, onSuccessCallback, onErrorCallback, options)](#getproperties2-dbid-onsuccesscallback-onerrorcallback-options)
+## [getProperties2(dbId, onSuccessCallback, onErrorCallback, options) (Deprecated)](#getproperties2-dbid-onsuccesscallback-onerrorcallback-options-deprecated)
+
+**Deprecated.** Use getPropertiesAsync instead.
 
 Asynchronous method that gets object properties
 
@@ -393,7 +431,30 @@ Expand all
 
 * Required
 
-## [getBulkProperties(dbIds, options, onSuccessCallback, onErrorCallback)](#getbulkproperties-dbids-options-onsuccesscallback-onerrorcallback)
+## [getPropertiesAsync(dbId, options)](#getpropertiesasync-dbid-options)
+
+Asynchronous method that gets object properties.
+
+### Parameters
+
+Expand all
+
+| dbId*   number | The database identifier. |
+| --- | --- |
+| options   Object |  |
+| needsExternalId   boolean | Ensures loading of externalID table if necessary. This may consume a lot of memory. Only use if you really need externalIds. |
+
+* Required
+
+### Returns
+
+| type | description |
+| --- | --- |
+| [Promise (GetPropertiesResult)](globals-TypeDefs-GetPropertiesResult.md) | A promise that resolves with the properties of the object. |
+
+## [getBulkProperties(dbIds, options, onSuccessCallback, onErrorCallback) (Deprecated)](#getbulkproperties-dbids-options-onsuccesscallback-onerrorcallback-deprecated)
+
+**Deprecated.** Use getBulkPropertiesAsync instead. Unlike this method, getBulkPropertiesAsync only loads the externalId table if options.needsExternalId is set.
 
 Returns properties for multiple objects with an optional filter on which properties to retrieve.
 
@@ -411,7 +472,9 @@ Expand all
 
 * Required
 
-## [getBulkProperties2(dbIds, options, onSuccessCallback, onErrorCallback)](#getbulkproperties2-dbids-options-onsuccesscallback-onerrorcallback)
+## [getBulkProperties2(dbIds, options, onSuccessCallback, onErrorCallback) (Deprecated)](#getbulkproperties2-dbids-options-onsuccesscallback-onerrorcallback-deprecated)
+
+**Deprecated.** Use getBulkPropertiesAsync instead.
 
 Returns properties for multiple objects with an optional filter on which properties to retrieve.
 
@@ -419,7 +482,7 @@ Returns properties for multiple objects with an optional filter on which propert
 
 Expand all
 
-| dbIds*   Array.<int> | IDs of the nodes to return the properties for. |
+| dbIds*   Array.<number> | IDs of the nodes to return the properties for. |
 | --- | --- |
 | options*   object, undefined | Dictionary with options. |
 | propFilter   Array.<string> | Array of property names to return values for. Use null for no filtering. Filter applies to “name” and “externalId” fields also. |
@@ -431,6 +494,30 @@ Expand all
 
 * Required
 
+## [getBulkPropertiesAsync(dbIds, options)](#getbulkpropertiesasync-dbids-options)
+
+Returns properties for multiple objects with an optional filter on which properties to retrieve.
+
+### Parameters
+
+Expand all
+
+| dbIds*   Array.<number> | IDs of the nodes to return the properties for. |
+| --- | --- |
+| options   Object | Dictionary with options. |
+| propFilter   Array.<string> | Array of property names to return values for. Use null for no filtering. Filter applies to “name” and “externalId” fields also. |
+| categoryFilter   Array.<string> | Array of category names to return values for. Use null for no filtering. |
+| ignoreHidden   boolean | Ignore hidden properties |
+| needsExternalId   boolean | Ensures loading of externalID table if necessary. This may consume a lot of memory. Only use if you really need externalIds. |
+
+* Required
+
+### Returns
+
+| type | description |
+| --- | --- |
+| [Promise (GetPropertiesResult[])](/en/docs/viewer/v7/reference/globals/TypeDefs/GetPropertiesResult/) | A promise that resolves with the properties of each object. |
+
 ## [getPropertySetAsync(dbIds, options)](#getpropertysetasync-dbids-options)
 
 Returns a Promise that resolves with [PropertySet](Viewing-PropertySet.md) for multiple objects. An optional filter can be passed in to specify which properties to retrieve.
@@ -439,7 +526,7 @@ Returns a Promise that resolves with [PropertySet](Viewing-PropertySet.md) for m
 
 Expand all
 
-| dbIds*   Array.<int> | IDs of the nodes to return the properties for. |
+| dbIds*   Array.<number> | IDs of the nodes to return the properties for. |
 | --- | --- |
 | options   Object | Dictionary with options. |
 | propFilter   Array.<string> | Array of property names to return values for. Use null for no filtering. Filter applies to “name” and “externalId” fields also. |
@@ -454,17 +541,17 @@ Expand all
 | --- | --- |
 | [Promise (PropertySet)](Viewing-PropertySet.md) | A promise that resolves with an instance of a Autodesk.Viewing.PropertySet |
 
-## [getPropertySet(dbIds, onSuccessCallback, onErrorCallback, options)](#getpropertyset-dbids-onsuccesscallback-onerrorcallback-options)
+## [getPropertySet(dbIds, onSuccessCallback, onErrorCallback, options) (Deprecated)](#getpropertyset-dbids-onsuccesscallback-onerrorcallback-options-deprecated)
+
+**Deprecated.** Use getPropertySetAsync instead.
 
 Gets the property [PropertySet](Viewing-PropertySet.md) for multiple objects. An optional filter can be passed in to specify which properties to retrieve.
-
-For the async version see [getPropertySetAsync](Viewing-Model.md#getPropertySetAsync/)
 
 ### Parameters
 
 Expand all
 
-| dbIds*   Array.<int> | IDs of the nodes to return the properties for. |
+| dbIds*   Array.<number> | IDs of the nodes to return the properties for. |
 | --- | --- |
 | onSuccessCallback*   function | This method is called when request for property db succeeds. |
 | onErrorCallback*   function | This method is called when request for property db fails. |
@@ -475,15 +562,11 @@ Expand all
 
 * Required
 
-### Returns
+## [getExternalIdMapping(onSuccessCallback, onErrorCallback) (Deprecated)](#getexternalidmapping-onsuccesscallback-onerrorcallback-deprecated)
 
-| type | description |
-| --- | --- |
-| [Promise (PropertySet)](Viewing-PropertySet.md) | Returns a promise that resolves with an instance of a Autodesk.Viewing.PropertySet |
+**Deprecated.** Use getExternalIdMappingAsync instead.
 
-## [getExternalIdMapping(onSuccessCallback, onErrorCallback)](#getexternalidmapping-onsuccesscallback-onerrorcallback)
-
-Returns an object with key values being dbNodeIds and values externalIds. Useful to map LMV node ids to Fusion node ids.
+Returns an object with the external ids as keys and the dbIds as values. The external id identifies an object in the source file, so this is useful to map Viewer dbIds to the ids used in the authoring application, e.g. Fusion or Revit.
 
 ### Parameters
 
@@ -493,7 +576,19 @@ Returns an object with key values being dbNodeIds and values externalIds. Useful
 
 * Required
 
-## [getLayerToNodeIdMapping(onSuccessCallback, onErrorCallback)](#getlayertonodeidmapping-onsuccesscallback-onerrorcallback)
+## [getExternalIdMappingAsync()](#getexternalidmappingasync)
+
+Returns an object with the external ids as keys and the dbIds as values. The external id identifies an object in the source file, so this is useful to map Viewer dbIds to the ids used in the authoring application, e.g. Fusion or Revit.
+
+### Returns
+
+| type | description |
+| --- | --- |
+| Promise (<string, number>) | A promise that resolves with the mapping from external id to dbId. |
+
+## [getLayerToNodeIdMapping(onSuccessCallback, onErrorCallback) (Deprecated)](#getlayertonodeidmapping-onsuccesscallback-onerrorcallback-deprecated)
+
+**Deprecated.** Use getLayerToNodeIdMappingAsync instead.
 
 Returns an object with key values being layer names, pointing to Arrays containing dbIds.
 
@@ -505,11 +600,36 @@ Returns an object with key values being layer names, pointing to Arrays containi
 
 * Required
 
+## [getLayerToNodeIdMappingAsync()](#getlayertonodeidmappingasync)
+
+Returns an object with key values being layer names, pointing to Arrays containing dbIds.
+
+### Returns
+
+| type | description |
+| --- | --- |
+| Promise (number>[]) | A promise that resolves with the mapping. |
+
+## [setObjectTree(tree)](#setobjecttree-tree)
+
+Installs an object tree on this model, replacing any existing one, and fires `OBJECT_TREE_CREATED_EVENT` (possibly more than once per model).
+
+Build the tree with [ObjectTreeBuilder](Viewing-ObjectTreeBuilder.md). Requires an `InstanceCollection3D`. `InstanceCollection2D` cannot reassign instance membership.
+
+### Parameters
+
+| tree*   [ObjectTree](Viewing-ObjectTree.md) |  |
+| --- | --- |
+
+* Required
+
 ## [getObjectTree(onSuccessCallback, onErrorCallback)](#getobjecttree-onsuccesscallback-onerrorcallback)
 
-Asynchronous operation that gets a reference to the object tree.
+Gets a reference to the object tree.
 
 You can use the model object tree to get information about items in the model. The tree is made up of nodes, which correspond to model components such as assemblies or parts.
+
+Returns the object tree synchronously if it is already loaded, or null otherwise. Use [getObjectTreeAsync](Viewing-Model.md#getObjectTreeAsync/) to wait for it. Passing callbacks is deprecated.
 
 ### Parameters
 
@@ -517,9 +637,25 @@ You can use the model object tree to get information about items in the model. T
 | --- | --- |
 | onErrorCallback   [Callbacks#onGenericError](https://aps.autodesk.com/en/docs/viewer/v7/reference/Callbacks/onGenericError/) | Error callback invoked when the object tree is not found available. |
 
+### Returns
+
+| type | description |
+| --- | --- |
+| [ObjectTree](Viewing-ObjectTree.md), null, undefined | The object tree when called without callbacks and the tree is already loaded; otherwise undefined. |
+
+## [getObjectTreeAsync()](#id65)
+
+Asynchronous operation that gets the object tree.
+
+### Returns
+
+| type | description |
+| --- | --- |
+| [Promise (ObjectTree)](Viewing-ObjectTree.md) | A promise that resolves with the object tree. |
+
 ## [isObjectTreeLoaded()](#isobjecttreeloaded)
 
-Returns `true` only when the object tree is loaded into memory. Will return `false` while the object tree is still loading, or when the object tree fails to load.
+Returns `true` only when the object tree is loaded into memory. Will return `false` while the object tree is still loading, or when the object tree fails to load. Also `true` once a tree was installed with [Model#setObjectTree](Viewing-Model.md#setObjectTree/).
 
 ### Returns
 
@@ -527,7 +663,9 @@ Returns `true` only when the object tree is loaded into memory. Will return `fal
 | --- | --- |
 | boolean |  |
 
-## [search(text, onSuccessCallback, onErrorCallback, attributeNames, options)](#search-text-onsuccesscallback-onerrorcallback-attributenames-options)
+## [search(text, onSuccessCallback, onErrorCallback, attributeNames, options) (Deprecated)](#search-text-onsuccesscallback-onerrorcallback-attributenames-options-deprecated)
+
+**Deprecated.** Use searchAsync instead.
 
 Async operation to search the object property database.
 
@@ -540,10 +678,34 @@ Expand all
 | onSuccessCallback*   [Callbacks#onSearchSuccess](https://aps.autodesk.com/en/docs/viewer/v7/reference/Callbacks/onSearchSuccess/) | Invoked when the search results are ready. |
 | onErrorCallback*   [Callbacks#onGenericError](https://aps.autodesk.com/en/docs/viewer/v7/reference/Callbacks/onGenericError/) | Invoke when an error occured during search. |
 | attributeNames   Array.<string> | Restricts search to specific attribute names. |
-| options   Object | Search options. Currently only supported option is searchHidden |
+| options   Object | Search options. |
 | searchHidden   boolean | Set to true to also search hidden properties |
+| includeInherited   boolean | Set to true to include nodes that inherit the property |
 
 * Required
+
+## [searchAsync(text, attributeNames, options)](#searchasync-text-attributenames-options)
+
+Searches the object property database.
+
+### Parameters
+
+Expand all
+
+| text*   string | The search term (not case sensitive). |
+| --- | --- |
+| attributeNames   Array.<string> | Restricts search to specific attribute names. |
+| options   Object | Search options. |
+| searchHidden   boolean | Set to true to also search hidden properties |
+| includeInherited   boolean | Set to true to include nodes that inherit the property |
+
+* Required
+
+### Returns
+
+| type | description |
+| --- | --- |
+| Promise (number[]) | A promise that resolves with the ids of the objects with matching properties. |
 
 ## [findProperty(propertyName)](#findproperty-propertyname)
 
@@ -564,7 +726,7 @@ Searches the property database for all dbIds that contains a specific property n
 
 ## [getTopology(index)](#gettopology-index)
 
-Return topology data of one fragment.
+Return topology data of one instance.
 
 Requires topology data to have been fetched with [fetchTopology()](Viewing-Model.md#fetchTopology/).
 
@@ -612,9 +774,11 @@ Downloads the topology file, if one is available. The file may not get downloade
 
 | type | description |
 | --- | --- |
-| boolean | True if the model loaded contains at least 1 fragment. |
+| boolean | True if the model loaded contains at least 1 instance. |
 
-## [getFragmentPointer(fragId)](#getfragmentpointer-fragid)
+## [getFragmentPointer(fragId) (Deprecated)](#getfragmentpointer-fragid-deprecated)
+
+**Deprecated.** This method is deprecated and will be removed in a future release.
 
 Returns the FragmentPointer of the specified fragId in the model. This method returns null if the fragId is not passed in.
 
@@ -629,14 +793,14 @@ Returns the FragmentPointer of the specified fragId in the model. This method re
 
 | type | description |
 | --- | --- |
-| Autodesk.Viewing.Private.FragmentPointer | The FragmentPointer |
+| FragmentPointer | The FragmentPointer |
 
 ## [clone()](#clone)
 
-Returns a shallow copy of the model. All the inner state (Fragments, Geometries etc.) are shared.
+Returns a shallow copy of the model. All the inner state (Instances, Geometries etc.) are shared.
 
 ### Returns
 
 | type | description |
 | --- | --- |
-| [Autodesk.Viewing.Model](Viewing-Model.md) | A shallow copy of the model. |
+| [Model](Viewing-Model.md) | A shallow copy of the model. |

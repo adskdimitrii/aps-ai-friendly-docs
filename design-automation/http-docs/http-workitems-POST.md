@@ -70,6 +70,9 @@ Expand all
 | url*   string | The Url value. |
 | signature*   string | The signature calculated for Url. |
 | limitProcessingTimeSec   int | Max duration of processing in seconds per workitem (includes download and upload time). |
+| priority   string | `(Beta)` Optional. The priority tier of this WorkItem.   - Supported values are `P1` and `P3`, case-insensitive.   - `P3`, the standard queue, is equivalent to leaving it out.   - Any other value is rejected with an error.   - Available for Revit. Coming soon for the other engines during the public beta. To check an engine, call [GET engines/:id](http-engines-id-GET.md) and look for `"priorityPass": true`.   - See [beta limits and terms](https://aps.autodesk.com/en/docs/design-automation/v3/developers_guide/beta-compute-options/).   - Send feedback and questions about the beta at [feedback.autodesk.com/flexiblecompute](https://feedback.autodesk.com/flexiblecompute). |
+| memoryGb   int | `(Beta)` The memory (GB) available to process a WorkItem, only for Revit.   - Supported values are `32` and `64`.   - Defaults to `32`.   - See [beta limits and terms](https://aps.autodesk.com/en/docs/design-automation/v3/developers_guide/beta-compute-options/).   - Send feedback and questions about the beta at [feedback.autodesk.com/flexiblecompute](https://feedback.autodesk.com/flexiblecompute). |
+| gpu   boolean | `(Beta)` Whether a GPU is available to process a WorkItem, only for Revit.   - Set it to `true` to use a GPU. It requires `memoryGb` set to `64`.   - Defaults to `false`.   - See [beta limits and terms](https://aps.autodesk.com/en/docs/design-automation/v3/developers_guide/beta-compute-options/).   - Send feedback and questions about the beta at [feedback.autodesk.com/flexiblecompute](https://feedback.autodesk.com/flexiblecompute). |
 
 * Required
 
@@ -79,7 +82,7 @@ Expand all
 
 | 200   OK | Successfully create a new WorkItem. |
 | --- | --- |
-| 400   Bad Request | The request is invalid. |
+| 400   Bad Request | The request is invalid. `(Beta)` For example, when: <br>the request contains an unsupported `priority` value.`priority` is `P1` and Priority Pass is not available for the engine, or for the requested `memoryGb` and `gpu` values.the request would exceed the limit of one `P1` WorkItem per Client ID during the beta period.the request would exceed the limit of 5 `P3` WorkItems in progress per Client ID on the High Memory or GPU machine type during the beta period.`memoryGb` or `gpu` is sent for an engine other than Revit.`memoryGb` is not `32` or `64`.`gpu` is `true` without `memoryGb` set to `64`. |
 | 403   Forbidden | The user is not authorized to create the WorkItem. |
 | 413 | Payload is too large. |
 
@@ -104,7 +107,7 @@ Expand all
 | bytesUploaded   int | The file size of bytes the job uploads for output. |
 | id   string | A GUID used to identify the WorkItem submitted successfully. |
 
-## [Example](#example)
+## [Example 1](#example-1)
 
 Successfully create a new WorkItem.
 
@@ -113,7 +116,7 @@ Successfully create a new WorkItem.
 ```
 curl -v 'https://developer.api.autodesk.com/da/us-east/v3/workitems' \
   -X 'POST' \
-  -H 'Authorization: Bearer AuIPTf4KYLTYGVnOHQ0cuolwCW2a' \
+  -H 'Authorization: Bearer <YOUR_ACCESS_TOKEN>' \
   -H 'Content-Type: application/json' \
   -d '{
         "activityId": "owner.ChangeParams+prod",
@@ -159,3 +162,92 @@ Show More
 }
 
 ```
+
+## [Example 2](#example-2)
+
+`(Beta)` Create a Revit WorkItem processed with 64 GB of memory and a GPU. Leave out `gpu` to process it with 64 GB of memory and no GPU.
+
+### Request
+
+```
+curl -v 'https://developer.api.autodesk.com/da/us-east/v3/workitems' \
+  -X 'POST' \
+  -H 'Authorization: Bearer <YOUR_ACCESS_TOKEN>' \
+  -H 'Content-Type: application/json' \
+  -d '{
+        "activityId": "owner.DeleteWallsActivity+prod",
+        "arguments": {
+          "rvtFile": {
+            "url": "urn:adsk.objects:os.object:mybucket/input.rvt"
+          },
+          "result": {
+            "url": "urn:adsk.objects:os.object:mybucket/result.rvt",
+            "verb": "put"
+          }
+        },
+        "memoryGb": 64,
+        "gpu": true
+      }'
+
+```
+
+Show More
+
+### Response
+
+```
+{
+  "status": "pending",
+  "stats": {
+    "timeQueued": "2022-01-01T00:00:00Z"
+  },
+  "id": "wi1234"
+}
+
+```
+
+The response to `POST /workitems` does not include `memoryGb` or `gpu`. [GET workitems/:id](http-workitems-id-GET.md) and [POST workitems/status](http-workitems-status-POST.md) return them, along with the WorkItem’s peak memory use.
+
+## [Example 3](#example-3)
+
+`(Beta)` Create a Revit WorkItem on the priority queue. Leave out `priority`, or set it to `P3`, to use the standard queue.
+
+### Request
+
+```
+curl -v 'https://developer.api.autodesk.com/da/us-east/v3/workitems' \
+  -X 'POST' \
+  -H 'Authorization: Bearer <YOUR_ACCESS_TOKEN>' \
+  -H 'Content-Type: application/json' \
+  -d '{
+        "activityId": "owner.DeleteWallsActivity+prod",
+        "arguments": {
+          "rvtFile": {
+            "url": "urn:adsk.objects:os.object:mybucket/input.rvt"
+          },
+          "result": {
+            "url": "urn:adsk.objects:os.object:mybucket/result.rvt",
+            "verb": "put"
+          }
+        },
+        "priority": "P1"
+      }'
+
+```
+
+Show More
+
+### Response
+
+```
+{
+  "status": "pending",
+  "stats": {
+    "timeQueued": "2022-01-01T00:00:00Z"
+  },
+  "id": "wi1234"
+}
+
+```
+
+The response to `POST /workitems` does not include `priority`. [GET workitems/:id](http-workitems-id-GET.md) and [POST workitems/status](http-workitems-status-POST.md) return `priority` with the value `P1` for a WorkItem that ran on a priority queue.

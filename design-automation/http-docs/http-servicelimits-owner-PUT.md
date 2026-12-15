@@ -97,7 +97,7 @@ Successfully create a new service limits configuration.
 ```
 curl -v 'https://developer.api.autodesk.com/da/us-east/v3/servicelimits/:owner' \
   -X 'PUT' \
-  -H 'Authorization: Bearer AuIPTf4KYLTYGVnOHQ0cuolwCW2a' \
+  -H 'Authorization: Bearer <YOUR_ACCESS_TOKEN>' \
   -H 'Content-Type: application/json' \
   -d '{
         "backendLimits": {

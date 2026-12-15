@@ -8,7 +8,7 @@ Objects
 
 # Hub
 
-[](#)
+[](https://graphql.org/)
 
 Represents a hub.
 

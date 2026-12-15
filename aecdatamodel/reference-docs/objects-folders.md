@@ -8,7 +8,7 @@ Objects
 
 # Folders
 
-[](#)
+[](https://graphql.org/)
 
 A list of Folders returned in response to a query.
 

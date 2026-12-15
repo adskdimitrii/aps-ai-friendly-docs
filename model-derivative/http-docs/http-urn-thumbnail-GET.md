@@ -69,8 +69,9 @@ Retrieves a thumbnail of the specified source design.
 
 ## [Header (200)](#header-200)
 
-| x-ads-name   string | File name of the thumbnail. |
+| x-ads-name   string | The thumbnail file name, expressed as an encoded string. The encoding method is indicated by the `x-ads-name-encoding` response header. <br>If the value contains no %-encoded sequences, it is already the literal filename and decoding will leave it unchanged. |
 | --- | --- |
+| x-ads-name-encoding   string | The encoding scheme used for the `x-ads-name` value. Use this header to determine how to decode the filename. Possible values: <br>`url-encoded` - RFC 3986 percent-encoding (UTF-8).<br>This header is included only when `x-ads-name` is present in the response. |
 | x-ads-size   string | Thumbnail size. Possible values are: `[100,100]`, `[200,200]`, `[400,400]` |
 | x-ads-role   string | The source of the thumbnail. Possible values: <br>`rendered` - Generated pursuant to this operation call.`extracted` - Obtained from the original design file. |
 | x-ads-job-status   string | The execution status of the translation job. Possible values: <br>`inprogress` - Translation job is in progress.`success` - Translation job completed successfully.`failed` - Translation job failed.`timedout` - Translation job timed out. |
@@ -79,7 +80,7 @@ Retrieves a thumbnail of the specified source design.
 | x-ads-duration   string | The amount of time spent servicing the request, in milliseconds. |
 | x-ads-troubleshooting   string | Provides information about server failures, if any. |
 
-The body response is a binary stream of the thumbnail.
+The response is a binary stream of the thumbnail.
 
 Hint:
 

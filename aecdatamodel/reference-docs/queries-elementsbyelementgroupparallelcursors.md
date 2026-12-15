@@ -8,7 +8,7 @@ Queries
 
 # elementsByElementGroupParallelCursors
 
-[](#)
+[](https://graphql.org/)
 
 Returns a list of cursors which can be used to get all elements of an ElementGroup rapidely in parallel.
 

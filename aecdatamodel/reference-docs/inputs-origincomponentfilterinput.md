@@ -8,7 +8,7 @@ Inputs
 
 # OriginComponentFilterInput
 
-[](#)
+[](https://graphql.org/)
 
 Filter input for querying elements by their origin component location and existence.
 

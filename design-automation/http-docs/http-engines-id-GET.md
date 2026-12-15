@@ -54,6 +54,7 @@ Gets the details of the specified Engine. Note that the {id} parameter must be a
 | description   string | Human readable description of the object. |
 | version   int | The version this engine id refers to. |
 | id   string | Full qualified id of the Engine. |
+| priorityPass   boolean | `(Beta)` `true` when you can submit WorkItems for this Engine with `priority` set to `P1`.   - Not present when Priority Pass is not available for the Engine. It is never `false`.   - During the public beta, Priority Pass is available for Revit engines. It is coming soon for the other engines. |
 
 ## [Example](#example)
 
@@ -63,7 +64,7 @@ Successfully get the details of an Engine.
 
 ```
 curl -v 'https://developer.api.autodesk.com/da/us-east/v3/engines/:id' \
-  -H 'Authorization: Bearer AuIPTf4KYLTYGVnOHQ0cuolwCW2a'
+  -H 'Authorization: Bearer <YOUR_ACCESS_TOKEN>'
 
 ```
 
@@ -75,6 +76,19 @@ curl -v 'https://developer.api.autodesk.com/da/us-east/v3/engines/:id' \
   "description": "Inventor 2019 RTM",
   "version": 31,
   "id": "Autodesk.Inventor+23"
+}
+
+```
+
+`(Beta)` For an Engine where Priority Pass is available, the response also includes `"priorityPass": true`:
+
+```
+{
+  "productVersion": "2027",
+  "description": "Revit 2027",
+  "version": 1,
+  "id": "Autodesk.Revit+2027",
+  "priorityPass": true
 }
 
 ```

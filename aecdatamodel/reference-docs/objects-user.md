@@ -8,7 +8,7 @@ Objects
 
 # User
 
-[](#)
+[](https://graphql.org/)
 
 An object representing a User.
 

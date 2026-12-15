@@ -8,7 +8,7 @@ Objects
 
 # DownloadInfo
 
-[](#)
+[](https://graphql.org/)
 
 Represents information required to download geometry data from a URL.
 

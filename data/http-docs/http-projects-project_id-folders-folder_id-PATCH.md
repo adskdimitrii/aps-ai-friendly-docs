@@ -66,6 +66,9 @@ Expand all
 | attributes   object | The attributes of the data object |
 | hidden   boolean | `true` if you want to delete a BIM 360 Docs folder. <br>`false` if you want to restore a BIM 360 Docs folder. |
 | name   string | The new folder name (1-255 characters). <br>Reserved characters: `<`, `>`, `:`, `"`, `/`, `\`, `|`, `?`, `*`, `` ` ``, `\n`, `\r`, `\t`, `\0`, `\f`, `¢`, `™`, `$`, `®`.<br>Restored folders are assigned the original folder name by default, unless you specify a different name.<br>Note that if you assign a deleted folder name to a different folder, you will need to assign a new name to the deleted folder when you restore it. |
+| extension   object | Extended information on the resource. |
+| data   object | Additional properties to modify. <br>Contains extended properties for this resource based on the extension schema type and version. The ability to modify these properties depends on whether the schema type and version allow it. |
+| description   string | The description of the folder (0-255 characters). This property is only available for folders in Forma projects. |
 | relationships   object | The resources that share a relationship with this resource. |
 | parent   object | Information on the parent resource of this resource. |
 | data*   object | The data object. |
@@ -117,7 +120,8 @@ Expand all
 | version   string | The version of the schema that the data is adhering to. |
 | schema   object | An object containing an API link property. |
 | href   string | A hyperlink reference to this resource. |
-| data   object | Additional properties that the resource’s data possesses. |
+| data   object | A collection of properties applied to the folder. |
+| description   string | The description of the folder (0-255 characters). This property is only available for folders in Forma projects. |
 | relationships   object | The relationship links associated with the folder, including `refs`, `links`, `parent`, and `contents.` |
 | parent   object | Information on resources that are found above this resource. |
 | links   object | The object containing information on links of related resources. |

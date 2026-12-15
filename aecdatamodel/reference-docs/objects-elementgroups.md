@@ -8,7 +8,7 @@ Objects
 
 # ElementGroups
 
-[](#)
+[](https://graphql.org/)
 
 Contains a list of ElementGroups returned in response to a query.
 

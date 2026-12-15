@@ -12,7 +12,7 @@ Autodesk.Viewing
 
 Base class for file loaders.
 
-It is highly recommended that file loaders use worker threads to perform the actual loading in order to keep the UI thread free. Once loading is complete, the loader should call viewer.impl.onLoadComplete(). During loading, the loader can use viewer.impl.signalProgress(int) to indicate how far along the process is.
+It is highly recommended that file loaders use worker threads to perform the actual loading in order to keep the UI thread free. Once loading is complete, the loader should call viewer.impl.onLoadComplete(). During loading, the loader can use viewer.impl.signalProgress(percent) to indicate how far along the process is.
 
 To add geometry to the viewer, `viewer.impl.addMeshInstance(geometry, meshId, materialId, matrix)` should be used. Geometry must be THREE.BufferGeometry, meshId is a number, materialId is a string, and matrix is the THREE.Matrix4 transformation matrix to be applied to the geometry.
 
@@ -20,7 +20,7 @@ Remember to add draw calls to the BufferGeometry if the geometry has more than 6
 
 ### Parameters
 
-| viewer*   [Autodesk.Viewing.Viewer3D](Viewing-Viewer3D.md) | The viewer instance. |
+| viewer*   [Viewer3D](Viewing-Viewer3D.md) | The viewer instance. |
 | --- | --- |
 
 * Required

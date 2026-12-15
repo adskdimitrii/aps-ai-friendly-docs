@@ -8,21 +8,11 @@ Autodesk.Viewing.Extensions
 
 # BimWalkExtension
 
-## [new BimWalkExtension(viewer, options)](#new-bimwalkextension-viewer-options)
-
 First Person navigation tool, similar to those found in videogames. Supports keyboard and mouse input.
 
 The extension id is: `Autodesk.BimWalk`
 
-### Parameters
-
-| viewer*   [Viewer3D](Viewing-Viewer3D.md) | Viewer instance |
-| --- | --- |
-| options*   object | Configurations for the extension |
-
-* Required
-
-### Examples
+## [Examples](#examples)
 
 ```
 viewer.loadExtension('Autodesk.BimWalk')
@@ -33,10 +23,6 @@ viewer.loadExtension('Autodesk.BimWalk')
 
 # Methods
 
-## [activate()](#activate)
-
 Enables the walk tool.
-
-## [deactivate()](#deactivate)
 
 Deactivates the walk tool.

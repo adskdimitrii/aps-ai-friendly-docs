@@ -8,7 +8,7 @@ Objects
 
 # ComponentType
 
-[](#) Enum which represents the possible types of a component
+[](https://graphql.org/) Enum which represents the possible types of a component
 
 ## [Valid Values](#valid-values)
 

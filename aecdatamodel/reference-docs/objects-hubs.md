@@ -8,7 +8,7 @@ Objects
 
 # Hubs
 
-[](#)
+[](https://graphql.org/)
 
 Contains a list of hubs returned in response to a query.
 
