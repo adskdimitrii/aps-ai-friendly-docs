@@ -12,7 +12,7 @@ GET
 
 Retrieves the measurement system settings for a project.
 
-For more information about measurement system settings, see the [Forma Configure Takeoff Settings](https://help.autodesk.com/view/TAKEOFF/ENU/?guid=Configure_Takeoff_Settings) help documentation.
+For more information about measurement system settings, see the [Forma Configure Takeoff Settings](https://help.autodesk.com/view/TAKEOFF/ENU/?guid=Takeoff_General_Settings) help documentation.
 
 To configure the measurement system settings, call [PATCH settings](http-takeoff-projects-project_id-settings-PATCH.md).
 

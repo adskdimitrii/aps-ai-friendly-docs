@@ -42,10 +42,10 @@ Retrieves one or more performance tracking item instances in the given project. 
 
 ## [Query String Parameters](#query-string-parameters)
 
-| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
-| --- | --- |
 | limit   int | The maximum number of records returned per page. Default: `100`. A page may contain fewer records than the limit if there are fewer matching items or if it is the last page of results. |
-| sort   string | Defines the sort order for the results. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name desc` sorts the results by name in descending order. |
+| --- | --- |
+| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
+| sort   string | Sorts results by one or more fields. Each field can be sorted in `asc` (ascending, default) or `desc` (descending) order. Multiple comma-separated fields are supported. For example, `sort=name,createdAt desc`. |
 | filter[id]   array: string: uuid | Returns only the items that are identified by the provided list of item IDs. Separate multiple IDs with commas. For example, `filter[id]=id1,id2`. |
 | filter[budgetId]   array: string: uuid | Returns only tracking item instances that belong to the budgets identified by the provided list of budget IDs (separated with commas). For example, `filter[budgetId]=id1,id2`. Note that you can return the instances that are not linked to any budget using `filter[budgetId]=blank`. To find budget IDs, call [GET budgets](http-cost-budgets-GET.md) and inspect `results.id` in the response. |
 | filter[budgetCode]   array: string | Filter data that belong to associated budget code. For example, `filter[budgetCode]=code1,code2`. |

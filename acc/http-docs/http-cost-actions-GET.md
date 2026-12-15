@@ -37,7 +37,7 @@ List the actions that can execute on the specified item according to the item’
 
 | containerId   string: UUID | The ID of the project (the container ID is the same as the project ID). To obtain the project ID, see [GET projects](http-admin-accounts-accountidprojects-GET.md). |
 | --- | --- |
-| associationId   string: UUID | The object ID of the item is associated to. For example, the ID of a budget, contract or cost item. |
+| associationId   string: UUID | The object ID that the item is associated with. For example, the ID of a budget, contract, or cost item. |
 | associationType   enum:string | The type of the item with which the actions are associated. Possible values: `FormInstance`, `CostItem`, `OCO`, `PCO`, `RCO`, `RFQ`, `SCO`, `Expense`, `Contract`, `CostPayment`, `BudgetPayment`, `BudgetTransfer`, `MainContract`. |
 
 ### Response

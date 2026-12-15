@@ -10,7 +10,13 @@ DELETE
 
 # projects/{projectId}/classification-systems/{systemId}
 
+This operation is deprecated and will be removed in a future version. We do not recommend using it in production applications.
+
 Deletes a classification system from a project.
+
+Note that this endpoint is not applicable to projects that have migrated to the Classifications API. Calling it for such projects will return a `409 Conflict` error.
+
+See the [Takeoff API Migration Guide](https://aps.autodesk.com/en/docs/acc/v1/overview/migration-guides/takeoff-classification-migration/) for migration instructions and before-and-after examples.
 
 Note that this action will only succeed if there are no takeoff types and items associated with the classification system. The Takeoff API currently does not support dissociating types and items from a classification system. You dissociate takeoff types and items from a classification system in the UI.
 
@@ -39,7 +45,7 @@ Note that this endpoint is not compatible with BIM 360 projects.
 
 ## [URI Parameters](#uri-parameters)
 
-- systemIdstring: UUID The classification system ID. To find the ID, call [GET classification-systems](http-takeoff-projects-project_id-classification-systems-GET.md).
+- systemIdstring: UUID The classification system ID. To find the ID, call [GET classification-systems](https://aps.autodesk.com/en/docs/acc/v1/reference/http/takeoff-projects-project_id-classification-systems-(Deprecated/)-GET/).
 - projectIdstring: UUID The ID of the project. This corresponds to project ID in the [Data Management API](https://aps.autodesk.com/en/docs/data/v2/), and can be specified in the form of “UUID” or b.”UUID”.To learn how to find the project ID, see the [Retrieve Forma hub and project ID](../how-to-docs/getting-started-retrieve-account-and-project-id.md) tutorial.
 
 ### Response
@@ -52,7 +58,7 @@ Note that this endpoint is not compatible with BIM 360 projects.
 | 401   Unauthorized | The provided bearer token is not valid. |
 | 403   Forbidden | The user or service represented by the bearer token does not have permission to perform this operation. |
 | 404   Not Found | The requested resource could not be found. |
-| 409   Conflict | Can’t delete the classification system as some classifications are in use. |
+| 409   Conflict | Conflict. One of the following: - Can’t delete the classification system as some classifications are in use. - Project has migrated to CW-CS Classifications, Legacy Classifications are disabled. |
 | 429   Too Many Requests | Rate limit exceeded; wait some time before retrying. The ‘Retry-After’ header might provide the amount of the time to wait. |
 | 500   Internal Server Error | An unknown error occurred on the server. |
 

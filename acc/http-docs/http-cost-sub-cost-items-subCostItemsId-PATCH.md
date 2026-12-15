@@ -88,6 +88,7 @@ Updates a sub cost item within a specific cost item.
 | unitPrice   number,string,null | The price per individual unit of the sub cost item. |
 | unit   string | The unit of measurement for the sub cost item. This value is configured in the `Unit of measure` settings for the project. Common units include `ea` (Each), `gal` (Gallon), and various volume, length, and time measurements. <br>Max length: 1024 |
 | value   number,string,null | The total value of the sub cost item, calculated as `quantity` * `unitPrice`. |
+| sovId   string,null | Not relevant |
 | createdAt   datetime: ISO 8601 | The date and time that the item was created, in ISO 8601 format. |
 | updatedAt   datetime: ISO 8601 | The date and time that the item was last updated, in ISO 8601 format. |
 
@@ -133,6 +134,7 @@ Show More
   "unitPrice": "1000.0000",
   "unit": "ea",
   "value": "1000.0000",
+  "sovId": "8f127780-96d6-11e8-81a8-cd51c63a9484",
   "createdAt": "2019-01-06T01:24:22.678Z",
   "updatedAt": "2019-09-05T01:00:12.989Z"
 }

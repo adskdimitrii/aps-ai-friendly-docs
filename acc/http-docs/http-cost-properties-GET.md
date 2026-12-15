@@ -44,8 +44,8 @@ Lists all the attribute definitions created to define custom attributes for a gi
 
 | filter[name]   string | Returns only items with the specified name. For example, `filter[name]=Labor`. <br>Max length: 255 |
 | --- | --- |
-| filter[associationId]   array: string: uuid | The ID of the associated item, for example, the ID of a budget, contract, change order or cost item. Separate multiple IDs with commas, for example, `filter[associationId]=id1,id2`. |
-| filter[associationType]   string | The type of the associated item. Possible values: `Budget`, `Contract`, `CostItem`, `FormDefinition`, `Payment`, `BudgetPayment`, `Expense`, `ExpenseItem`. For example, `filter[associationType]=Budget`. |
+| filter[associationId]   array: string: uuid | Filters results to only include items associated with the specified entity IDs. The associated entity can be a budget, contract, change order, or cost item. Separate multiple IDs with commas. For example, `filter[associationId]=id1,id2`. |
+| filter[associationType]   string | Filters results to only include classifications associated with the specified entity type. Possible values: `Budget`, `Contract`, `CostItem`, `FormDefinition`, `Payment`, `BudgetPayment`, `Expense`, `ExpenseItem`. For example, `filter[associationType]=Budget`. |
 | filter[lastModifiedSince]   string | Returns only items that were modified since the specified date and time, in ISO 8601 format. For example, `filter[lastModifiedSince]=2020-03-01T13:00:00Z`. |
 
 ### Response
@@ -70,14 +70,16 @@ Lists all the attribute definitions created to define custom attributes for a gi
 | id   string: UUID | Unique identifier (UUID) of the attribute definition. |
 | --- | --- |
 | name   string | Name of a attribute definition. <br>Max length: 1024 |
-| type   enum:string | Type of the attribute definition. Possible values: `text`, `multiline`, `richtext`, `options`, `boolean`, `integer`, `percent`, `currency`, `number`, `datetime` |
+| type   enum:string | The data type of the attribute definition. Use `multi_option` to allow users to select multiple values from the `options` list; use `options` for single-selection dropdowns. Possible values: `text`, `multiline`, `richtext`, `options`, `multi_option`, `boolean`, `integer`, `percent`, `currency`, `number`, `datetime` |
 | defaultValue   string,null | Default value of the attribute definition. |
 | position   number | The position of the attribute definition as displayed in BIM 360 Cost Management. |
 | category   string | Not relevant |
 | defaultVisibility   boolean | A true/false flag to indicate whether this attribute should be shown in the BIM 360 Cost Management or generated documents by default. |
 | builtIn   boolean | A true/false flag to indicate whether this is a pre-defined attribute or not. |
 | componentTemplateId   string,null | Custom attribute belongs to the component template |
-| options   array: string,object | List of items for an `options` type attribute. |
+| options   array,object | The list of available choices that users can select from when this attribute is configured as `options` or `multi_option` type. |
+| constraints   object,null | Not relevant |
+| collaboratorAccess   string,null | The access level granted to collaborators for this custom attribute. Possible values: `no_access`, `view`, `edit`. |
 
 ## [Example](#example)
 
@@ -105,9 +107,12 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
     "defaultVisibility": false,
     "builtIn": true,
     "componentTemplateId": "229d3420-9481-11e8-87fb-215990a8aeb3",
-    "options": [
-      "Back Charge"
-    ]
+    "options": "",
+    "constraints": {
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "collaboratorAccess": "no_access"
   }
 ]
 

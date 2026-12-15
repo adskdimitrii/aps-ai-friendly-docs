@@ -47,12 +47,12 @@ Weather records are created when forms capture weather conditions. Use the `weat
 
 | 200   OK | Weather data in metric units. |
 | --- | --- |
-| 400   Bad Request | The request could not be understood by the server due to malformed syntax or missing request header |
-| 401   Unauthorized | The request was not accepted because it lacked valid authentication credentials |
-| 403   Forbidden | The request was not accepted because the client is authenticated, but is not authorized to access the target resource |
+| 400   Bad Request | The request is invalid due to malformed syntax or a missing request header. |
+| 401   Unauthorized | The request lacks valid authentication credentials. |
+| 403   Forbidden | The client is authenticated but does not have permission to access the resource. |
 | 404   Not Found | The weather record cannot be found |
-| 429   Too Many Requests | The request could not be completed due to the rate limit of the target resource |
-| 500   Internal Server Error | The request could not be completed due to an internal server error |
+| 429   Too Many Requests | The request exceeds the rate limit for this resource. |
+| 500   Internal Server Error | The request failed due to an internal server error. |
 
 ### Response
 

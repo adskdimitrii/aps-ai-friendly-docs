@@ -40,9 +40,9 @@ Returns all project’s form templates the user has access to.
 
 ## [Query String Parameters](#query-string-parameters)
 
-| offset   int | The number of records to skip before returning the result records. Defaults to 0. Increase this value in subsequent requests to continue getting results when the number of records exceeds the requested limit. |
+| offset   int | The number of records to skip before returning results. Default value: `0`. To retrieve subsequent pages, increase the offset by the number of records returned in the previous request. |
 | --- | --- |
-| limit   int | The number of records to return in a single request. Can be a number between 1 and 50. Defaults to 50. |
+| limit   int | The maximum number of results per page. Possible values: `1`-`50`. Default value: `50`. |
 | updatedAfter   datetime: ISO 8601 | Return Templates updated after specified time. |
 | updatedBefore   datetime: ISO 8601 | Return Templates updated before specified time. |
 | sortOrder   enum:string | Return Templates in specified sorted order. Possible values: `desc`, `asc` |
@@ -53,12 +53,12 @@ Returns all project’s form templates the user has access to.
 
 | 200   OK | Form Templates. |
 | --- | --- |
-| 400   Bad Request | The request could not be understood by the server due to malformed syntax or missing request header |
-| 401   Unauthorized | The request was not accepted because it lacked valid authentication credentials |
-| 403   Forbidden | The request was not accepted because the client is authenticated, but is not authorized to access the target resource |
-| 404   Not Found | The resource cannot be found |
-| 429   Too Many Requests | The request could not be completed due to the rate limit of the target resource |
-| 500   Internal Server Error | The request could not be completed due to an internal server error |
+| 400   Bad Request | The request is invalid due to malformed syntax or a missing request header. |
+| 401   Unauthorized | The request lacks valid authentication credentials. |
+| 403   Forbidden | The client is authenticated but does not have permission to access the resource. |
+| 404   Not Found | The resource cannot be found. |
+| 429   Too Many Requests | The request exceeds the rate limit for this resource. |
+| 500   Internal Server Error | The request failed due to an internal server error. |
 
 ### Response
 
@@ -82,11 +82,11 @@ Expand all
 | forms   object | Reference to fetch forms created from this template. |
 | url   string | URL to retrieve resources. |
 | currentLayoutId   string: UUID | The unique identifier of the form template’s current layout, if it is not a PDF template. This can be used to retrieve detailed layout information via the GET layouts endpoint. |
-| pagination   object | Request pagination information. |
-| offset   int | Number of items skipped. |
-| limit   int | Number of items returned per page. |
-| totalResults   int | Total number of items that can be returned. |
-| nextUrl   string | URL for the next page of items. Next page url is null on the last page. |
+| pagination   object | Pagination information. |
+| offset   int | The number of results skipped. |
+| limit   int | The maximum number of results per page. |
+| totalResults   int | The total number of results. |
+| nextUrl   string | The URL for the next page of results. The value can be `null` if it is the last page. |
 
 ## [Example](#example)
 

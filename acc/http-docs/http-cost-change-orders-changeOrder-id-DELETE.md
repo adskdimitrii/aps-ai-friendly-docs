@@ -37,7 +37,7 @@ Delete an existing change order
 
 | containerId   string: UUID | The ID of the project (the container ID is the same as the project ID). To obtain the project ID, see [GET projects](http-admin-accounts-accountidprojects-GET.md). |
 | --- | --- |
-| changeOrder   enum:string | The change order type. Possible values: `pco`, `rfq`, `rco`, `oco`, `sco`. |
+| changeOrder   enum:string | The type of change order. Possible values are `pco` (Potential Change Order), `rfq` (Request for Quote), `rco` (Request for Change Order), `oco` (Owner Change Order), and `sco` (Subcontractor Change Order). |
 | id   array: string | The change order ID. |
 
 ### Response

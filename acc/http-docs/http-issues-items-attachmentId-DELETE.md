@@ -1,4 +1,4 @@
-# projects/{projectId}/attachments/{issueId}/items/{attachmentId}
+# v1/projects/{projectId}/attachments/{issueId}/items/{attachmentId}
 
 Source: https://aps.autodesk.com/en/docs/acc/reference/http/issues-items-attachmentId-DELETE/
 
@@ -8,15 +8,17 @@ Issue Attachments
 
 DELETE
 
-# projects/{projectId}/attachments/{issueId}/items/{attachmentId}
+# v1/projects/{projectId}/attachments/{issueId}/items/{attachmentId}
 
 Deletes a specific attachment from an issue in a project.
+
+This endpoint automatically triggers the `attachment.deleted-1.0` webhook event (beta) when an attachment is deleted. If you’ve configured a webhook subscription for this event, your application will receive a notification. For more information, see the [Issues Webhooks section](https://aps.autodesk.com/en/docs/acc/v1/overview/field-guide/issues/#issues-webhooks) in the Field Guide.
 
 ## [Resource Information](#resource-information)
 
 | Method and URI | DELETE https://developer.api.autodesk.com/construction/issues/v1/projects/{projectId}/attachments/{issueId}/items/{attachmentId} |
 | --- | --- |
-| Authentication Context | User context required |
+| Authentication Context | User-delegated only (accepts only three-legged access tokens) |
 | Required OAuth Scopes | `data:write` |
 | Data Format | JSON |
 

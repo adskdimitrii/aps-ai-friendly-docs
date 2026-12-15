@@ -66,13 +66,13 @@ To update the form’s main form fields (tabular and non-tabular) use [PUT value
 
 | 200   OK | The updated Form |
 | --- | --- |
-| 400   Bad Request | The request could not be understood by the server due to malformed syntax or missing request header |
-| 401   Unauthorized | The request was not accepted because it lacked valid authentication credentials |
-| 403   Forbidden | The request was not accepted because the client is authenticated, but is not authorized to access the target resource |
-| 404   Not Found | The resource cannot be found |
+| 400   Bad Request | The request is invalid due to malformed syntax or a missing request header. |
+| 401   Unauthorized | The request lacks valid authentication credentials. |
+| 403   Forbidden | The client is authenticated but does not have permission to access the resource. |
+| 404   Not Found | The resource cannot be found. |
 | 409   Conflict | The request could not be completed due to a conflict with the current state of the target resource |
-| 429   Too Many Requests | The request could not be completed due to the rate limit of the target resource |
-| 500   Internal Server Error | The request could not be completed due to an internal server error |
+| 429   Too Many Requests | The request exceeds the rate limit for this resource. |
+| 500   Internal Server Error | The request failed due to an internal server error. |
 
 ### Response
 
@@ -102,7 +102,7 @@ Expand all
 | templateType   string | User defined type of the form template. |
 | pdfValues   array: object | For PDF forms, values extracted from fields in the PDF. |
 | name   string | The name of the PDF field. |
-| value   string | The value of the PDF field. |
+| value   string | The value of the PDF field. The value can be `null` if the field is empty or does not have an extracted value. |
 | pdfUrl   string | For PDF forms, the URL to download the form’s PDF. |
 | weather   object | Weather forecast captured on the form. |
 | summaryKey   string | A code describing the weather conditions. For weather data from DarkSky (legacy), possible values are: `clear`, `rain`, `snow`, `sleet`, `wind`, `fog`, `cloudy`, `partlyCloudy`. For weather data from WeatherKit, values come from Apple’s WeatherCondition codes and include: `Clear`, `MostlyClear`, `PartlyCloudy`, `MostlyCloudy`, `Cloudy`, `Rain`, `HeavyRain`, `Drizzle`, `Snow`, `HeavySnow`, `Flurries`, `Sleet`, `FreezingRain`, `FreezingDrizzle`, `Hail`, `Thunderstorms`, `IsolatedThunderstorms`, `ScatteredThunderstorms`, `StrongStorms`, `Windy`, `Breezy`, `Foggy`, `Haze`, `Smoky`, `Blizzard`, `BlowingDust`, `BlowingSnow`, `TropicalStorm`, `Hurricane`, `SunShowers`, `Hot`, `Frigid`, `WintryMix`. Check the `provider` field to determine which value set to expect. Additional values may appear as Apple’s WeatherKit condition codes evolve. |

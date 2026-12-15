@@ -10,13 +10,19 @@ GET
 
 # projects/{projectId}/classification-systems
 
+This operation is deprecated and will be removed in a future version. We do not recommend using it in production applications.
+
 Retrieves high-level details of the classification systems for a project.
+
+Note that this endpoint is not applicable to projects that have migrated to the Classifications API. Calling it for such projects will return a `409 Conflict` error.
+
+See the [Takeoff API Migration Guide](https://aps.autodesk.com/en/docs/acc/v1/overview/migration-guides/takeoff-classification-migration/) for migration instructions and before-and-after examples.
 
 A classification system categorizes and organizes construction information in a hierarchical structure, and is used to label items in a takeoff project.
 
-For more information about the classification system, see the [Forma Configure Takeoff Settings](https://help.autodesk.com/view/TAKEOFF/ENU/?guid=Configure_Takeoff_Settings) help documentation.
+For more information about the classification system, see the [Forma Configure Takeoff Settings](https://help.autodesk.com/view/TAKEOFF/ENU/?guid=Takeoff_General_Settings) help documentation.
 
-To find the hierarchy of a specific classification system, call [GET classifications](http-takeoff-projects-project_id-classification-systems-system_id-classifications-GET.md).
+To find the hierarchy of a specific classification system, call [GET classifications](https://aps.autodesk.com/en/docs/acc/v1/reference/http/takeoff-projects-project_id-classification-systems-system_id-classifications-(Deprecated/)-GET/).
 
 To learn how this endpoint is used, see the [Takeoff Extract Inventory](../how-to-docs/takeoff-takeoff-extract-inventory.md) tutorial.
 
@@ -64,6 +70,7 @@ Note that this endpoint is not compatible with BIM 360 projects.
 | 401   Unauthorized | The provided bearer token is not valid. |
 | 403   Forbidden | The user or service represented by the bearer token does not have permission to perform this operation. |
 | 404   Not Found | The requested resource could not be found. |
+| 409   Conflict | Project has migrated to CW-CS Classifications, Legacy Classifications are disabled. |
 | 429   Too Many Requests | Rate limit exceeded; wait some time before retrying. The ‘Retry-After’ header might provide the amount of the time to wait. |
 | 500   Internal Server Error | An unknown error occurred on the server. |
 
@@ -81,7 +88,7 @@ Expand all
 | results   array: object | A list of classification systems for the project. |
 | id   string: UUID | The classification system ID. |
 | name   string | The classification system name. <br>Max length: 200 |
-| type   enum:string | The type of classification system. <br>Possible values: `CLASSIFICATION_SYSTEM_1`, `CLASSIFICATION_SYSTEM_2`.<br>See the [Help documentation](https://help.autodesk.com/view/TAKEOFF/ENU/?guid=Configure_Takeoff_Settings) for more details about the classification systems. |
+| type   enum:string | The type of classification system. <br>Possible values: `CLASSIFICATION_SYSTEM_1`, `CLASSIFICATION_SYSTEM_2`.<br>See the [Help documentation](https://help.autodesk.com/view/TAKEOFF/ENU/?guid=Takeoff_General_Settings) for more details about the classification systems. |
 
 ## [Example](#example)
 
@@ -100,9 +107,9 @@ curl -v 'https://developer.api.autodesk.com/construction/takeoff/v1/projects/:pr
 ```
 {
   "pagination": {
-    "limit": 100,
-    "nextUrl": "https://developer.api.autodesk.com/construction/takeoff/v1/resources?limit=100&offset=200",
-    "offset": 100
+    "limit": 2,
+    "nextUrl": "https://developer.api.autodesk.com/construction/takeoff/v1/resources?limit=2&offset=0",
+    "offset": 0
   },
   "results": [
     {

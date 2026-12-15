@@ -16,11 +16,11 @@ You can export any published sheets. For details about publishing sheets, see th
 
 To perform the export operation, a user must have at least export permission. For more information on permissions, see the [Sheets Permissions](https://help.autodesk.com/view/BUILD/ENU/?guid=Sheet_Permissions) help documentation.
 
-The POST export endpoint enables the export of PDFs with both standard and feature markups. The supported features currently include Issues and Photos. For additional details on feature markups, see the [Feature Markups](https://help.autodesk.com/view/BUILD/ENU/?guid=Feature_Markups) help documentation.
+The POST export endpoint enables the export of PDFs with both standard and feature markups. The supported features currently include Issues, Photos, and Assets. For additional details on feature markups, see the [Feature Markups](https://help.autodesk.com/view/BUILD/ENU/?guid=Feature_Markups) help documentation.
 
-This endpoint provides the flexibility to designate which types of markups you would like to export. This can be published, unpublished, or both, and is applicable to each markup type including standard, Issues, and Photos. For more information about published and unpublished markups, see the [Create and Style Markups](https://help.autodesk.com/view/BUILD/ENU/?guid=Create_Style_Markups) help documentation.
+This endpoint provides the flexibility to designate which types of markups you would like to export. This can be published, unpublished, or both, and is applicable to each markup type including standard, Issues, Photos, and Assets. For more information about published and unpublished markups, see the [Create and Style Markups](https://help.autodesk.com/view/BUILD/ENU/?guid=Create_Style_Markups) help documentation.
 
-This endpoint gives you the flexibility to decide which types of markups to export, be it published, unpublished, or both. This is applicable to each markup type including standard, Issues, and Photos. For more information about published and unpublished markups, see the [Create and Style Markups](https://help.autodesk.com/view/BUILD/ENU/?guid=Create_Style_Markups) help documentation.
+This endpoint gives you the flexibility to decide which types of markups to export, be it published, unpublished, or both. This is applicable to each markup type including standard, Issues, Photos, and Assets. For more information about published and unpublished markups, see the [Create and Style Markups](https://help.autodesk.com/view/BUILD/ENU/?guid=Create_Style_Markups) help documentation.
 
 In the case of standard markups, the endpoint also allows the inclusion of attached links to relevant Sheets, Files, RFIs, Forms, Submittals, and Assets. For more information about markup links, see the [Add References to Markups](https://help.autodesk.com/view/BUILD/ENU/?guid=Markups_References) help documentation.
 
@@ -44,7 +44,7 @@ Note that this endpoint is not compatible with BIM 360 projects.
 
 | Authorization*   string | Must be `Bearer <token>`, where `<token>` is a two-legged access token obtained via a [Client Credentials Grant flow](../../oauth/how-to-docs/get-2-legged-token.md), or a three-legged access token obtained via an [Authorization Code flow](../../oauth/how-to-docs/get-3-legged-token.md) or a [Secure Service Account (SSA) flow](../../ssa/tutorials-docs/getting-started-with-ssa-task3-generate-3-legged-access-token.md). <br>The SSA flow is designed for headless server-to-server operations. While it functions like a two-legged flow (no user interaction), it is classified as three-legged because it preserves user context. |
 | --- | --- |
-| x-user-id   string | The ID of the user on whose behalf the API request is made. This header is optional when using a 2-legged OAuth2, but required if using 2-legged OAuth2 with user impersonation. <br>When using 2-legged OAuth2 without user impersonation, your app has access to all users defined by the administrator in the SaaS integrations UI. However, when user impersonation is enabled, the API call is restricted to act only on behalf of the specified user. This header is not relevant for 3-legged OAuth2.<br>You can use either the user’s Forma ID (id), or their Autodesk ID (autodeskId). |
+| x-user-id   string | The ID of a user on whose behalf your API request is acting. Required for 2-legged OAuth2 with user impersonation. <br>The app has access to all users specified by the administrator in the SaaS integrations UI. When you provide this header, the API call is limited to acting on behalf of the specified user.<br>You can use either the user’s Forma ID (id) or their Autodesk ID (autodeskId). |
 | Content-Type*   string | Must be `application/json` |
 
 * Required
@@ -75,6 +75,8 @@ Expand all
 | photoMarkups   object | The list of types of photo markups to export. |
 | includePublishedMarkups   boolean | `true`: published photo markups will be included in the exported sheets. <br>`false`: (default) published photo markups will not be included in the exported sheets. |
 | includeUnpublishedMarkups   boolean | `true`: include photo markups in the exported sheets that are visible only to their creators or assignees. <br>`false`: (default) export sheets without including unpublished photo markups. |
+| assetMarkups   object | The options for Assets markups to export. |
+| includeMarkups   boolean | `true`: include all Assets markups in the exported sheets. <br>`false`: (Default) export sheets without including any Assets markups. |
 | sheets   array: string | The list of sheet UUIDs that you want to include in the export. A maximum of 1000 sheets can be included. |
 
 ### Response
@@ -123,6 +125,9 @@ curl -v 'https://developer.api.autodesk.com/construction/sheets/v1/projects/9ba6
           "photoMarkups": {
             "includePublishedMarkups": false,
             "includeUnpublishedMarkups": false
+          },
+          "assetMarkups": {
+            "includeMarkups": false
           }
         },
         "sheets": [

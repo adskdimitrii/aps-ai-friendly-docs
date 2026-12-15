@@ -37,7 +37,7 @@ Deletes a budget.
 
 | containerId   string: UUID | The ID of the project (the container ID is the same as the project ID). To obtain the project ID, see [GET projects](http-admin-accounts-accountidprojects-GET.md). |
 | --- | --- |
-| budgetId   array: string: uuid | The budget ID. |
+| budgetId   array: string: uuid | One or more budget identifiers, separated by commas. For example, `id1,id2,id3`. |
 
 ### Request
 

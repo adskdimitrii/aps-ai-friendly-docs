@@ -18,7 +18,7 @@ Returns a list of projects for a specified user within a Forma or BIM 360 accoun
 
 | Method and URI | GET https://developer.api.autodesk.com/construction/admin/v1/accounts/:accountId/users/:userId/projects |
 | --- | --- |
-| Authentication Context | User context optional |
+| Authentication Context | Application or user-delegated (accepts both two-legged and three-legged access tokens) |
 | Required OAuth Scopes | `account:read` |
 | Data Format | JSON |
 
@@ -47,12 +47,13 @@ Returns a list of projects for a specified user within a Forma or BIM 360 accoun
 
 | filter[id]   array: string: uuid | A list of project IDs to filter by. |
 | --- | --- |
-| fields   array: string | A comma-separated list of user project fields to include in the response. If not specified, all available fields are included by default. <br>Possible values: `accessLevels`, `accountId`, `addressLine1`, `addressLine2`, `city`, `constructionType`, `country`, `createdAt`, `classification`, `deliveryMethod`, `endDate`, `imageUrl`, `jobNumber`, `latitude`, `longitude`, `name`, `platform`, `postalCode`, `projectValue`, `sheetCount`, `startDate`, `stateOrProvince`, `status`, `thumbnailImageUrl`, `timezone`, `type`, `updatedAt`, `contractType` and `currentPhase`. |
+| fields   array: string | A comma-separated list of user project fields to include in the response. If not specified, all available fields are included by default. <br>Possible values: `accessLevels`, `accountId`, `addressLine1`, `addressLine2`, `city`, `constructionType`, `country`, `createdAt`, `classification`, `clientCompanyId`, `deliveryMethod`, `description`, `endDate`, `erpId`, `erpIntegration`, `imageUrl`, `jobNumber`, `latitude`, `longitude`, `name`, `personalProjectDetails`, `platform`, `postalCode`, `projectValue`, `sheetCount`, `startDate`, `stateOrProvince`, `status`, `thumbnailImageUrl`, `timezone`, `type`, `updatedAt`, `contractType` and `currentPhase`. |
 | filter[classification]   array: string | Filters projects by classification. Possible values: <br>`production` – Standard production projects. `template` – Project templates that can be cloned to create production projects. `component` – Placeholder projects that contain standardized components (e.g., forms) for use across projects. Only one component project is permitted per hub. Known as a library in the Forma unified products UI. `sample` – The single sample project automatically created upon Forma trial setup. Only one sample project is permitted per hub.<br>Max length: 255 |
+| filter[designation]   array: string | Filters projects by designation. Possible values: `standard` (non-personal projects, default) and `personal` (personal projects). |
 | filter[name]   string | Filters projects by name. Supports partial matches when used with `filterTextMatch`. For example `filter[name]=ABCco&filterTextMatch=startsWith` returns projects whose names start with “ABCco”. <br>Max length: 255 |
 | filter[platform]   array: string | Filters by platform. Possible values: `acc` (Forma) and `bim360` (BIM 360). <br>Max length: 255 |
 | filter[status]   array: string | Filters projects by status. Possible values: `active`, `pending`, `archived`, `suspended`. |
-| filter[type]   array: string | Filters by project type. To exclude a type, prefix it with `-` (e.g., `-Bridge` excludes bridge projects). <br>Possible values: `Airport`, `Assisted Living / Nursing Home`, `Bridge`, `Canal / Waterway`, `Convention Center`, `Court House`, `Data Center`, `Dams / Flood Control / Reservoirs`, `Demonstration Project`, `Dormitory`, `Education Facility`, `Government Building`, `Harbor / River Development`, `Hospital`, `Hotel / Motel`, `Library`, `Manufacturing / Factory`, `Medical Laboratory`, `Medical Office`, `Military Facility`, `Mining Facility`, `Multi-Family Housing`, `Museum`, `Oil & Gas`,``Plant``, `Office`, `OutPatient Surgery Center`, `Parking Structure / Garage`, `Performing Arts`, `Power Plant`, `Prison / Correctional Facility`, `Rail`, `Recreation Building`, `Religious Building`, `Research Facility / Laboratory`, `Restaurant`, `Retail`, `Seaport`, `Single-Family Housing`, `Solar Farm`, `Stadium/Arena`, `Streets / Roads / Highways`, `Template Project`, `Theme Park`, `Training Project`, `Transportation Building`, `Tunnel`, `Utilities`, `Warehouse (non-manufacturing)`, `Waste Water / Sewers`, `Water Supply`, `Wind Farm`. |
+| filter[type]   array: string | Filters by project type. To exclude a type, prefix it with `-` (e.g., `-Bridge` excludes bridge projects). <br>Possible values: `Airport`, `Assisted Living / Nursing Home`, `Bridge`, `Canal / Waterway`, `Convention Center`, `Court House`, `Data Center`, `Dams / Flood Control / Reservoirs`, `Demonstration Project`, `Dormitory`, `Education Facility`, `Government Building`, `Harbor / River Development`, `Hospital`, `Hotel / Motel`, `Library`, `Manufacturing / Factory`, `Medical Laboratory`, `Medical Office`, `Military Facility`, `Mining Facility`, `Multi-Family Housing`, `Museum`, `Oil & Gas`,``Plant``, `Office`, `OutPatient Surgery Center`, `Parking Structure / Garage`, `Performing Arts`, `Personal`, `Power Plant`, `Prison / Correctional Facility`, `Rail`, `Recreation Building`, `Religious Building`, `Research Facility / Laboratory`, `Restaurant`, `Retail`, `Seaport`, `Single-Family Housing`, `Solar Farm`, `Stadium/Arena`, `Streets / Roads / Highways`, `Template Project`, `Theme Park`, `Training Project`, `Transportation Building`, `Tunnel`, `Utilities`, `Warehouse (non-manufacturing)`, `Waste Water / Sewers`, `Water Supply`, `Wind Farm`.<br>Personal projects are returned only when `filter[designation]` includes `personal`, so `filter[type]=Personal` on its own returns no projects. |
 | filter[jobNumber]   string | Filters by a user-defined project identifier. Supports partial matches when used with `filterTextMatch`. For example, `filter[jobNumber]=HP-0002&filterTextMatch=equals` returns projects where the job number is exactly “HP-0002”. <br>Max length: 255 |
 | filter[updatedAt]   string | Filters projects updated within a specific date range in ISO 8601 format. For example: <br>Date range: `2023-03-02T00:00:00.000Z..2023-03-03T23:59:59 .999Z` Specific start date: `2023-03-02T00:00:00.000Z..` Specific end date: `..2023-03-02T23:59:59.999Z`<br>For more details, see [JSON API Filtering](https://jsonapi.org/format/#fetching-filtering).<br>Max length: 100 |
 | filter[accessLevels]   array: string | Filters projects by user access level. Possible values: `projectAdmin`, `projectMember`. <br>Max length: 255 |
@@ -100,7 +101,7 @@ Expand all
 | projectValue   object | Contains details about the estimated cost of the project, including the amount (`value`) and the currency (`currency`). |
 | value   number | The estimated cost of the project, based on the `currency` specified in the currency field. Default: `0`. |
 | currency   enum:string | The currency of the project value. Default: `USD`. Possible values: `AED`, `AFN`, `ALL`, `AMD`, `ANG`, `AOA`, `ARS`, `AUD`, `AWG`, `AZN`, `BAM`, `BBD`, `BDT`, `BGN`, `BHD`, `BIF`, `BMD`, `BND`, `BOB`, `BOV`, `BRL`, `BSD`, `BTN`, `BWP`, `BYN`, `BYR`, `BZD`, `CAD`, `CDF`, `CHE`, `CHF`, `CHW`, `CLF`, `CLP`, `CNY`, `COP`, `COU`, `CRC`, `CUC`, `CUP`, `CVE`, `CZK`, `DJF`, `DKK`, `DOP`, `DZD`, `EEK`, `EGP`, `ERN`, `ETB`, `EUR`, `FJD`, `FKP`, `GBP`, `GEL`, `GHS`, `GIP`, `GMD`, `GNF`, `GTQ`, `GYD`, `HKD`, `HNL`, `HRK`, `HTG`, `HUF`, `IDR`, `ILS`, `INR`, `IQD`, `IRR`, `ISK`, `JMD`, `JOD`, `JPY`, `KES`, `KGS`, `KHR`, `KMF`, `KPW`, `KRW`, `KWD`, `KYD`, `KZT`, `LAK`, `LBP`, `LKR`, `LRD`, `LSL`, `LTL`, `LVL`, `LYD`, `MAD`, `MDL`, `MGA`, `MKD`, `MMK`, `MNT`, `MOP`, `MRU`, `MUR`, `MVR`, `MWK`, `MXN`, `MXV`, `MYR`, `MZN`, `NAD`, `NGN`, `NIO`, `NOK`, `NPR`, `NZD`, `OMR`, `PAB`, `PEN`, `PGK`, `PHP`, `PKR`, `PLN`, `PYG`, `QAR`, `RON`, `RSD`, `RUB`, `RWF`, `SAR`, `SBD`, `SCR`, `SDG`, `SEK`, `SGD`, `SHP`, `SLE`, `SLL`, `SOS`, `SRD`, `SSP`, `STN`, `SVC`, `SYP`, `SZL`, `THB`, `TJS`, `TMT`, `TND`, `TOP`, `TRL`, `TRY`, `TTD`, `TWD`, `TZS`, `UAH`, `UGX`, `USD`, `USN`, `UYI`, `UYU`, `UYW`, `UZS`, `VED`, `VES`, `VND`, `VUV`, `WST`, `XAF`, `XAG`, `XAU`, `XBA`, `XBB`, `XBC`, `XBD`, `XCD`, `XDR`, `XOF`, `XPD`, `XPF`, `XPT`, `XSU`, `XTS`, `XUA`, `XXX`, `YER`, `ZAR`, `ZMW`, `ZWL` |
-| status   enum:string | The status of the project. <br>Possible values: `active`, `pending`, `archived` and `suspended`. |
+| status   enum:string | The status of the project. <br>Possible values: `active`, `pending`, `archived`, `suspended` and `pendingDelete`. `pendingDelete` projects are returned only when requested through `filter[status]`. |
 | jobNumber   string | A user-defined identifier for the project. This value is assigned when the project is created and can be used to filter projects. It supports partial matches when used with `filterTextMatch`. <br>Max length: 100 |
 | addressLine1   null,string | The first line of the project’s address. <br>Max length: 255 |
 | addressLine2   null,string | Additional address details for the project location. <br>Max length: 255 |
@@ -122,9 +123,15 @@ Expand all
 | accountId   string: UUID | The hub ID associated with the project. |
 | sheetCount   null,integer | The total number of sheets associated with the project. <br>Note that this field is relevant only in responses. It is ignored in requests. |
 | platform   enum:string | The APS platform where the project is stored. Possible values: `acc`, `bim360`. <br>Note that this field is relevant only in responses. It is ignored in requests. |
+| clientCompanyId   null,string | The ID of the client company that the project is associated with. `null` if no client company is set. |
+| description   null,string | A description of the project. <br>Max length: 1000 |
+| erpId   null,string | The ID of the project in the ERP system. `null` if the project is not linked to one. <br>Max length: 60 |
+| erpIntegration   null,boolean | Whether ERP integration is enabled for the project. |
 | accessLevels   object | Information about the user’s access roles in the project. |
 | projectAdmin   boolean | Indicates whether the user is a project administrator for the project. Possible values: <br>`true`: The user is a project administrator.`false`: The user is not a project administrator. |
 | projectMember   boolean | Indicates whether the user is a project member but not a project administrator. Possible values: <br>`true`: The user is a project member but not an administrator.`false`: The user is not a project member. |
+| personalProjectDetails   object | Details about the personal project designation. Present only on personal projects; the property is absent on standard projects. |
+| assigneeUserId   string | The Oxygen user ID of the user this personal project is assigned to. |
 
 ## [Example](#example)
 
@@ -133,7 +140,7 @@ A list of requested user projects.
 ### Request
 
 ```
-curl -v 'https://developer.api.autodesk.com/construction/admin/v1/accounts/d73fc742-4538-401c-8d0f-853b49b750b2/users/6cc15635-2fbd-4f73-afbe-abd833408a1d/projects?filter[id]=39712a51-bd64-446a-9c72-48c4e43d0a0d,d1163421-e7eb-4862-ac15-b33777ba42de&fields=name,platform&filter[classification]=production,sample&filter[name]=Sample Project&filter[platform]=acc,bim360&filter[status]=active,pending&filter[type]=Convention Center,-Bridge&filter[jobNumber]=HP-0002&filter[updatedAt]=2019-06-01T00:00:00.000Z..&filter[accessLevels]=projectAdmin&filterTextMatch=contains&sort=name desc&limit=20' \
+curl -v 'https://developer.api.autodesk.com/construction/admin/v1/accounts/d73fc742-4538-401c-8d0f-853b49b750b2/users/6cc15635-2fbd-4f73-afbe-abd833408a1d/projects?filter[id]=39712a51-bd64-446a-9c72-48c4e43d0a0d,d1163421-e7eb-4862-ac15-b33777ba42de&fields=name,platform&filter[classification]=production,sample&filter[designation]=standard&filter[name]=Sample Project&filter[platform]=acc,bim360&filter[status]=active,pending&filter[type]=Convention Center,-Bridge&filter[jobNumber]=HP-0002&filter[updatedAt]=2019-06-01T00:00:00.000Z..&filter[accessLevels]=projectAdmin&filterTextMatch=contains&sort=name desc&limit=20' \
   -H 'Authorization: Bearer AuIPTf4KYLTYGVnOHQ0cuolwCW2a'
 
 ```
@@ -183,9 +190,16 @@ curl -v 'https://developer.api.autodesk.com/construction/admin/v1/accounts/d73fc
       "accountId": "d73fc742-4538-401c-8d0f-853b49b750b2",
       "sheetCount": 512,
       "platform": "acc",
+      "clientCompanyId": "2f1b1c7e-3b6a-4a4f-9d52-7c1d6a0e8b11",
+      "description": "Three-story office building with underground parking.",
+      "erpId": "ERP-12345",
+      "erpIntegration": true,
       "accessLevels": {
         "projectAdmin": true,
         "projectMember": true
+      },
+      "personalProjectDetails": {
+        "assigneeUserId": "BVTJZEKHKAGQTGUJ"
       }
     }
   ]

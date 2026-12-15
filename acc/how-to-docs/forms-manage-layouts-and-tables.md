@@ -83,7 +83,7 @@ Note the template ID (`2f634a22-779d-4930-9f08-8391a41fea05`) and layout ID (`7e
 
 ### Get Layout Structure
 
-Now retrieve the layout structure by calling [GET layouts/:layoutId](https://aps.autodesk.com/en/docs/acc/v1/reference/http/forms-layouts-layoutId-(Beta/)-GET). This returns the layout metadata and a list of sections. To get detailed information about fields and tables within each section, you’ll need to call GET sections (shown in the next step).
+Now retrieve the layout structure by calling [GET layouts/:layoutId](../http-docs/http-forms-layouts-layoutId-GET.md). This returns the layout metadata and a list of sections. To get detailed information about fields and tables within each section, you’ll need to call GET sections (shown in the next step).
 
 #### Request
 
@@ -153,7 +153,7 @@ Note the section UIDs as you’ll need them in the next step to retrieve detaile
 
 ### Get Section Details
 
-To get the fields and tables within a section, call [GET sections/:sectionId](https://aps.autodesk.com/en/docs/acc/v1/reference/http/forms-sections-sectionId-(Beta/)-GET) for each section. Let’s retrieve the “Equipment Inspection” section which contains a custom table.
+To get the fields and tables within a section, call [GET sections/:sectionId](../http-docs/http-forms-sections-sectionId-GET.md) for each section. Let’s retrieve the “Equipment Inspection” section which contains a custom table.
 
 #### Request
 
@@ -258,7 +258,7 @@ The `section` object contains basic information about the section (uid, label, d
 The `sectionItems` array contains the fields and tables within the section. Items can be:
 
 - **Fields** (`type: "field"`): Regular form fields with a `valueName` indicating the value type (textVal, numberVal, choiceVal, toggleVal, dateVal, svgVal, arrayVal)
-- **Tables** (`type: "table"`): Tabular data with a `schema` identifier (UUID format)
+- **Tables** (`type: "table"`): Tabular data with a `schema` identifier (UUID format). Use this table schema UUID as the `fieldId` when calling [GET table values](../http-docs/http-forms-get-table-values-GET.md).
 
 **Table Columns**
 
@@ -330,7 +330,7 @@ For this example, assume your form has a “General Information” section with 
 - Temperature field (uid: `b295bd2a-02c6-361f-54e4-67d74c72g063`)
 - Safety Check Complete field (uid: `c3a6ce3b-13d7-472g-65f5-78e85d83h174`)
 
-Call [PUT v2 values:batch-update](https://aps.autodesk.com/en/docs/acc/v1/reference/http/forms-valuesbatch-update-(New--Beta/)-PUT) with the form ID (`932da979-e537-4530-b8aa-18607ac6db37`).
+Call [PUT v2 values:batch-update](../http-docs/http-forms-valuesbatch-update-v2-PUT.md) with the form ID (`932da979-e537-4530-b8aa-18607ac6db37`).
 
 ### Request
 
@@ -892,14 +892,14 @@ Show More
 
 ## [Step 7: Retrieve Table Values](#step-7-retrieve-table-values)
 
-You can retrieve values from a specific table using [GET table values](../http-docs/http-forms-get-table-values-GET.md). Use the table’s UID from the section details you retrieved in Step 1 (GET sections).
+You can retrieve values from a specific table using [GET table values](../http-docs/http-forms-get-table-values-GET.md). Use the table schema UUID from the section details you retrieved in Step 1 (GET sections).
 
-For the custom equipment inspection table, use the table UID `d4b7df4c-24e8-583h-76g6-89f96e94i285`.
+For the custom equipment inspection table, use the table schema UUID `ec7b2dea-9383-49d4-b22d-52e04659e28b`.
 
 ### Request
 
 ```
-curl "https://developer.api.autodesk.com/construction/forms/v1/projects/9ba6681e-1952-4d54-aac4-9de6d9858dd4/forms/932da979-e537-4530-b8aa-18607ac6db37/table/d4b7df4c-24e8-583h-76g6-89f96e94i285/values?limit=10&offset=0" -X GET \
+curl "https://developer.api.autodesk.com/construction/forms/v1/projects/9ba6681e-1952-4d54-aac4-9de6d9858dd4/forms/932da979-e537-4530-b8aa-18607ac6db37/table/ec7b2dea-9383-49d4-b22d-52e04659e28b/values?limit=10&offset=0" -X GET \
   -H "Authorization: Bearer nFRJxzCD8OOUr7hzBwbr06D76zAT" \
   -H "Content-Type: application/json"
 
@@ -913,6 +913,7 @@ curl "https://developer.api.autodesk.com/construction/forms/v1/projects/9ba6681e
     {
       "id": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
       "schema": "ec7b2dea-9383-49d4-b22d-52e04659e28b",
+      "fieldId": "ec7b2dea-9383-49d4-b22d-52e04659e28b",
       "rank": 0,
       "deleted": false,
       "columns": [
@@ -947,6 +948,7 @@ curl "https://developer.api.autodesk.com/construction/forms/v1/projects/9ba6681e
     {
       "id": "2b3c4d5e-6f7a-8b9c-0d1e-2f3a4b5c6d7e",
       "schema": "ec7b2dea-9383-49d4-b22d-52e04659e28b",
+      "fieldId": "ec7b2dea-9383-49d4-b22d-52e04659e28b",
       "rank": 1,
       "deleted": false,
       "columns": [
@@ -1001,7 +1003,7 @@ This endpoint is useful for:
 
 To delete rows from tables, use the v2 batch delete endpoint. You can delete rows from both native and custom tables.
 
-Call [POST v2 values:batch-delete](https://aps.autodesk.com/en/docs/acc/v1/reference/http/forms-valuesbatch-delete-(Beta/)-POST) with the row IDs and schema identifiers.
+Call [POST v2 values:batch-delete](../http-docs/http-forms-valuesbatch-delete-POST.md) with the row IDs and schema identifiers.
 
 ### Request
 

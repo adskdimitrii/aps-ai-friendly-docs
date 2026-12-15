@@ -33,7 +33,7 @@ Returns a token representing the uploaded screenshot.
 | Authorization*   string | Must be `Bearer <token>`, where `<token>` is obtained via a [three-legged](../../oauth/how-to-docs/get-3-legged-token.md) OAuth flow. |
 | --- | --- |
 | Content-Type*   string | Must be `image/png` |
-| x-ads-region   enum: string | The region to which your request should be routed. If not set, the request is routed automatically but may incur a small latency increase. <br>Possible values: `US`, `EMEA`. For the full list of supported regions, see the [Regions](https://aps.autodesk.com/en/docs/acc/v1/overview/acc-regions/) page. |
+| region   string | The region to which your request should be routed. If not set, the request is routed automatically but may incur a small latency increase. <br>For the full list of supported regions, see the [Regions](https://aps.autodesk.com/en/docs/acc/v1/overview/acc-regions/) page.<br>The API continues to support `x-ads-region` for backward compatibility. |
 
 * Required
 
@@ -65,7 +65,7 @@ Returns a token representing the uploaded screenshot.
 | 403   Forbidden | The user or service represented by the bearer token does not have permission to perform this operation. |
 | 404   Not Found | The requested resource could not be found. |
 | 415   Unsupported Media Type | The `Content-Type` header must be `image/png`. |
-| 429   Too Many Requests | Rate limit exceeded; wait some time before retrying. The `Retry-After` header might provide the amount of the time to wait. |
+| 429   Too Many Requests | Rate limit exceeded. Wait some time before retrying. The `Retry-After` header might provide the amount of the time to wait. |
 | 500   Internal Server Error | An unknown error occurred on the server. |
 
 ### Response
@@ -74,7 +74,7 @@ Returns a token representing the uploaded screenshot.
 
 | id   string: UUID | The temporary ID of the new screenshot. |
 | --- | --- |
-| size   int | The size of the screenshot in bytes. |
+| size   int64 | The size of the screenshot in bytes. |
 
 ### Response
 

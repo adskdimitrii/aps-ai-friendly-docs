@@ -37,7 +37,7 @@ Retrieves the contract specified by contract ID.
 
 | containerId   string: UUID | The ID of the project (the container ID is the same as the project ID). To obtain the project ID, see [GET projects](http-admin-accounts-accountidprojects-GET.md). |
 | --- | --- |
-| contractId   string: UUID | The contract ID. |
+| contractId   string: UUID | The unique identifier of the contract (main contract or supplier contract) to access or modify. |
 
 ### Request
 
@@ -94,10 +94,14 @@ Expand all
 | retentionCap   number,null | The maximum percentage of the total contract amount which can be used as the retention amount. |
 | status   string,null | The status of this contract. Possible values: `draft`, `pending`, `submitted`, `revise`, `sent`, `signed`, `executed`, `closed`, `inReview` |
 | subStatus   string,null | The subStatus is used when the contract is in an `executed` state and may have additional statuses under it. For example, if a contract is “executed” but requires the supplier to provide additional information, the status will be executed and the subStatus will be pending. In other cases, subStatus is always `null`. Possible values: `null`, `pending`, `submitted`, `revise`. Default value: `null`. |
+| bridgeInfo   object,null | Not relevant |
 | currency   string | The code of the currency specified for the contract if it’s awarded in a foreign currency. |
 | exchangeRate   number,string,null | The final exchange rate for the specified `currency`, applied as a multiplier of the contract’s base currency. For example, 1 base currency = 0.7455 foreign currency. |
 | forecastExchangeRate   number,string,null | The forecast exchange rate. Default value: `null`. |
 | forecastExchangeRateUpdatedAt   datetime: ISO 8601 | The last time that the forecast exchange rate was updated, in ISO 8601 format. |
+| downstreamPaymentSystem   string,null | Not relevant |
+| migrationStatus   enum:string | Not relevant |
+| migrationUpdatedAt   string,null | Not relevant |
 | awardedAt   string,null | The date and time of the contract award, in ISO 8601 format. |
 | statusChangedAt   datetime: ISO 8601 | The date and time of the last status change, in ISO 8601 format. |
 | sentAt   string,null | The date and time of contract transmission to the supplier, in ISO 8601 format. |
@@ -111,30 +115,33 @@ Expand all
 | executedAt   string,null | The date and time of contract execution, in ISO 8601 format. |
 | internalId   string,null | Not relevant |
 | internalSystem   string,null | Not relevant |
+| showChangesAs   string,null | Not relevant |
 | changedBy   string | The user who made the last change to the contract. This is the ID of a user managed by BIM 360 Admin. |
 | creatorId   string | The user who created the contract. This is the ID of a user managed by BIM 360 Admin. |
-| awarded   number | Amount of the original Contract |
+| awarded   number | Raw original commitment amount (SOV sum, pre-tax). For the tax-inclusive Orig. Commitment column value, see origCommitment. |
 | originalBudget   number | The total amount of original amount of budgets associated to this Contract. |
 | internalAdjustment   number | The total amount of internal transfers of budgets associated to this Contract. |
-| approvedOwnerChanges   number | The total amount of the changes approved by the owner. |
-| pendingOwnerChanges   number | The total amount of the changes pending approval by the owner. |
-| approvedChangeOrders   number | The total amount of the changes committed to the supplier. |
-| approvedInScopeChangeOrders   number | The total amount of in-scope changes committed to the supplier. |
-| pendingChangeOrders   number | The total amount of the changes not committed to the supplier. |
-| reserves   number | The total amount of the changes under estimating. |
-| actualCost   number | The total amount of actual cost of the contract. |
-| uncommitted   number | The amount that has been approved by owner but not committed to the supplier. This is calculated as `approvedOwnerChanges` - (`approvedChangeOrders` - `approvedInScopeChangeOrders`). |
-| revised   number | The total amount of the approved budget from the owner, equals to `originalAmount` + `internalAdjustment` + `approvedOwnerChanges`. |
-| projectedCost   number | The total amount of the project cost. For a budget, it is equal to `originalCommitment` + `approvedChangeOrders` + `pendingChangeOrders` + `reserves`. For a contract , it is equal to `awarded` + `approvedChangeOrders` + `pendingChangeOrders` + `reserves`. |
-| projectedBudget   number | The total amount of the project budget including pending changes, equals to `revised` + `pendingOwnerChanges`. |
-| forecastFinalCost   number | The total amount of the project cost including forecast adjustments, equals to `projectedCost` + `adjustmentsTotal`. |
-| forecastVariance   number | The total amount of the forecast variance, equals to `projectedBudget` - `forecastFinalCost`. |
-| forecastCostComplete   number | The total amount of the forecast cost to complete, equals to `forecastFinalCost` - `actualCost`. |
-| varianceTotal   number | The total amount of the variance of a budget, equals to `projectedBudget` - `projectedCost`. |
+| approvedOwnerChanges   number | The total amount of the changes approved by the owner. User customizable. |
+| pendingOwnerChanges   number | The total amount of the changes pending approval by the owner. User customizable. |
+| approvedChangeOrders   number | The total amount of the changes committed to the supplier. User customizable. |
+| approvedInScopeChangeOrders   number | The total amount of in-scope changes committed to the supplier. User customizable. |
+| pendingChangeOrders   number | The total amount of the changes not committed to the supplier. User customizable. |
+| reserves   number | The total amount of the changes under estimating. User customizable. |
+| actualCost   number | The total amount of actual cost of the contract. User customizable. |
+| uncommitted   number | The amount approved by the owner that has not yet been committed to the supplier. Calculated as `approvedOwnerChanges` - (`approvedChangeOrders` - `approvedInScopeChangeOrders`). User customizable. |
+| revised   number | The owner’s total approved budget, calculated as `originalAmount` + `internalAdjustment` + `approvedOwnerChanges`. User customizable. |
+| projectedCost   number | The total project cost including commitments or awards, approved and pending change orders, and reserves. For budgets, calculated as `originalCommitment` + `approvedChangeOrders` + `pendingChangeOrders` + `reserves`. For contracts, calculated as `awarded` + `approvedChangeOrders` + `pendingChangeOrders` + `reserves`. User customizable. |
+| projectedBudget   number | The total project budget including pending changes and internal transfers, calculated as `revised` + pending internal budget transfers + `pendingOwnerChanges`. User customizable. |
+| forecastFinalCost   number | The total project cost with forecast adjustments applied, calculated as `projectedCost` + `adjustmentsTotal`. User customizable. |
+| forecastVariance   number | The variance between projected budget and forecast final cost, calculated as `projectedBudget` - `forecastFinalCost`. User customizable. |
+| forecastCostComplete   number | The estimated cost remaining to complete the project, calculated as `forecastFinalCost` - `actualCost`. User customizable. |
+| varianceTotal   number | The variance between projected budget and projected cost, calculated as `projectedBudget` - `projectedCost`. User customizable. |
 | documentGeneratedAt   datetime: ISO 8601 | The date and time when the contract document was generated, in ISO 8601 format. |
 | scopeOfWork   string | Scope of work agreed upon and signed by all parties of the contract. This is a Tiptap formatted rich text (<https://tiptap.dev/introduction/>). |
 | note   string | A note related to the contract. This is a Tiptap formatted rich text (<https://tiptap.dev/introduction/>) |
 | compounded   object | The calculated values based on the contract’s customized columns. |
+| customBaseValues   object | Not relevant |
+| *   number,null | Not relevant |
 | paymentDue   int | Not relevant |
 | paymentDueType   string,null | Not relevant |
 | budgetIds   array: string | Not relevant |
@@ -227,12 +234,16 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
   "completedWorkRetentionPercent": "50",
   "materialsRetentionPercent": "50",
   "retentionCap": "50",
-  "status": "open",
-  "subStatus": "open",
+  "status": "executed",
+  "subStatus": "pending",
+  "bridgeInfo": "",
   "currency": "USD",
   "exchangeRate": "1000.0000",
   "forecastExchangeRate": "1000.0000",
   "forecastExchangeRateUpdatedAt": "2019-09-06T01:24:22.678Z",
+  "downstreamPaymentSystem": "GCPay",
+  "migrationStatus": "not_migrated",
+  "migrationUpdatedAt": "2019-09-04T01:45:24.582Z",
   "awardedAt": "2019-09-04T01:45:24.582Z",
   "statusChangedAt": "2019-09-04T01:45:24.582Z",
   "sentAt": "2019-09-04T01:45:24.582Z",
@@ -246,6 +257,7 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
   "executedAt": "2019-09-04T01:45:24.582Z",
   "internalId": "123",
   "internalSystem": "GCPay",
+  "showChangesAs": "column",
   "changedBy": "CED9LVTLHNXV",
   "creatorId": "CED9LVTLHNXV",
   "awarded": 1000,
@@ -270,6 +282,10 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
   "scopeOfWork": "",
   "note": "",
   "compounded": {},
+  "customBaseValues": {
+    "submittedOwnerChangesOos": 16,
+    "contingencyChanges": null
+  },
   "paymentDue": 10,
   "paymentDueType": "afterStart",
   "budgetIds": [

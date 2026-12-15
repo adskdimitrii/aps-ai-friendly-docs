@@ -38,27 +38,28 @@ Note that requests for change order (RCO) may be referred to as “change order 
 
 | containerId   string: UUID | The ID of the project (the container ID is the same as the project ID). To obtain the project ID, see [GET projects](http-admin-accounts-accountidprojects-GET.md). |
 | --- | --- |
-| changeOrder   enum:string | The change order type. Possible values: `pco`, `rfq`, `rco`, `oco`, `sco`. |
+| changeOrder   enum:string | The type of change order. Possible values are `pco` (Potential Change Order), `rfq` (Request for Quote), `rco` (Request for Change Order), `oco` (Owner Change Order), and `sco` (Subcontractor Change Order). |
 
 ### Request
 
 ## [Query String Parameters](#query-string-parameters)
 
-| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
-| --- | --- |
 | limit   int | The maximum number of records returned per page. Default: `100`. A page may contain fewer records than the limit if there are fewer matching items or if it is the last page of results. |
-| sort   string | Defines the sort order for the results. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name desc` sorts the results by name in descending order. |
+| --- | --- |
+| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
+| sort   string | A field to sort results by. Only fields stored at the change order database level are supported. Possible values: `name`, `number`, `createdAt`, `updatedAt`, `statusChangedAt`. Multiple comma separated attributes are supported. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name desc`. |
 | filter[id]   array: string: uuid | Returns only the items that are identified by the provided list of item IDs. Separate multiple IDs with commas. For example, `filter[id]=id1,id2`. |
 | filter[number]   array: string | Returns only the items that are identified by the provided list of auto-generated sequence numbers. Separate multiple numbers with commas; for example, `filter[number]=0001,0002`. |
 | filter[sourceId]   string: UUID | Returns only change orders that were generated from the PCO with the provided ID, in UUID format. |
-| filter[contractId]   array: string: uuid | Returns only items associated with the contracts identified on this list of IDs. Separate multiple IDs with commas; for example:`filter[contractId]=id1,id2`. <br>You can also provide a value of `blank` to return items that are not linked to any contract; for example:`filter[contractId]=blank`. |
+| filter[contractId]   array: string: uuid | Filters results to only include items associated with the specified contract IDs. Separate multiple IDs with commas. For example, `filter[contractId]=id1,id2`. <br>Use `filter[contractId]=blank` to return items not linked to any contract. |
 | filter[mainContractId]   array: string: uuid | The Main Contract ID. Separate multiple IDs with commas. For example, `filter[mainContractId]=id1,id2`, or filter these items that are not linked to any main contract `filter[mainContractId]=blank`. |
 | include   array: string | Include nested resources in the response. For example, `include=costItems` will return the related cost items with the change order. `include=attributes` will return custom attributes which represents the “properties” in the response. Possible values: `costItems`, `costItems[changeOrders]`, `attributes`, `comments`. |
 | filter[budgetStatus]   array: string | Returns only the items that are linked to budgets that have the specified status codes. Separate multiple codes with commas. For example, `filter[budgetStatus]=draft,open`. Possible values `draft`, `open`, `submitted`, `accepted`, `approved`, `executed`, `rejected`. For more information about cost item budget statuses, see [Cost Item Statuses](https://help.autodesk.com/view/BUILD/ENU/?guid=Cost_Change_Order_Statuses#cost-item-statuses). |
 | filter[costStatus]   array: string | Returns only the items that have the specified status codes. Separate multiple codes with commas. For example, `filter[budgetStatus]=draft,open`. Possible values `draft`, `open`, `pricing`, `proposed`, `accepted`, `approved`, `executed`, `rejected`. For more information about cost item cost statuses, see [Cost Item Statuses](https://help.autodesk.com/view/BUILD/ENU/?guid=Cost_Change_Order_Statuses#cost-item-statuses). |
 | filter[lastModifiedSince]   string | Returns only items that were modified since the specified date and time, in ISO 8601 format. For example, `filter[lastModifiedSince]=2020-03-01T13:00:00Z`. |
-| filter[externalSystem]   string | The name of the external ERP system. Use this name to identify or search within the integrated system. For example, `filter[externalSystem]=Sage300`. <br>Max length: 255 |
-| filter[externalId]   array: string | The ID of the item in the external ERP system. Use this ID to track or look up data in an integrated ERP system. For example, `filter[externalId]=id1,id2`. |
+| filter[externalSystem]   string | Filters results to only include items from the specified external ERP system. Use this to identify or search for items synchronized from a particular integrated system. For example, `filter[externalSystem]=Sage300`. <br>Max length: 255 |
+| filter[externalId]   array: string | Filters results to only include items identified by the specified external ERP system IDs. Use this ID to track or correlate data with an integrated ERP system. Separate multiple IDs with commas. For example, `filter[externalId]=id1,id2`. |
+| filter[createdAt]   string | Filters results by creation date using ISO 8601 format. Accepts a single date or a range using **lowerValue..upperValue**, **lowerValue..**, or **..upperValue** syntax. Range tests are always inclusive of their endpoints. For example, `filter[createdAt]=2020-10-31T14:48:00.000Z..2020-11-01T14:48:00.000Z`. |
 
 ### Response
 
@@ -134,7 +135,7 @@ Expand all
 | position   number | The order of the custom attribute displayed in the BIM 360 Cost Management. Inherited from the custom attribute definition. |
 | propertyDefinitionId   string: UUID | The ID of the custom attribute definition. This is the ID from `/properties`. |
 | type   string | The type of the custom attribute. Inherited from the custom attribute definition. |
-| value   string | The value of the custom attribute. |
+| value   string,array,null,number,boolean | The assigned value for this custom attribute instance. For `multi_option` attributes, this is an array of selected choice values; for all other types, it’s a single value matching the definition’s type. Can be null if the attribute is not set. |
 | costItems   array: object | The cost items in the change order. |
 | id   string | The system ID of the cost item. |
 | includeMarkup   boolean,null | Used to indicate whether the cost items amounts estimated, proposed, submitted, approved, include the markups. |
@@ -165,7 +166,7 @@ Success.
 ### Request
 
 ```
-curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d76-9b1d-c613e120ccff/change-orders/pco?limit=100&sort=name,createdAt desc&filter[sourceId]=b6445638-ca68-4e3c-9160-15864de6b818&include=include=costItems,attributes,comments&filter[budgetStatus]=open&filter[costStatus]=open&filter[lastModifiedSince]=2020-03-01T13:00:00Z' \
+curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d76-9b1d-c613e120ccff/change-orders/pco?limit=100&sort=name,createdAt desc&filter[sourceId]=b6445638-ca68-4e3c-9160-15864de6b818&include=include=costItems,attributes,comments&filter[budgetStatus]=open&filter[costStatus]=open&filter[lastModifiedSince]=2020-03-01T13:00:00Z&filter[createdAt]=2020-10-31T14:48:00.000Z..2020-11-01T14:48:00.000Z' \
   -H 'Authorization: Bearer AuIPTf4KYLTYGVnOHQ0cuolwCW2a'
 
 ```

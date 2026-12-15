@@ -1,6 +1,6 @@
 # v2/projects/{projectId}/forms
 
-Source: https://aps.autodesk.com/en/docs/acc/reference/http/forms-forms-(New--Beta)-GET/
+Source: https://aps.autodesk.com/en/docs/acc/reference/http/forms-forms-v2-GET/
 
 ---
 
@@ -13,6 +13,8 @@ GET
 Returns a paginated list of forms in a project.
 
 Forms are sorted by updatedAt in ascending order by default (oldest first).
+
+**Note:** For PDF forms, `pdfFile` references the PDF document; to retrieve the field values entered into the PDF, use the [GET PDF values](http-forms-pdf-values-GET.md) endpoint. For web forms, `nativeForm` includes general form data and layout information. To retrieve custom field values or table values for web forms, use the [GET custom values](http-forms-custom-values-GET.md) and [GET table values](http-forms-get-table-values-GET.md) endpoints respectively.
 
 ## [Resource Information](#resource-information)
 
@@ -42,9 +44,9 @@ Forms are sorted by updatedAt in ascending order by default (oldest first).
 
 ## [Query String Parameters](#query-string-parameters)
 
-| offset   int | The number of records to skip before returning the result records. Defaults to 0. Increase this value in subsequent requests to continue getting results when the number of records exceeds the requested limit. |
+| offset   int | The number of records to skip before returning results. Default value: `0`. To retrieve subsequent pages, increase the offset by the number of records returned in the previous request. |
 | --- | --- |
-| limit   int | The number of records to return in a single request. Can be a number between 1 and 50. Defaults to 50. |
+| limit   int | The maximum number of results per page. Possible values: `1`-`50`. Default value: `50`. |
 | ids   array: string | An array of Form IDs to retrieve. |
 | formDateMin   string | Return Forms with formDate at or after specified date. |
 | formDateMax   string | Return Forms with formDate at or before specified date. |
@@ -64,12 +66,12 @@ Forms are sorted by updatedAt in ascending order by default (oldest first).
 
 | 200   OK | Forms in project at specified page. |
 | --- | --- |
-| 400   Bad Request | The request could not be understood by the server due to malformed syntax or missing request header |
-| 401   Unauthorized | The request was not accepted because it lacked valid authentication credentials |
-| 403   Forbidden | The request was not accepted because the client is authenticated, but is not authorized to access the target resource |
-| 404   Not Found | The resource cannot be found |
-| 429   Too Many Requests | The request could not be completed due to the rate limit of the target resource |
-| 500   Internal Server Error | The request could not be completed due to an internal server error |
+| 400   Bad Request | The request is invalid due to malformed syntax or a missing request header. |
+| 401   Unauthorized | The request lacks valid authentication credentials. |
+| 403   Forbidden | The client is authenticated but does not have permission to access the resource. |
+| 404   Not Found | The resource cannot be found. |
+| 429   Too Many Requests | The request exceeds the rate limit for this resource. |
+| 500   Internal Server Error | The request failed due to an internal server error. |
 
 ### Response
 
@@ -118,36 +120,23 @@ Expand all
 | discarded   object | The last time the form transitioned into discarded status. |
 | by   string | User ID who made the status change. |
 | at   string | When the status change occurred, UTC date and time in ISO-8601 format. |
-| nativeForm   object | Native form data including layout and values. |
+| nativeForm   object | Native form data including layout information. To retrieve form field values, use the [GET custom values](http-forms-custom-values-GET.md) endpoint. |
 | id   string: UUID | The form’s unique identifier. This is the same value as the top-level form id. |
 | layoutId   string: UUID | Unique identifier of the layout. |
 | version   string | Semantic version indicating the feature set available for this form’s template. Clients can use this to determine which features are supported. For example, version 13.0 or higher is required for custom tables support. The Forms App typically uses the highest available version. |
 | layoutInfo   object | Information about the layout of this form. |
 | description   string | The description of the layout. |
 | hasSectionAssignees   boolean | Determines if section assignment is enabled. |
-| customValues   array: object | Custom form values for Form. |
-| fieldId   string | The unique identifier of the field. |
-| sectionLabel   string | Name of the section containing this field. |
-| itemLabel   string | The field’s label or question text. |
-| valueName   enum:string | Indicates the type of value used for this item. Possible values: `textVal`, `toggleVal`, `arrayVal`, `numberVal`, `choiceVal`, `dateVal`, `svgVal` |
-| toggleVal   enum:string | A boolean like enum value. Possible values: `Yes`, `No`, `False`, `True`, `Minus`, `Plus`, `Fail`, `Pass`, `NA` |
-| textVal   string | A text value. |
-| arrayVal   string | Multi select values. |
-| numberVal   number | A numeric value. |
-| choiceVal   string | A single select value. |
-| dateVal   string | A date value. |
-| svgVal   string | A signature value (base64 encoded SVG). |
-| notes   string | Text for the field’s notes section. <br>Max length: 8000 |
 | pdfFile   object | PDF file information for the form. |
 | id   string | Unique identifier of the PDF file. |
 | fileName   string | Name of the PDF file. |
 | pdfUrl   string | URL to download the PDF file. |
 | lastFetchedAt   datetime: ISO 8601 | When form was retrieved from the API, UTC date and time in ISO-8601 format. |
-| pagination   object | Request pagination information. |
-| offset   int | Number of items skipped. |
-| limit   int | Number of items returned per page. |
-| totalResults   int | Total number of items that can be returned. |
-| nextUrl   string | URL for the next page of items. Next page url is null on the last page. |
+| pagination   object | Pagination information. |
+| offset   int | The number of results skipped. |
+| limit   int | The maximum number of results per page. |
+| totalResults   int | The total number of results. |
+| nextUrl   string | The URL for the next page of results. The value can be `null` if it is the last page. |
 
 ## [Example](#example)
 
@@ -219,26 +208,7 @@ curl -v 'https://developer.api.autodesk.com/construction/forms/v2/projects/:proj
         "layoutInfo": {
           "description": "",
           "hasSectionAssignees": false
-        },
-        "customValues": [
-          {
-            "fieldId": "151eedb2-5be1-4ebc-899d-7ff8eda4d76d",
-            "sectionLabel": "Observation",
-            "itemLabel": "Was everyone wearing masks / face protection?",
-            "valueName": "textVal",
-            "toggleVal": "Yes",
-            "textVal": "Yes",
-            "arrayVal": [
-              "A",
-              "B"
-            ],
-            "numberVal": 1,
-            "choiceVal": "A",
-            "dateVal": "Yes",
-            "svgVal": "PHN2ZyB4bWxucz0iaHR0cDov...",
-            "notes": "Observed Masks and Face Protection"
-          }
-        ]
+        }
       },
       "pdfFile": {
         "id": "123e4567-e89b-12d3-a456-426614174000",

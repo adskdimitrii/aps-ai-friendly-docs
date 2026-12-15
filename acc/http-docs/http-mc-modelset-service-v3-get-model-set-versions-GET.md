@@ -12,7 +12,7 @@ GET
 
 Retrieves a list of versions of a given model set.
 
-The response contains a list of model set versions, restricted by the number specified by the `pageLimit` property. If set (that is, if there are more results than can be displayed at once), you can provide the `continuationToken` property in the response in a separate call to retrieve additional results.
+The response will contain a list of matching model set versions, restricted by the number specified in the `pageLimit` property. If the number of matching model set versions exceeds the `pageLimit`, the server will provide a non-null `continuationToken` property in the response. This token can be used in a subsequent call to the endpoint to retrieve additional results. The server may limit the number of model set versions returned in the response based on its own maximum limit.
 
   Note that this endpoint is compatible with both BIM 360 and Forma projects.
 
@@ -30,7 +30,7 @@ The response contains a list of model set versions, restricted by the number spe
 
 | Authorization*   string | Must be `Bearer <token>`, where `<token>` is obtained via a [three-legged](../../oauth/how-to-docs/get-3-legged-token.md) OAuth flow. |
 | --- | --- |
-| x-ads-region   enum: string | The region to which your request should be routed. If not set, the request is routed automatically but may incur a small latency increase. <br>Possible values: `US`, `EMEA`. For the full list of supported regions, see the [Regions](https://aps.autodesk.com/en/docs/acc/v1/overview/acc-regions/) page. |
+| region   string | The region to which your request should be routed. If not set, the request is routed automatically but may incur a small latency increase. <br>For the full list of supported regions, see the [Regions](https://aps.autodesk.com/en/docs/acc/v1/overview/acc-regions/) page.<br>The API continues to support `x-ads-region` for backward compatibility. |
 
 * Required
 
@@ -48,7 +48,7 @@ The response contains a list of model set versions, restricted by the number spe
 
 | status   array: enum: string | The statuses to filter the model set versions. |
 | --- | --- |
-| pageLimit   int | The maximum number of model set versions to return in a page. If not set, the default page limit is used, as determined by the server. |
+| pageLimit   int32 | The maximum number of model set versions to be returned in a single page. If not set, the default page limit is used, as determined by the server. If set to higher than the server’s maximum limit then the server’s limit will be used. |
 | continuationToken   string | The token indicating the start of the page. If not set, the first page is retrieved. |
 
 ### Response
@@ -61,7 +61,7 @@ The response contains a list of model set versions, restricted by the number spe
 | 401   Unauthorized | The provided bearer token is not valid. |
 | 403   Forbidden | The user or service represented by the bearer token does not have permission to perform this operation. |
 | 404   Not Found | The requested resource could not be found. |
-| 429   Too Many Requests | Rate limit exceeded; wait some time before retrying. The `Retry-After` header might provide the amount of the time to wait. |
+| 429   Too Many Requests | Rate limit exceeded. Wait some time before retrying. The `Retry-After` header might provide the amount of the time to wait. |
 | 500   Internal Server Error | An unknown error occurred on the server. |
 
 ### Response
@@ -73,10 +73,10 @@ Expand all
 | page   object | Paging information associated with a paging response. |
 | --- | --- |
 | continuationToken   string | A continuation token to retrieve the next page. |
-| modelSetVersions   array: object | List of model set version summaries. |
-| version   int | The model set version number. |
+| modelSetVersions   array: object | List of model set version summaries. <br>Max items: `20`. |
+| version   int32 | The model set version number. |
 | createTime   datetime: ISO 8601 | The date and time that the model set version was created. |
-| status   enum: string | The creation status of the model set version. Possible values: `Pending`, `Processing`, `Successful`, `Partial`, `Failed`. |
+| status   enum: string | The creation status of the model set version. <br>Possible values: `Pending`, `Processing`, `Successful`, `Partial`, `Failed`. |
 
 ### Response
 
@@ -124,7 +124,7 @@ curl -v 'https://developer.api.autodesk.com/bim360/modelset/v3/containers/f0f4f3
   "modelSetVersions": [
     {
       "version": 42,
-      "createTime": "2015-10-21T16:29:30Z",
+      "createTime": "2015-10-21T16:29:30.000Z",
       "status": "Successful"
     }
   ]

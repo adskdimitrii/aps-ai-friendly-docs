@@ -60,12 +60,12 @@ The response contains a list of relationships that contain entities matching the
 
 Expand all
 
-| entities*   array: object | The list of entities to return relationships for. <br>Min items: 1 Max items: 20 |
+| entities*   array: object | The list of entities to return relationships for. <br>Min items: 1 Max items: 30 |
 | --- | --- |
 | domain*   string | The domain to which the entity belongs. <br>To learn more about domains and entities, see the [Relationship Service Field Guide](https://aps.autodesk.com/en/docs/bim360/v1/overview/field-guide/relationships/).<br>Max length: 128 |
 | type*   string | The type of entity. <br>Max length: 128 |
 | id*   string | The unique identifier of the entity. <br>Max length: 512 |
-| withEntities   array: object | The optional list of entities to filter returned relationships by. <br>Min items: 1 Max items: 20 |
+| withEntities   array: object | The optional list of entities to filter returned relationships by. <br>Min items: 1 Max items: 30 |
 | domain   string | The domain that the domain entity is a part of (must be supplied if `type` is supplied). <br>Max length: 128 |
 | type   string | The type of the domain entity (must be supplied if `id` is supplied). <br>Max length: 128 |
 | id   string | The identifier of the domain entity. <br>Max length: 512 |

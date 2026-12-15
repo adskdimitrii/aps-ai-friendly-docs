@@ -43,14 +43,14 @@ Retrieves all of the defined segment values for a specific segment.
 
 ## [Query String Parameters](#query-string-parameters)
 
-| filter[code]   array: string | Returns only items that are identified by the specified codes (separated by commas). For example, `filter[code]="2703,2704"`. <br>Note that even single codes in number format must be enclosed in double quotes:`filter[code]="1"` or `filter[code]="122. 221"`. |
+| filter[code]   array: string | Filters results to only include items identified by the specified codes. Separate multiple codes with commas. For example, `filter[code]="2703,2704"`. <br>Note that codes in numeric format must be enclosed in double quotes, even if single; for example, `filter[code]="1"` or `filter[code]="122.221"`. |
 | --- | --- |
 | filter[originalCode]   array: string | Returns only the values of segments with the specified original codes, including delimiters. For example, `filter[originalCode]=27-03,27-04`. |
 | filter[parentId]   array: string: uuid | Returns only the values of segments with the specified IDs of parent segments. Separate multiple parent IDs with commas. For example, `filter[parentId]=parentId1,parentId2`. You can also return the values of segments that have no parent by including `filter[parentId]=blank`. |
 | filter[lastModifiedSince]   string | Returns only items that were modified since the specified date and time, in ISO 8601 format. For example, `filter[lastModifiedSince]=2020-03-01T13:00:00Z`. |
-| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
 | limit   int | The maximum number of records returned per page. Default: `100`. A page may contain fewer records than the limit if there are fewer matching items or if it is the last page of results. |
-| sort   string | Defines the sort order for the results. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name desc` sorts the results by name in descending order. |
+| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
+| sort   string | Sorts segment value results by the specified field in ascending or descending order. Supported fields: `id`, `segmentId`, `parentId`, `code`, `originalCode`, `description`, `createdAt`, `updatedAt`. Multiple comma separated attributes are supported. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=code,createdAt desc`. |
 
 ### Response
 
@@ -96,7 +96,7 @@ Success
 ### Request
 
 ```
-curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d76-9b1d-c613e120ccff/segments/87256c07-5c03-42cd-b4dc-e9d06411c0cc/values?filter[lastModifiedSince]=2020-03-01T13:00:00Z&limit=100&sort=name,createdAt desc' \
+curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d76-9b1d-c613e120ccff/segments/87256c07-5c03-42cd-b4dc-e9d06411c0cc/values?filter[lastModifiedSince]=2020-03-01T13:00:00Z&limit=100&sort=code,createdAt desc' \
   -H 'Authorization: Bearer AuIPTf4KYLTYGVnOHQ0cuolwCW2a'
 
 ```

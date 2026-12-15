@@ -42,10 +42,10 @@ Retrieves a list of tax formulas associated with specific cost objects in the gi
 
 ## [Query String Parameters](#query-string-parameters)
 
-| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
-| --- | --- |
 | limit   int | The maximum number of records returned per page. Default: `100`. A page may contain fewer records than the limit if there are fewer matching items or if it is the last page of results. |
-| sort   string | Defines the sort order for the results. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name desc` sorts the results by name in descending order. |
+| --- | --- |
+| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
+| sort   string | Sorts results by one or more fields. Each field can be sorted in `asc` (ascending, default) or `desc` (descending) order. Multiple comma-separated fields are supported. For example, `sort=name,createdAt desc`. |
 | associationId*   array: string | The object ID of the item is associated to. For example, ID of the budget, contract or cost item. Use comma separated string for multiple IDs. |
 | associationType*   enum:string | Specifies the category of the object the tax is associated with. Possible values: - `Contract` - `MainContract` - `BudgetPayment` - `CostPayment` - `OCO` (Owner Change Order) - `SCO` (Subcontractor Change Order) - `PCO` (Potential Change Order) - `RFQ` (Request for Quote) - `RCO` (Request for Change Order) |
 

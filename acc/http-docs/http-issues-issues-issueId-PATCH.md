@@ -1,4 +1,4 @@
-# projects/{projectId}/issues/{issueId}
+# v1/projects/{projectId}/issues/{issueId}
 
 Source: https://aps.autodesk.com/en/docs/acc/reference/http/issues-issues-issueId-PATCH/
 
@@ -8,7 +8,7 @@ Issues
 
 PATCH
 
-# projects/{projectId}/issues/{issueId}
+# v1/projects/{projectId}/issues/{issueId}
 
 Updates an issue.
 
@@ -16,11 +16,13 @@ To verify whether a user can update issues for a specific project, call [GET use
 
 To verify which attributes the user can update, call [GET issues/:id](https://aps.autodesk.com/en/docs/acc/v1/reference/http/issues-issuesId-GET/) and check the `permittedAttributes` and `permittedStatuses` lists.
 
-We support retrieving file-related (pushpin) issues. However, we do not currently support retrieving sheet-related issues from the Forma Build Sheets tool.
+We support retrieving file-related pushpins. However, we do not currently support retrieving sheet-related pushpins from the Forma Build Sheets tool.
 
 Updating deleted issues is not allowed.
 
-This endpoint automatically triggers the `issue.updated-1.0` webhook event when an issue is successfully updated. If you’ve configured a webhook subscription for this event, your application will receive a notification. For more information, see the [Issues Webhooks section](https://aps.autodesk.com/en/docs/acc/v1/overview/field-guide/issues/#issues-webhooks) in the Field Guide.
+To add, replace, or remove the pushpin on an issue, call [POST placements:upsert](http-issues-placementsupsert-POST.md) or [POST placements:unlink](http-issues-placementsunlink-POST.md).
+
+This endpoint automatically triggers the `issue.updated-1.0` webhook event when an issue is successfully updated. If you have configured a webhook subscription for this event, your application will receive a notification. For more information, see the [Issues Webhooks section](https://aps.autodesk.com/en/docs/acc/v1/overview/field-guide/issues/#issues-webhooks) in the Field Guide.
 
 Note that this endpoint is not compatible with BIM 360 projects.
 
@@ -28,7 +30,7 @@ Note that this endpoint is not compatible with BIM 360 projects.
 
 | Method and URI | PATCH https://developer.api.autodesk.com/construction/issues/v1/projects/{projectId}/issues/{issueId} |
 | --- | --- |
-| Authentication Context | User context required |
+| Authentication Context | User-delegated only (accepts only three-legged access tokens) |
 | Required OAuth Scopes | `data:read` `data:write` |
 | Data Format | JSON |
 
@@ -63,16 +65,16 @@ Expand all
 | description   string | A brief description of the issue and its purpose. Maximum 1000 characters. |
 | snapshotUrn   string | Not relevant |
 | issueSubtypeId   string: UUID | The unique identifier of the subtype of the issue. |
-| status   enum:string | The current status of the issue. To check the available statuses for the project, call [GET users/me](https://aps.autodesk.com/en/docs/acc/v1/reference/http/issues-me-GET/) and check the permitted statuses list (`issue.new.permittedStatuses`). For more information about statuses, see the [Help documentation](https://help.autodesk.com/view/BUILD/ENU/?guid=Issues_Statuses). Possible values: `draft`, `open`, `pending`, `in_progress`, `completed`, `in_review`, `not_approved`, `in_dispute`, `closed` |
+| status   string | The current status of the issue. To check the available statuses for the project, call [GET users/me](http-issues-users-me-GET.md) and check the permitted statuses list (`issue.new.permittedStatuses`). For more information about statuses, see the [Help documentation](https://help.autodesk.com/view/BUILD/ENU/?guid=Issues_Statuses). |
 | assignedTo   string | The Autodesk ID of the member, role, or company you want to assign to the issue. Note that if you select an assignee ID, you also need to select a type (`assignedToType`). <br>We do not currently provide endpoints to programmatically find the member, role, or company IDs that you are permitted to assign to the issue. We recommend using the Data Connector API to extract the permitted IDs. See the [Retrieve Available Members Roles and Companies](../how-to-docs/issues-retrieve-available-members-roles-companies.md) tutorial for more details. |
-| assignedToType   string | The type of the current assignee of this issue. Possible values: `user`, `company`, `role`, `null`. Note that if you select a type, you also need to select the assignee ID (`assignedTo`). |
+| assignedToType   string | The type of the current assignee of this issue. Possible values: `user`, `company`, `role`, `null`. Note that if you select a type, you also need to select the assignee ID (`assignedTo`). Note that additional values may be added in the future. |
 | dueDate   string | The due date of the issue, in ISO8601 format. |
 | startDate   string | The start date of the issue, in ISO8601 format. |
 | locationId   string: UUID | The unique LBS (Location Breakdown Structure) identifier that relates to the issue. |
 | locationDetails   string | The location related to the issue, provided as plain text. Maximum 250 characters. |
 | rootCauseId   string: UUID | The unique identifier of the type of root cause for the issue. |
 | published   boolean | States whether the issue is published. Default value: `false` (e.g. unpublished). |
-| permittedActions   array: string | The list of actions permitted for the user for this issue in its current state. <br>Note that if a user with *View and assign to their company* permissions attempts to assign a user from a another company to the issue, it will return an error.<br>Possible Values: `assign_all` (can assign another user from another company to the issue), `assign_same_company` (can only assign another user from the same company to the issue), `clear_assignee`, `copy` (can copy the issue), `delete`, `add_comment`, `add_attachment`, `remove_attachment`, `upsert_pin`, `unlink_pin`.<br>The following values are not relevant: `add_attachment`, `remove_attachment`. |
+| permittedActions   array: string | The list of actions permitted for the user for this issue in its current state. <br>Note that if a user with *View and assign to their company* permissions attempts to assign a user from a another company to the issue, it will return an error.<br>Possible Values: `assign_all` (can assign another user from another company to the issue), `assign_same_company` (can only assign another user from the same company to the issue), `clear_assignee`, `copy` (can copy the issue), `delete`, `add_comment`, `add_attachment`, `remove_attachment`, `upsert_pin`, `unlink_pin`.<br>The following values are not relevant: `add_attachment`, `remove_attachment`.<br>Note that additional values may be added in the future. |
 | watchers   array: string | The Autodesk ID of the member you want to assign as a watcher for the issue. <br>We do not currently provide endpoints to programmatically find the member IDs that you are permitted to assign as watchers for the issue. We recommend using the Data Connector API to extract the permitted IDs. See the [Retrieve Available Members](../how-to-docs/issues-retrieve-available-members-roles-companies.md) tutorial for more details. |
 | customAttributes   array: object | A list of custom attributes of the specific issue. |
 | attributeDefinitionId*   string: UUID | The unique identifier of the custom attribute. |
@@ -115,15 +117,15 @@ Expand all
 | snapshotUrn   string | Not relevant |
 | issueTypeId   string: UUID | The unique identifier of the type of the issue. |
 | issueSubtypeId   string: UUID | The unique identifier of the subtype of the issue. |
-| status   enum:string | The current status of the issue. <br>Possible values: `draft`, `open`, `pending`, `in_progress`, `completed`, `in_review`, `not_approved`, `in_dispute`, `closed`.<br>For more information about statuses, see the [Help documentation](https://help.autodesk.com/view/BUILD/ENU/?guid=Issues_Statuses). |
+| status   string | The current status of the issue. <br>Possible values: `draft`, `open`, `pending`, `in_progress`, `completed`, `in_review`, `not_approved`, `in_dispute`, `closed`.<br>For more information about statuses, see the [Help documentation](https://help.autodesk.com/view/BUILD/ENU/?guid=Issues_Statuses).<br>Note that additional values may be added in the future. |
 | assignedTo   string | The unique Autodesk ID of the member, company, or role of the current assignee for this issue. Note that if you select an assignee ID, you also need to select a type (`assignedToType`). |
-| assignedToType   string | The type of the current assignee of this issue. Possible values: `user`, `company`, `role`, `null`. Note that if you select a type, you also need to select the assignee ID (`assignedTo`). |
+| assignedToType   string | The type of the current assignee of this issue. Possible values: `user`, `company`, `role`, `null`. Note that if you select a type, you also need to select the assignee ID (`assignedTo`). Note that additional values may be added in the future. |
 | dueDate   string | The due date of the issue, in ISO8601 format. |
 | startDate   string | The start date of the issue, in ISO8601 format. |
 | locationId   string: UUID | The unique LBS (Location Breakdown Structure) identifier that relates to the issue. |
 | locationDetails   string | The location related to the issue, provided as plain text. Maximum 250 characters. |
-| linkedDocuments   array: object | Information about the files associated with issues (pushpins). |
-| type   enum:string | The type of file. Possible values: <br>`TwoDVectorPushpin` (3D models) `TwoDRasterPushpin` (2D sheets and views) |
+| linkedDocuments   array: object | Information about the files associated with issues (pushpins). This is a legacy property for backward compatibility - will be deprecated. Placement data is available in the ‘placements’ attribute. See the [Issue Pushpins API Migration Guide](https://aps.autodesk.com/en/docs/acc/v1/overview/migration-guides/pushpins-migration-guide/) for more inforomation. |
+| type   string | The type of file. Possible values: <br>`TwoDVectorPushpin` (3D models) `TwoDRasterPushpin` (2D sheets and views)<br>Note that additional values may be added in the future. |
 | urn   string | The ID of the file associated with the issue (pushpin). Note that we do not currently support data associated with the Forma Build Sheets tool. |
 | createdBy   string | The Autodesk ID of the user who created the pushpin issue. |
 | createdAt   datetime: ISO 8601 | The date and time the pushpin was created, in ISO8601 format. |
@@ -138,22 +140,22 @@ Expand all
 | viewableId   string | Not relevant |
 | name   string | The name of the viewable. <br>Max length: 1000 |
 | is3D   boolean | `true` if it is a 3D viewable `false` if it is a 2D viewable |
-| position   object | The position of the pushpin in the viewable. |
-| x   number | The x-value of the position in the viewable. |
-| y   number | The y-value of the position in the viewable. |
+| position   object | The coordinates of the pushpin’s position in the viewable. |
+| x   number | The x-coordinate of the pushpin’s position in the viewable. |
+| y   number | The y-coordinate of the pushpin’s position in the viewable. |
 | z   number | The z-value of the position in the viewable. This value is only relevant for 3D views. |
 | objectId   int | The ID of the element the pushpin is associated with in the viewable. |
 | externalId   string | An external identifier of the element the pushpin is associated with in the viewable. |
-| viewerState   object | The viewer state at the time the pushpin was created. Maximum length: 2,500,000 characters. You can get the viewer state object by calling ViewerState.getState(). To restore the viewer instance use ViewerState.restoreState(). See the [`Viewer API documentation https://developer.autodesk.com/en/docs/viewer/v2/reference/javascript/viewerstate/`_](#id10) for more details. |
+| viewerState   object | The viewer state at the time the pushpin was created. Maximum length: 2,500,000 characters. You can get the viewer state object by calling ViewerState.getState(). To restore the viewer instance use ViewerState.restoreState(). See the [Viewer API documentation](https://developer.autodesk.com/en/docs/viewer/v2/reference/javascript/viewerstate/) for more details. |
 | links   array: object | Not relevant |
 | ownerId   string | Not relevant |
 | rootCauseId   string: UUID | The unique identifier of the type of root cause for the issue. |
 | officialResponse   object | Not relevant |
 | issueTemplateId   string: UUID | Not relevant |
-| permittedStatuses   array: string | A list of statuses accessible to the current user, this is based on the current status of the issue and the user permissions. <br>Possible Values: `draft`, `open`, `pending`, `in_review`, `closed`. |
-| permittedAttributes   array: string | A list of attributes the current user can manipulate in the current context. `issueTypeId`, `linkedDocument`, `links`, `ownerId`, `officialResponse`, `rootCauseId`, `snapshotUrn` are not applicable. <br>Possible Values: `title`, `description`, `issueTypeId`, `issueSubtypeId`, `status`, `assignedTo`, `assignedToType`, `dueDate`, `locationId`, `locationDetails`, `linkedDocuments`, `links`, `ownerId`, `rootCauseId`, `officialResponse`, `customAttributes`, `snapshotUrn`, `startDate`, `published`, `deleted`, `watchers`, `placements`, `watcherObjects`, `gpsCoordinates`. |
+| permittedStatuses   array: string | A list of statuses accessible to the current user, this is based on the current status of the issue and the user permissions. <br>Possible Values: `draft`, `open`, `pending`, `in_review`, `closed`.<br>Note that additional values may be added in the future. |
+| permittedAttributes   array: string | A list of attributes the current user can manipulate in the current context. `issueTypeId`, `linkedDocument`, `links`, `ownerId`, `officialResponse`, `rootCauseId`, `snapshotUrn` are not applicable. <br>Possible Values: `title`, `description`, `issueTypeId`, `issueSubtypeId`, `status`, `assignedTo`, `assignedToType`, `dueDate`, `locationId`, `locationDetails`, `linkedDocuments`, `links`, `ownerId`, `rootCauseId`, `officialResponse`, `customAttributes`, `snapshotUrn`, `startDate`, `published`, `deleted`, `watchers`, `watcherObjects`, `gpsCoordinates`.<br>Note that additional values may be added in the future. |
 | published   boolean | States whether the issue is published. Default value: `false` (e.g. unpublished). |
-| permittedActions   array: string | The list of actions permitted for the user for this issue in its current state. <br>Note that if a user with *View and assign to their company* permissions attempts to assign a user from a another company to the issue, it will return an error.<br>Possible Values: `assign_all` (can assign another user from another company to the issue), `assign_same_company` (can only assign another user from the same company to the issue), `clear_assignee`, `copy` (can copy the issue), `delete`, `add_comment`, `add_attachment`, `remove_attachment`, `upsert_pin`, `unlink_pin`.<br>The following values are not relevant: `add_attachment`, `remove_attachment`. |
+| permittedActions   array: string | The list of actions permitted for the user for this issue in its current state. <br>Note that if a user with *View and assign to their company* permissions attempts to assign a user from a another company to the issue, it will return an error.<br>Possible Values: `assign_all` (can assign another user from another company to the issue), `assign_same_company` (can only assign another user from the same company to the issue), `clear_assignee`, `copy` (can copy the issue), `delete`, `add_comment`, `add_attachment`, `remove_attachment`, `upsert_pin`, `unlink_pin`.<br>The following values are not relevant: `add_attachment`, `remove_attachment`.<br>Note that additional values may be added in the future. |
 | commentCount   int | The number of comments in this issue. |
 | attachmentCount   int | Not relevant |
 | openedBy   string | Not relevant |
@@ -171,12 +173,24 @@ Expand all
 | 0   string |  |
 | 1   number |  |
 | 2   null |  |
-| type   enum:string | The type of attribute. Possible values: `numeric`, `paragraph`, `list` (this corresponds to `dropdown` in the UI), `text`. |
+| type   string | The type of attribute. Possible values: `numeric`, `paragraph`, `list` (this corresponds to `dropdown` in the UI), `text`. Note that additional values may be added in the future. |
 | title   string | Free text description of the attribute. |
 | gpsCoordinates   object | A GPS Coordinate which represents the geo location of the issue. |
 | latitude   number |  |
 | longitude   number |  |
 | snapshotHasMarkups   boolean | Not relevant |
+| placements   array | The list of placements for the issue. |
+| oneOf   array:oneOf |  |
+| file placement   object | A file placement links an issue to a specific position within a 2D or a 3D model. |
+| type   string | The type of the placement. <br>Possible values: `file`. |
+| lineageUrn   string | The unique cross-version identifier for the file. |
+| createdAtVersion   int | The file version in which this placement was created. When updating, the value must match the existing value (the file version when the issue was first placed). |
+| viewable   object | The object containing information about a specific view within a file. |
+| guid   string | The GUID of the viewable. |
+| viewableId   string | It is recommended to include this field if it is available to help identify the correct viewable. Additional identifier specified by file extractors for the viewable within the design application. May be a GUID or arbitrary string. Stability across file versions depends on the file format. |
+| name   string | The name of the viewable. <br>Max length: 1000 |
+| is3D   boolean | `true` if it is a 3D viewable `false` if it is a 2D viewable |
+| sheet placement - not supported   object | Sheet placements are currently not supported. |
 | hash   string | Not relevant |
 
 ## [Example](#example)
@@ -321,6 +335,19 @@ Show More
     "longitude": -78.6381787
   },
   "snapshotHasMarkups": false,
+  "placements": [
+    {
+      "type": "file",
+      "lineageUrn": "urn:adsk.wipprod:dm.lineage:0C9edNQuT2SrfoyKQ1Gv_Q",
+      "createdAtVersion": 1,
+      "viewable": {
+        "guid": "24820322-7c54-4a01-93e6-e701749f0345",
+        "viewableId": "42",
+        "name": "3D view of the 3rd floor of the building",
+        "is3D": true
+      }
+    }
+  ],
   "hash": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6"
 }
 

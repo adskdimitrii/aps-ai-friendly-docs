@@ -128,6 +128,8 @@ Expand all
 | committedExchangeRate   number,string,null | The exchange rate used for the `committed` cost. If multi-currency was not enabled, the value is set to `1` regardless of the specified rate. Default value: `1`. |
 | budgetTransferId   string,null | Not relevant |
 | budgetTransferItemId   string,null | Not relevant |
+| activeCost   number,string,null | The effective cost-side amount of the cost item, automatically derived from the cost item’s `costStatus` and the most relevant amount field. For example, `committed` when `costStatus` is `approved` or `executed`. Read-only; computed server-side whenever the cost item is updated. |
+| activeBudget   number,string,null | The effective budget-side amount of the cost item, automatically derived from the cost item’s `budgetStatus` and the most relevant amount field. For example, `approved` when `budgetStatus` is `approved` or `executed`. Read-only; computed server-side whenever the cost item is updated. |
 | locations   array,null | A list of the IDs of the project locations where this item applies. <br>For more information, see the Locations [Help documentation](https://aps.autodesk.com/en/docs/bim360/v1/reference/http/locations-nodes-GET/) help. |
 | locationPaths   array,null | A list of the IDs of the project locations where this item applies, along with the node paths of these locations in the project’s locations tree. <br>For more information, see the Locations [Help documentation](https://aps.autodesk.com/en/docs/bim360/v1/reference/http/locations-nodes-GET/) help. |
 | externalId   string | The identifier assigned to an item in its original external ERP system. Use this ID to track and look up data within the integrated system. Note that this value comes from the item’s ID in the external system. <br>Max length: 255 |
@@ -221,6 +223,8 @@ Show More
     "committedExchangeRate": "1.0000",
     "budgetTransferId": "48dba1a0-2a8e-11ee-b1a7-2f4a196105cb",
     "budgetTransferItemId": "48dba1a0-2a8e-11ee-b1a7-2f4a196105cb",
+    "activeCost": "1000.0000",
+    "activeBudget": "1000.0000",
     "locations": [
       "683904a0-47ce-4146-ac2d-a3840f00e0f4"
     ],

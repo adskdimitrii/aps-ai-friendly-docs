@@ -1,4 +1,4 @@
-# projects/{projectId}/issues/{issueId}/comments
+# v1/projects/{projectId}/issues/{issueId}/comments
 
 Source: https://aps.autodesk.com/en/docs/acc/reference/http/issues-comments-GET/
 
@@ -8,7 +8,7 @@ Issue Comments
 
 GET
 
-# projects/{projectId}/issues/{issueId}/comments
+# v1/projects/{projectId}/issues/{issueId}/comments
 
 Get all the comments for a specific issue.
 
@@ -18,7 +18,7 @@ Note that this endpoint is not compatible with BIM 360 projects.
 
 | Method and URI | GET https://developer.api.autodesk.com/construction/issues/v1/projects/{projectId}/issues/{issueId}/comments |
 | --- | --- |
-| Authentication Context | User context required |
+| Authentication Context | User-delegated only (accepts only three-legged access tokens) |
 | Required OAuth Scopes | `data:read` |
 | Data Format | JSON |
 

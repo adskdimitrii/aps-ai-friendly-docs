@@ -10,11 +10,7 @@ POST
 
 # containers/:containerId/modelsets
 
-Creates a model set within a given container specifying the folder used to determine the set of model document lineages comprising the model set.
-
-Currently only a single folder is supported; however, sub-folders are supported.
-
-The response contains information about the created model set job.
+Creates a model set within a given container specifying the folder used to determine the set of model document lineages comprising the model set. Currently only a single folder is supported; however, sub-folders are supported. The response contains information about the created model set job.
 
   Note that this endpoint is compatible with both BIM 360 and Forma projects.
 
@@ -33,7 +29,7 @@ The response contains information about the created model set job.
 | Authorization*   string | Must be `Bearer <token>`, where `<token>` is obtained via a [three-legged](../../oauth/how-to-docs/get-3-legged-token.md) OAuth flow. |
 | --- | --- |
 | Content-Type*   string | Must be `application/json` |
-| x-ads-region   enum: string | The region to which your request should be routed. If not set, the request is routed automatically but may incur a small latency increase. <br>Possible values: `US`, `EMEA`. For the full list of supported regions, see the [Regions](https://aps.autodesk.com/en/docs/acc/v1/overview/acc-regions/) page. |
+| region   string | The region to which your request should be routed. If not set, the request is routed automatically but may incur a small latency increase. <br>For the full list of supported regions, see the [Regions](https://aps.autodesk.com/en/docs/acc/v1/overview/acc-regions/) page.<br>The API continues to support `x-ads-region` for backward compatibility. |
 
 * Required
 
@@ -52,11 +48,16 @@ Expand all
 
 | modelSetId   string: UUID | The GUID that uniquely identifies the model set. If this value is not supplied a new GUID is created. |
 | --- | --- |
-| name*   string | The name of the model set. This name must be unique within the specified container. Min length: 1 Max length: 64. |
-| description   string | A textual description of the model set. Min length: 1 Max length: 1024. |
+| name*   string | The name of the model set. This name must be unique within the specified container. <br>Min length: `1`. Max length: `64`. |
+| description   string | A textual description of the model set. <br>Min length: `1`. Max length: `1024`. |
 | isDisabled   boolean | Indicates if new versions are created for model set changes. |
-| folders*   array: object | A single folder URN that contains a set of document lineages that are added to the model set. Min items: 1 Max items: 1. |
+| folders*   array: object | A single folder URN that contains a set of document lineages that are added to the model set. <br>Min items: `1`. Max items: `1`. |
 | folderUrn*   string | The ID of the folder in your project (can be found using the Data Management API). |
+| contentFilters   object | Filters to apply to the content in your Coordination Space to exclude models by folder or other data. |
+| explicitFolders*   array: string | An explicit list of folder IDs to include in the Coordination Space (can be found using the Data Management API). <br>Max items: `100`. |
+| recursiveFolders*   array: string | A list of recursive folder IDs to include in the Coordination Space (can be found using the Data Management API). <br>Max items: `100`. |
+| globalFileFormat   array: string | A list of file extensions that represent the global file format filter. <br>Min items: `1`. Max items: `25`. |
+| fileExtensions   object | A dictionary of explicit or recursive folder URNs mapped to a file extension object that specifies the chosen file extensions for a given set of folder URNs. |
 
 * Required
 
@@ -72,7 +73,7 @@ Expand all
 | 404   Not Found | The requested resource could not be found. |
 | 409   Conflict | Limit exceeded for enabled model sets, create a disabled model set or disable an existing model set, or a model set with the same name already exists. |
 | 415   Unsupported Media Type | The `Content-Type` header must be `application/json`. |
-| 429   Too Many Requests | Rate limit exceeded; wait some time before retrying. The `Retry-After` header might provide the amount of the time to wait. |
+| 429   Too Many Requests | Rate limit exceeded. Wait some time before retrying. The `Retry-After` header might provide the amount of the time to wait. |
 | 500   Internal Server Error | An unknown error occurred on the server. |
 
 ### Response
@@ -86,7 +87,16 @@ Expand all
 | modelSetId   string: UUID | The GUID that uniquely identifies the model set associated with the job. |
 | resource   string | The resource associated with the job. |
 | createdIssueIds   array: string: UUID | If this job tracks the creation of model set inspection issues, the IDs of the created issues. |
-| status   enum: string | The current job status. Possible values: `Failed`, `Running`, `Succeeded`, `Archived`. |
+| status   enum: string | The current job status. <br>Possible values: `Failed`, `Running`, `Succeeded`, `Archived`. |
+| errors   array: object | Any errors the job encountered. <br>Min items: `1`. |
+| type   string | The error code. |
+| title   string | A short title for the error. |
+| detail   string | A more detailed, human readable description of the error, assuming that this message is not localized and is therefore EN-US. UI consumers can use the error.type value to provide a localized version of this error for presentation. |
+| errors   array: object | A set of specific validation errors that need to be fixed. |
+| field   string | The field which failed validation. |
+| title   string | A short title for the error. |
+| detail   string | A more detailed, human readable description of the error, assuming that this message is not localized and is therefore EN-US. UI consumers can use the error.type value to provide a localized version of this error for presentation. |
+| type   string | The error code. |
 | job   object | A job. |
 | operation   string | The operation associated with the job. |
 | seed   object | The JSON payload which seeded the job. |
@@ -139,7 +149,15 @@ curl -v 'https://developer.api.autodesk.com/bim360/modelset/v3/containers/f0f4f3
              {
                "folderUrn": "urn:adsk.wipprod:fs.folder:co.WI8roO18TU2Cl3P9y64z4w"
              }
-           ]
+           ],
+           "contentFilters": {
+             "explicitFolders": [
+               "urn:adsk.wipprod:fs.folder:co.WI8roO18TU2Cl3P9y64z4w"
+             ],
+             "recursiveFolders": [
+               "urn:adsk.wipprod:fs.folder:co.WI8roO18TU2Cl3P9y64z4w"
+             ]
+           }
          }'
 
 ```

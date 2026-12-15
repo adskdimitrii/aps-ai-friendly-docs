@@ -37,7 +37,7 @@ Deletes a specified schedule of values (SOV) item in the given project.
 
 | containerId   string: UUID | The ID of the project (the container ID is the same as the project ID). To obtain the project ID, see [GET projects](http-admin-accounts-accountidprojects-GET.md). |
 | --- | --- |
-| id   array: string | The ID of the SOV items to delete, separated by commas. |
+| id   array: string: uuid | The ID of the SOV items to delete, separated by commas. |
 
 ### Response
 

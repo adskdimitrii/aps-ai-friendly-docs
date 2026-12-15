@@ -45,14 +45,14 @@ Retrieves one or more of the main contracts in the given project.
 | include   array: string | A list of the types of sub-main contract components to include in the response with the main contracts, separated by commas. <br>For example, `include=mainContractItems` returns the items that comprise each of the returned main contracts; `include=attributes` returns custom attributes of the main contracts.<br>Possible values `mainContractItems`, `attributes`. |
 | --- | --- |
 | filter[id]   array: string: uuid | Returns only the items that are identified by the provided list of item IDs. Separate multiple IDs with commas. For example, `filter[id]=id1,id2`. |
-| filter[code]   array: string | Returns only items that are identified by the specified codes (separated by commas). For example, `filter[code]="2703,2704"`. <br>Note that even single codes in number format must be enclosed in double quotes:`filter[code]="1"` or `filter[code]="122. 221"`. |
-| filter[status]   array: string | Returns only main contracts that have a status on the provided list of statuses. Separate multiple values with commas; for example, `filter[status]=draft,pending`. <br>Possible values:`draft`, `pending`, `submitted`, `revise`, `sent`, `signed`, `executed`, `closed`, `inReview`. |
+| filter[code]   array: string | Filters results to only include items identified by the specified codes. Separate multiple codes with commas. For example, `filter[code]="2703,2704"`. <br>Note that codes in numeric format must be enclosed in double quotes, even if single; for example, `filter[code]="1"` or `filter[code]="122.221"`. |
+| filter[status]   array: string | Filters results to only include main contracts with the specified statuses. Separate multiple statuses with commas. For example, `filter[status]=draft,pending`. <br>Possible values: `draft`, `pending`, `submitted`, `revise`, `sent`, `signed`, `executed`, `closed`, `inReview`. |
 | filter[lastModifiedSince]   string | Returns only items that were modified since the specified date and time, in ISO 8601 format. For example, `filter[lastModifiedSince]=2020-03-01T13:00:00Z`. |
-| filter[externalSystem]   string | The name of the external ERP system. Use this name to identify or search within the integrated system. For example, `filter[externalSystem]=Sage300`. <br>Max length: 255 |
-| filter[externalId]   array: string | The ID of the item in the external ERP system. Use this ID to track or look up data in an integrated ERP system. For example, `filter[externalId]=id1,id2`. |
-| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
+| filter[externalSystem]   string | Filters results to only include items from the specified external ERP system. Use this to identify or search for items synchronized from a particular integrated system. For example, `filter[externalSystem]=Sage300`. <br>Max length: 255 |
+| filter[externalId]   array: string | Filters results to only include items identified by the specified external ERP system IDs. Use this ID to track or correlate data with an integrated ERP system. Separate multiple IDs with commas. For example, `filter[externalId]=id1,id2`. |
 | limit   int | The maximum number of records returned per page. Default: `100`. A page may contain fewer records than the limit if there are fewer matching items or if it is the last page of results. |
-| sort   string | Defines the sort order for the results. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name desc` sorts the results by name in descending order. |
+| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
+| sort   string | Sorts main contract results by a main-contract-level field in ascending or descending order. Supported fields: `id`, `contactId`, `signedBy`, `code`, `name`, `description`, `type`, `ownerCompanyId`, `ownerContactId`, `contractorContactId`, `architectCompanyId`, `architectContactId`, `notaryCompanyId`, `notaryContactId`, `ownerCompanyUid`, `contractorCompanyUid`, `architectCompanyUid`, `notaryCompanyUid`, `status`, `note`, `templateId`, `amount`, `revised`, `paid`, `completedWorkRetentionPercent`, `materialsRetentionPercent`, `retentionCap`, `executedDate`, `startDate`, `plannedCompletionDate`, `scheduleChange`, `revisedCompletionDate`, `actualCompletionDate`, `closeDate`, `createdAt`, `updatedAt`, `isDefault`, `integrationState`, `integrationStateChangedAt`, `integrationStateChangedBy`, `externalSystem`, `externalId`, `lastSyncTime`, `externalMessage`. Multiple comma separated attributes are supported. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name,createdAt desc`. |
 
 ### Response
 
@@ -103,6 +103,8 @@ Expand all
 | architectCompanyUid   string,null | The unique ID (UUID) of the company in this hub. Detailed company information can be retrieved using this UUID by calling [GET companies/:company_id](http-companies--company_id-GET.md) in the response. |
 | notaryCompanyUid   string,null | The unique ID (UUID) of the company in this hub. Detailed company information can be retrieved using this UUID by calling [GET companies/:company_id](http-companies--company_id-GET.md) in the response. |
 | notaryContactId   string,null | The notary contact id. This is the ID of a contact managed by BIM360/Forma Admin. |
+| additionalOwners   object,null | Not relevant |
+| additionalArchitects   object,null | Not relevant |
 | additionalCollaborators   array: object | The additional collaborator company and contacts. |
 | companyId   string | The BIM360/Forma ID of the firm. |
 | companyUid   string,null | The unique ID (UUID) of the company in this hub. Detailed company information can be retrieved using this UUID by calling [GET companies/:company_id](http-companies--company_id-GET.md) in the response. |
@@ -182,6 +184,16 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
       "architectCompanyUid": "683904a0-47ce-4146-ac2d-a3840f00e0f4",
       "notaryCompanyUid": "683904a0-47ce-4146-ac2d-a3840f00e0f4",
       "notaryContactId": "716EF53CE6B1",
+      "additionalOwners": {
+        "ownerContractSignatoryId": "90A2FD749912",
+        "ownerChangeOrderContactId": "90A2FD749912",
+        "ownerBudgetPayAppContactId": "90A2FD749912"
+      },
+      "additionalArchitects": {
+        "architectContractSignatoryId": "90A2FD749912",
+        "architectChangeOrderContactId": "90A2FD749912",
+        "architectBudgetPayAppContactId": "90A2FD749912"
+      },
       "additionalCollaborators": [
         {
           "companyId": "GF8XKPKWM38E",

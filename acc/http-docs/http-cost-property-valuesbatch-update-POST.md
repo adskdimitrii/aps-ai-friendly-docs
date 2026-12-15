@@ -10,7 +10,7 @@ POST
 
 # v1/containers/{containerId}/property-values:batch-update
 
-Updates the existing values of multiple custom attributes associated with an item such as a Budget, Contract, Cost Item, PCO, and so on.
+Batch updates custom attribute values for multiple items in a single request. Use this endpoint to efficiently update properties across various item types including budgets, contracts, cost items, PCOs, and other entities. Supports up to 200 items per request.
 
   Note that this endpoint is compatible with both BIM 360 and Forma projects.
 
@@ -50,7 +50,7 @@ The values of the properties.
 | --- | --- |
 | associationType*   enum:string | The type of item to which it is associated. Possible values: `Budget`, `Contract`, `ScheduleOfValue`, `FormInstance`, `CostItem`, `Payment`, `MainContract`, `BudgetPayment`, `Expense`, `CostPayment`, `ExpenseItem`, `PaymentItem`, `OCO`, `RCO`, `SCO`, `PCO`, `RFQ`, `DistributionItem`, `BudgetTransfer`, `Fee` |
 | propertyDefinitionId*   string: UUID | ID of the custom attribute definition. |
-| value*   string,null,number,boolean | Value of the custom attribute associated to an item. |
+| value*   string,null,number,boolean,array | The value assigned to this custom attribute. For multi-select attributes (where the definition `type` is `multi_option`), send as an array where each element corresponds to one of the definition’s configured `options`. An empty array clears the value and is persisted as an empty string. |
 
 * Required
 
@@ -79,7 +79,7 @@ The values of the properties.
 | position   number | The order of the custom attribute displayed in the BIM 360 Cost Management. Inherited from the custom attribute definition. |
 | propertyDefinitionId   string: UUID | The ID of the custom attribute definition. This is the ID from `/properties`. |
 | type   string | The type of the custom attribute. Inherited from the custom attribute definition. |
-| value   string | The value of the custom attribute. |
+| value   string,array,null,number,boolean | The assigned value for this custom attribute instance. For `multi_option` attributes, this is an array of selected choice values; for all other types, it’s a single value matching the definition’s type. Can be null if the attribute is not set. |
 
 ## [Example](#example)
 

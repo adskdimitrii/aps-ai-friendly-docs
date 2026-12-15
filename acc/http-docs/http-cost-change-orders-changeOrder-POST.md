@@ -39,7 +39,7 @@ Create a new change order (typically a PCO) to initiate a change.
 
 | containerId   string: UUID | The ID of the project (the container ID is the same as the project ID). To obtain the project ID, see [GET projects](http-admin-accounts-accountidprojects-GET.md). |
 | --- | --- |
-| changeOrder   enum:string | The change order type. Possible values: `pco`, `rfq`, `rco`, `oco`, `sco`. |
+| changeOrder   enum:string | The type of change order. Possible values are `pco` (Potential Change Order), `rfq` (Request for Quote), `rco` (Request for Change Order), `oco` (Owner Change Order), and `sco` (Subcontractor Change Order). |
 
 ### Request
 
@@ -128,7 +128,7 @@ Expand all
 | position   number | The order of the custom attribute displayed in the BIM 360 Cost Management. Inherited from the custom attribute definition. |
 | propertyDefinitionId   string: UUID | The ID of the custom attribute definition. This is the ID from `/properties`. |
 | type   string | The type of the custom attribute. Inherited from the custom attribute definition. |
-| value   string | The value of the custom attribute. |
+| value   string,array,null,number,boolean | The assigned value for this custom attribute instance. For `multi_option` attributes, this is an array of selected choice values; for all other types, it’s a single value matching the definition’s type. Can be null if the attribute is not set. |
 | costItems   array: object | The cost items in the change order. |
 | id   string | The system ID of the cost item. |
 | includeMarkup   boolean,null | Used to indicate whether the cost items amounts estimated, proposed, submitted, approved, include the markups. |

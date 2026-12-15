@@ -25,7 +25,7 @@ For more details about reviews, see the [Help documentation](https://help.autode
 
 | Method and URI | GET https://developer.api.autodesk.com/construction/reviews/v1/projects/{projectId}/reviews/{reviewId}/progress |
 | --- | --- |
-| Authentication Context | User context optional |
+| Authentication Context | Application or user-delegated (accepts both two-legged and three-legged access tokens) |
 | Required OAuth Scopes | `data:read` |
 | Data Format | JSON |
 
@@ -33,8 +33,10 @@ For more details about reviews, see the [Help documentation](https://help.autode
 
 ## [Headers](#headers)
 
-- Authorization*string Must be `Bearer <token>`, where `<token>` is a two-legged access token obtained via a [Client Credentials Grant flow](../../oauth/how-to-docs/get-2-legged-token.md), or a three-legged access token obtained via an [Authorization Code flow](../../oauth/how-to-docs/get-3-legged-token.md) or a [Secure Service Account (SSA) flow](../../ssa/tutorials-docs/getting-started-with-ssa-task3-generate-3-legged-access-token.md). The SSA flow is designed for headless server-to-server operations. While it functions like a two-legged flow (no user interaction), it is classified as three-legged because it preserves user context.
-- x-user-idstring The ID of a user on whose behalf the request is made. Your application has access to all users specified by the administrator in the SaaS Integrations UI. Use this header to specify which user should be affected by the request. This header is only required when using two-legged authentication. It is not needed for three-legged authentication.Only user’s Autodesk ID (`autodeskId`) can be accepted.
+| Authorization*   string | Must be `Bearer <token>`, where `<token>` is a two-legged access token obtained via a [Client Credentials Grant flow](../../oauth/how-to-docs/get-2-legged-token.md), or a three-legged access token obtained via an [Authorization Code flow](../../oauth/how-to-docs/get-3-legged-token.md) or a [Secure Service Account (SSA) flow](../../ssa/tutorials-docs/getting-started-with-ssa-task3-generate-3-legged-access-token.md). <br>The SSA flow is designed for headless server-to-server operations. While it functions like a two-legged flow (no user interaction), it is classified as three-legged because it preserves user context. |
+| --- | --- |
+| x-user-id   string | The Autodesk ID of the user on whose behalf the request is made. Use this header to specify which user should be affected by the request. Your application must be configured to act on behalf of that user. <br>This header is only required when using two-legged authentication. It is not needed for three-legged authentication.<br>Only the user’s Autodesk ID (`autodeskId`) can be accepted. |
+| x-ads-region   string | The region to which your request should be routed. If not set, the request is routed automatically but may incur a small latency increase. <br>Possible values: `US`, `EMEA`. For the full list of supported regions, see the [Regions](https://aps.autodesk.com/en/docs/acc/v1/overview/acc-regions/) page. |
 
 * Required
 
@@ -42,7 +44,7 @@ For more details about reviews, see the [Help documentation](https://help.autode
 
 ## [URI Parameters](#uri-parameters)
 
-- projectIdstring: UUID The ID of the project. Use the [Data Management API](https://aps.autodesk.com/en/docs/data/v2/) to retrieve the project ID. For more information, see the [Retrieve a Project ID](https://forge.autodesk.com/en/docs/acc/v1/tutorials/getting-started/retrieve-account-and-project-id/) tutorial. You can provide the project ID with or without the “**b.**" prefix.
+- projectIdstring The ID of the project. Use the [Data Management API](https://aps.autodesk.com/en/docs/data/v2/) to retrieve the project ID. For more information, see the [Retrieve a Project ID](https://forge.autodesk.com/en/docs/acc/v1/tutorials/getting-started/retrieve-account-and-project-id/) tutorial. You can provide the project ID with or without the “**b.**" prefix.
 
 - Example with prefix: **b.563a4c30-e30d-4869-ac02-2a18b6447abe**
 - Example without prefix: **563a4c30-e30d-4869-ac02-2a18b6447abe**
@@ -63,9 +65,18 @@ For more details about reviews, see the [Help documentation](https://help.autode
 | 200   OK | The review progress was retrieved successfully. |
 | --- | --- |
 | 400   Bad Request | Bad request. The input parameters were invalid. |
+| 401   Unauthorized | Authentication failed. Required authentication headers are missing or invalid. |
 | 403   Forbidden | Forbidden. The user does not have permission to access this resource. |
 | 404   Not Found | Not found. The resource does not exist or is inaccessible. |
+| 429   Too Many Requests | Rate limit exceeded. Retry after the number of seconds in the Retry-After response header. |
 | 500   Internal Server Error | An unexpected server error occurred. |
+
+### Response
+
+## [Header (429)](#header-429)
+
+| Retry-After   integer | Seconds to wait before retrying the request. |
+| --- | --- |
 
 ### Response
 

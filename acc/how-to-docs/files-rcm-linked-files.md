@@ -20,6 +20,7 @@ Each time you retrieve the signed URLs, they are newly generated and valid for 1
 - Acquire a [3-legged OAuth token](../../oauth/how-to-docs/get-3-legged-token.md) with the `data:read` scope.
 - Verify that you have access to the relevant Forma or BIM 360 hub, project, and folder.
 - Ensure that the Revit model has been published to the cloud from Revit, and that it is a Cloud Workshared model.
+- Ensure that the requesting user has download permission to the published host model and to each linked Revit model you want to retrieve; linked models for which the user lacks permission are omitted from the results.
 
 ## [Step 1: Find the Hub ID for the BIM 360 or Forma Hub](#step-1-find-the-hub-id-for-the-bim-360-or-forma-hub)
 
@@ -287,6 +288,8 @@ Use the project ID (`b.12cd67f0-07e5-4e54-b66b-fb8d1785357a`) and the version ID
 - Any Revit files that are linked into that version of the model.
 
 Make sure the version ID in the request URL is URL-encoded.
+
+Note: The response includes only linked Revit models that the requesting user has download permission to access. Linked models without sufficient access are omitted from the response.
 
 ### Request
 

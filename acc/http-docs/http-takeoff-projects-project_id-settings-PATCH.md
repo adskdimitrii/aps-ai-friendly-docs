@@ -12,7 +12,7 @@ PATCH
 
 Updates the measurement system settings for a project.
 
-For more information about measurement system settings, see the [Forma Configure Takeoff Settings](https://help.autodesk.com/view/TAKEOFF/ENU/?guid=Configure_Takeoff_Settings) help documentation.
+For more information about measurement system settings, see the [Forma Configure Takeoff Settings](https://help.autodesk.com/view/TAKEOFF/ENU/?guid=Takeoff_General_Settings) help documentation.
 
 Note that settings for Takeoff cannot be changed once takeoff types and items have been created in the project.
 

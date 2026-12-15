@@ -18,7 +18,7 @@ Retrieves a project specified by project ID. You can find the project ID by call
 
 | Method and URI | GET https://developer.api.autodesk.com/construction/admin/v1/projects/:projectId |
 | --- | --- |
-| Authentication Context | User context optional |
+| Authentication Context | Application or user-delegated (accepts both two-legged and three-legged access tokens) |
 | Required OAuth Scopes | `account:read` |
 | Data Format | JSON |
 
@@ -37,14 +37,14 @@ Retrieves a project specified by project ID. You can find the project ID by call
 
 ## [URI Parameters](#uri-parameters)
 
-| projectId   string: UUID | The ID of the project. This corresponds to project ID in the [Data Management API](https://aps.autodesk.com/en/docs/data/v2/). To convert a project ID in the Data Management API into a project ID in the Forma API you need to remove the “**b.**" prefix. For example, a project ID of `b.a4be0c34a-4ab7` translates to a project ID of `a4be0c34a-4ab7`. |
+| projectId   string: UUID | The ID of the project. This corresponds to the project ID in the [Data Management API](https://aps.autodesk.com/en/docs/data/v2/). To convert a project ID in the Data Management API into a project ID in the Forma API, remove the “**b.**" prefix. For example, `b.a4be0c34a-4ab7` becomes `a4be0c34a-4ab7`. |
 | --- | --- |
 
 ### Request
 
 ## [Query String Parameters](#query-string-parameters)
 
-| fields   array: string | A comma-separated list of the project fields to include in the response. Default value: all fields. <br>Possible values: `accountId`, `addressLine1`, `addressLine2`, `businessUnitId`, `city`, `companyCount`, `constructionType`, `country`, `createdAt`, `deliveryMethod`, `endDate`, `imageUrl`, `jobNumber`, `lastSignIn`, `latitude`, `longitude`, `memberCount`, `name`, `platform`, `postalCode`, `products`, `projectValue`, `sheetCount`, `startDate`, `stateOrProvince`, `status`, `thumbnailImageUrl`, `timezone`, `type` and `updatedAt`. |
+| fields   array: string | A comma-separated list of the project fields to include in the response. Default value: all fields. <br>Possible values: `accountId`, `addressLine1`, `addressLine2`, `businessUnitId`, `city`, `clientCompanyId`, `companyCount`, `constructionType`, `country`, `createdAt`, `deliveryMethod`, `description`, `endDate`, `erpId`, `erpIntegration`, `imageUrl`, `jobNumber`, `lastSignIn`, `latitude`, `longitude`, `memberCount`, `name`, `personalProjectDetails`, `platform`, `postalCode`, `products`, `projectValue`, `scheduledDeletion`, `sheetCount`, `startDate`, `stateOrProvince`, `status`, `thumbnailImageUrl`, `timezone`, `type` and `updatedAt`. |
 | --- | --- |
 
 ### Response
@@ -80,7 +80,7 @@ Expand all
 | projectValue   object | Contains details about the estimated cost of the project, including the amount (`value`) and the currency (`currency`). |
 | value   number | The estimated cost of the project, based on the `currency` specified in the currency field. Default: `0`. |
 | currency   enum:string | The currency of the project value. Default: `USD`. Possible values: `AED`, `AFN`, `ALL`, `AMD`, `ANG`, `AOA`, `ARS`, `AUD`, `AWG`, `AZN`, `BAM`, `BBD`, `BDT`, `BGN`, `BHD`, `BIF`, `BMD`, `BND`, `BOB`, `BOV`, `BRL`, `BSD`, `BTN`, `BWP`, `BYN`, `BYR`, `BZD`, `CAD`, `CDF`, `CHE`, `CHF`, `CHW`, `CLF`, `CLP`, `CNY`, `COP`, `COU`, `CRC`, `CUC`, `CUP`, `CVE`, `CZK`, `DJF`, `DKK`, `DOP`, `DZD`, `EEK`, `EGP`, `ERN`, `ETB`, `EUR`, `FJD`, `FKP`, `GBP`, `GEL`, `GHS`, `GIP`, `GMD`, `GNF`, `GTQ`, `GYD`, `HKD`, `HNL`, `HRK`, `HTG`, `HUF`, `IDR`, `ILS`, `INR`, `IQD`, `IRR`, `ISK`, `JMD`, `JOD`, `JPY`, `KES`, `KGS`, `KHR`, `KMF`, `KPW`, `KRW`, `KWD`, `KYD`, `KZT`, `LAK`, `LBP`, `LKR`, `LRD`, `LSL`, `LTL`, `LVL`, `LYD`, `MAD`, `MDL`, `MGA`, `MKD`, `MMK`, `MNT`, `MOP`, `MRU`, `MUR`, `MVR`, `MWK`, `MXN`, `MXV`, `MYR`, `MZN`, `NAD`, `NGN`, `NIO`, `NOK`, `NPR`, `NZD`, `OMR`, `PAB`, `PEN`, `PGK`, `PHP`, `PKR`, `PLN`, `PYG`, `QAR`, `RON`, `RSD`, `RUB`, `RWF`, `SAR`, `SBD`, `SCR`, `SDG`, `SEK`, `SGD`, `SHP`, `SLE`, `SLL`, `SOS`, `SRD`, `SSP`, `STN`, `SVC`, `SYP`, `SZL`, `THB`, `TJS`, `TMT`, `TND`, `TOP`, `TRL`, `TRY`, `TTD`, `TWD`, `TZS`, `UAH`, `UGX`, `USD`, `USN`, `UYI`, `UYU`, `UYW`, `UZS`, `VED`, `VES`, `VND`, `VUV`, `WST`, `XAF`, `XAG`, `XAU`, `XBA`, `XBB`, `XBC`, `XBD`, `XCD`, `XDR`, `XOF`, `XPD`, `XPF`, `XPT`, `XSU`, `XTS`, `XUA`, `XXX`, `YER`, `ZAR`, `ZMW`, `ZWL` |
-| status   enum:string | The status of the project. <br>Possible values: `active`, `pending`, `archived` and `suspended`. |
+| status   enum:string | The status of the project. <br>Possible values: `active`, `pending`, `archived`, `suspended` and `pendingDelete`. `pendingDelete` projects are returned only when requested through `filter[status]`. |
 | jobNumber   string | A user-defined identifier for the project. This value is assigned when the project is created and can be used to filter projects. It supports partial matches when used with `filterTextMatch`. <br>Max length: 100 |
 | addressLine1   null,string | The first line of the project’s address. <br>Max length: 255 |
 | addressLine2   null,string | Additional address details for the project location. <br>Max length: 255 |
@@ -102,12 +102,16 @@ Expand all
 | accountId   string: UUID | The hub ID associated with the project. |
 | sheetCount   null,integer | The total number of sheets associated with the project. <br>Note that this field is relevant only in responses. It is ignored in requests. |
 | platform   enum:string | The APS platform where the project is stored. Possible values: `acc`, `bim360`. <br>Note that this field is relevant only in responses. It is ignored in requests. |
+| clientCompanyId   null,string | The ID of the client company that the project is associated with. `null` if no client company is set. |
+| description   null,string | A description of the project. <br>Max length: 1000 |
+| erpId   null,string | The ID of the project in the ERP system. `null` if the project is not linked to one. <br>Max length: 60 |
+| erpIntegration   null,boolean | Whether ERP integration is enabled for the project. |
 | businessUnitId   string: UUID | The ID of the business unit that the project is associated with. |
 | lastSignIn   datetime: ISO 8601 | The timestamp of the last time someone signed into the project. |
 | memberGroupId   string | Not relevant <br>Max length: 25 |
 | adminGroupId   string | Not relevant <br>Max length: 25 |
 | products   array | An array of the product objects associated with the project. <br>Note that this array is relevant only in responses. It is ignored in requests.<br>When a project is created, every product in the same hub as the project is activated for the project. You can call [PATCH users/:userId](https://aps.autodesk.com/en/docs/acc/v1/reference/http/admin-projects-projectId-users-userId-PATCH/) to separately activate one or more of the returned products for each user assigned to the project. |
-| key   enum:string | A machine-readable identifier for the product (e.g., docs, build). <br>Each product has a unique key used throughout the API for identification, filtering, and integration logic (e.g., in query parameters like `filter[key]`).<br>Possible values: Forma - `autoSpecs`, `build`, `cost`, `designCollaboration`, `docs`, `insight`, `modelCoordination`, `projectAdministration`, and `takeoff`.<br>BIM 360 - `assets`, `costManagement`, `designCollaboration`, `documentManagement`, `field`, `fieldManagement`, `glue`, `insight`, `modelCoordination`, `plan`, `projectAdministration`, `projectHome`, `projectManagement`, and `quantification`.<br>Note that this endpoint returns only Forma products. Other endpoints, such as [GET projects](https://aps.autodesk.com/en/docs/acc/v1/reference/http/admin-accountsaccountidprojects-GET/) and [GET projects/:projectId](https://aps.autodesk.com/en/docs/acc/v1/reference/http/admin-projects-projectId-GET/), may return both Forma and BIM 360 projects. In those responses, product keys may include BIM 360 values. |
+| key   enum:string | A machine-readable identifier for the product (e.g., docs, build). <br>Each product has a unique key used throughout the API for identification, filtering, and integration logic (e.g., in query parameters like `filter[key]`).<br>Possible values: Forma - `autoSpecs`, `build`, `cost`, `designCollaboration`, `docs`, `insight`, `modelCoordination`, `projectAdministration`, `formaBidBoard` and `takeoff`.<br>BIM 360 - `assets`, `costManagement`, `designCollaboration`, `documentManagement`, `field`, `fieldManagement`, `glue`, `insight`, `modelCoordination`, `plan`, `projectAdministration`, `projectHome`, `projectManagement` and `quantification`.<br>Note that this endpoint returns only Forma products. Other endpoints, such as [GET projects](https://aps.autodesk.com/en/docs/acc/v1/reference/http/admin-accountsaccountidprojects-GET/) and [GET projects/:projectId](https://aps.autodesk.com/en/docs/acc/v1/reference/http/admin-projects-projectId-GET/), may return both Forma and BIM 360 projects. In those responses, product keys may include BIM 360 values. |
 | icon   string | The URL of the icon associated with the product. |
 | name   string | The name of the product. |
 | language   enum:string | The language for the project. Only valid for the `field` product. Possible values: `en`, `de`, `nl`, `zh`, `de-CH` |
@@ -115,6 +119,13 @@ Expand all
 | companyCount   int | The total number of companies associated with the project. <br>Note that this field is relevant only in responses. It is ignored in requests. |
 | memberCount   int | The total number of members on the project. <br>Note that this field is relevant only in responses. It is ignored in requests. |
 | templateId   string: UUID | The ID of the project that was used as a template to create this project. |
+| personalProjectDetails   object | Details about the personal project designation. Present only on personal projects; the property is absent on standard projects. |
+| assigneeUserId   string | The Oxygen user ID of the user this personal project is assigned to. |
+| scheduledDeletion   object | Details about the scheduled deletion of the project. Populated only while the project is in `pendingDelete` status; `null` otherwise. <br>The values are set when the project is marked for deletion and cleared when it is restored.<br>Note that this field is relevant only in responses. It is ignored in requests. |
+| date   datetime: ISO 8601 | The timestamp, in ISO 8601 format, when the recoverability grace period ends. After this point the project can no longer be restored. |
+| requestedBy   object | The user who marked the project for deletion. Captured at the time of the request and does not change afterward, even if the user is later removed from the account. `null` if the requester was not recorded. |
+| name   string | The full name of the user who marked the project for deletion. |
+| email   string | The email address of the user who marked the project for deletion. |
 
 ## [Example](#example)
 
@@ -164,6 +175,10 @@ curl -v 'https://developer.api.autodesk.com/construction/admin/v1/projects/367d5
   "accountId": "d73fc742-4538-401c-8d0f-853b49b750b2",
   "sheetCount": 512,
   "platform": "acc",
+  "clientCompanyId": "2f1b1c7e-3b6a-4a4f-9d52-7c1d6a0e8b11",
+  "description": "Three-story office building with underground parking.",
+  "erpId": "ERP-12345",
+  "erpIntegration": true,
   "businessUnitId": "802a4a61-3507-4d4e-8e3c-242a31cc0549",
   "lastSignIn": "2019-01-01T12:45:00.000Z",
   "memberGroupId": "3456542",
@@ -242,7 +257,17 @@ curl -v 'https://developer.api.autodesk.com/construction/admin/v1/projects/367d5
   ],
   "companyCount": 10,
   "memberCount": 100,
-  "templateId": null
+  "templateId": null,
+  "personalProjectDetails": {
+    "assigneeUserId": "BVTJZEKHKAGQTGUJ"
+  },
+  "scheduledDeletion": {
+    "date": "2026-10-04T14:22:10.000Z",
+    "requestedBy": {
+      "name": "Jane Doe",
+      "email": "jane.doe@autodesk.com"
+    }
+  }
 }
 
 ```

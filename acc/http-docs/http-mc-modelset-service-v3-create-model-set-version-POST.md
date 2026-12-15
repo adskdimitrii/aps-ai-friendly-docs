@@ -32,7 +32,7 @@ The response contains information about the created model set job.
 
 | Authorization*   string | Must be `Bearer <token>`, where `<token>` is obtained via a [three-legged](../../oauth/how-to-docs/get-3-legged-token.md) OAuth flow. |
 | --- | --- |
-| x-ads-region   enum: string | The region to which your request should be routed. If not set, the request is routed automatically but may incur a small latency increase. <br>Possible values: `US`, `EMEA`. For the full list of supported regions, see the [Regions](https://aps.autodesk.com/en/docs/acc/v1/overview/acc-regions/) page. |
+| region   string | The region to which your request should be routed. If not set, the request is routed automatically but may incur a small latency increase. <br>For the full list of supported regions, see the [Regions](https://aps.autodesk.com/en/docs/acc/v1/overview/acc-regions/) page.<br>The API continues to support `x-ads-region` for backward compatibility. |
 
 * Required
 
@@ -54,7 +54,7 @@ The response contains information about the created model set job.
 | 401   Unauthorized | The provided bearer token is not valid. |
 | 403   Forbidden | The user or service represented by the bearer token does not have permission to perform this operation. |
 | 404   Not Found | The requested resource could not be found. |
-| 429   Too Many Requests | Rate limit exceeded; wait some time before retrying. The `Retry-After` header might provide the amount of the time to wait. |
+| 429   Too Many Requests | Rate limit exceeded. Wait some time before retrying. The `Retry-After` header might provide the amount of the time to wait. |
 | 500   Internal Server Error | An unknown error occurred on the server. |
 
 ### Response
@@ -68,7 +68,16 @@ Expand all
 | modelSetId   string: UUID | The GUID that uniquely identifies the model set associated with the job. |
 | resource   string | The resource associated with the job. |
 | createdIssueIds   array: string: UUID | If this job tracks the creation of model set inspection issues, the IDs of the created issues. |
-| status   enum: string | The current job status. Possible values: `Failed`, `Running`, `Succeeded`, `Archived`. |
+| status   enum: string | The current job status. <br>Possible values: `Failed`, `Running`, `Succeeded`, `Archived`. |
+| errors   array: object | Any errors the job encountered. <br>Min items: `1`. |
+| type   string | The error code. |
+| title   string | A short title for the error. |
+| detail   string | A more detailed, human readable description of the error, assuming that this message is not localized and is therefore EN-US. UI consumers can use the error.type value to provide a localized version of this error for presentation. |
+| errors   array: object | A set of specific validation errors that need to be fixed. |
+| field   string | The field which failed validation. |
+| title   string | A short title for the error. |
+| detail   string | A more detailed, human readable description of the error, assuming that this message is not localized and is therefore EN-US. UI consumers can use the error.type value to provide a localized version of this error for presentation. |
+| type   string | The error code. |
 | job   object | A job. |
 | operation   string | The operation associated with the job. |
 | seed   object | The JSON payload which seeded the job. |

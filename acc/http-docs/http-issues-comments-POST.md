@@ -1,4 +1,4 @@
-# projects/{projectId}/issues/{issueId}/comments
+# v1/projects/{projectId}/issues/{issueId}/comments
 
 Source: https://aps.autodesk.com/en/docs/acc/reference/http/issues-comments-POST/
 
@@ -8,11 +8,13 @@ Issue Comments
 
 POST
 
-# projects/{projectId}/issues/{issueId}/comments
+# v1/projects/{projectId}/issues/{issueId}/comments
 
 Creates a new comment under a specific issue.
 
 Creating comments for deleted issues is not allowed.
+
+This endpoint automatically triggers the `comment.created-1.0` webhook event (beta) when a new comment is created. If you’ve configured a webhook subscription for this event, your application will receive a notification. For more information, see the [Issues Webhooks section](https://aps.autodesk.com/en/docs/acc/v1/overview/field-guide/issues/#issues-webhooks) in the Field Guide.
 
 Note that this endpoint is not compatible with BIM 360 projects.
 
@@ -20,7 +22,7 @@ Note that this endpoint is not compatible with BIM 360 projects.
 
 | Method and URI | POST https://developer.api.autodesk.com/construction/issues/v1/projects/{projectId}/issues/{issueId}/comments |
 | --- | --- |
-| Authentication Context | User context required |
+| Authentication Context | User-delegated only (accepts only three-legged access tokens) |
 | Required OAuth Scopes | `data:write` |
 | Data Format | JSON |
 

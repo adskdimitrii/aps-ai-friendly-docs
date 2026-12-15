@@ -1,4 +1,4 @@
-# projects/{projectId}/issue-types
+# v1/projects/{projectId}/issue-types
 
 Source: https://aps.autodesk.com/en/docs/acc/reference/http/issues-issue-types-GET/
 
@@ -8,7 +8,7 @@ Issue Types
 
 GET
 
-# projects/{projectId}/issue-types
+# v1/projects/{projectId}/issue-types
 
 Retrieves a project’s categories and types. Note the following differences in terminology between the product and the API:
 
@@ -29,7 +29,7 @@ Note that this endpoint is not compatible with BIM 360 projects.
 
 | Method and URI | GET https://developer.api.autodesk.com/construction/issues/v1/projects/{projectId}/issue-types |
 | --- | --- |
-| Authentication Context | User context required |
+| Authentication Context | User-delegated only (accepts only three-legged access tokens) |
 | Required OAuth Scopes | `data:read` |
 | Data Format | JSON |
 

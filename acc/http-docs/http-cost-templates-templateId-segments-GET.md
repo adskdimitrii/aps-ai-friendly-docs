@@ -46,9 +46,9 @@ Retrieves all of the segments in a budget code template.
 | filter[name]   string | Returns only items with the specified name. For example, `filter[name]=Labor`. <br>Max length: 255 |
 | --- | --- |
 | filter[lastModifiedSince]   string | Returns only items that were modified since the specified date and time, in ISO 8601 format. For example, `filter[lastModifiedSince]=2020-03-01T13:00:00Z`. |
-| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
 | limit   int | The maximum number of records returned per page. Default: `100`. A page may contain fewer records than the limit if there are fewer matching items or if it is the last page of results. |
-| sort   string | Defines the sort order for the results. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name desc` sorts the results by name in descending order. |
+| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
+| sort   string | Sorts budget code segment results by the specified field in ascending or descending order. Supported fields: `id`, `name`, `type`, `length`, `position`, `isVariableLength`, `isLocked`, `isProjectSpecific`, `delimiter`, `sampleCode`, `createdAt`, `updatedAt`. Multiple comma separated attributes are supported. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name,createdAt desc`. |
 
 ### Response
 
@@ -88,7 +88,11 @@ Expand all
 | isVariableLength   boolean | Whether the segment is variable length. |
 | position   number | The order of the segment in the budget code template. |
 | sampleCode   string | A code sample for the segment used to demonstrate how the segment looks when displayed. |
+| source   string | Not relevant |
+| sourceReference   string,null | Not relevant |
+| lengthMode   string | Not relevant |
 | isLocked   boolean,null | The lock status of segment. |
+| isProjectSpecific   boolean,null | Not relevant |
 | createdAt   datetime: ISO 8601 | The date and time that the item was created, in ISO 8601 format. |
 | updatedAt   datetime: ISO 8601 | The date and time that the item was last updated, in ISO 8601 format. |
 
@@ -126,7 +130,11 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
       "isVariableLength": false,
       "position": 0,
       "sampleCode": 6656,
+      "source": "MASTER_LIST",
+      "sourceReference": "a2a9eb81-052b-4a18-9988-571e8134f98b",
+      "lengthMode": "EXACT_MATCH",
       "isLocked": false,
+      "isProjectSpecific": false,
       "createdAt": "2019-01-06T01:24:22.678Z",
       "updatedAt": "2019-09-05T01:00:12.989Z"
     }

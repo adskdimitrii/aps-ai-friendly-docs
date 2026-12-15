@@ -1,4 +1,4 @@
-# projects/{projectId}/issue-attribute-definitions
+# v1/projects/{projectId}/issue-attribute-definitions
 
 Source: https://aps.autodesk.com/en/docs/acc/reference/http/issues-issue-attribute-definitions-GET/
 
@@ -8,7 +8,7 @@ Issue Attribute Definitions
 
 GET
 
-# projects/{projectId}/issue-attribute-definitions
+# v1/projects/{projectId}/issue-attribute-definitions
 
 Retrieves information about issue custom attributes (custom fields) for a project, including the custom attribute title, description and type.
 
@@ -24,7 +24,7 @@ Note that this endpoint is not compatible with BIM 360 projects.
 
 | Method and URI | GET https://developer.api.autodesk.com/construction/issues/v1/projects/{projectId}/issue-attribute-definitions |
 | --- | --- |
-| Authentication Context | User context required |
+| Authentication Context | User-delegated only (accepts only three-legged access tokens) |
 | Required OAuth Scopes | `data:read` |
 | Data Format | JSON |
 
@@ -83,7 +83,7 @@ Expand all
 | containerId   string: UUID | Not relevant |
 | title   string | The title of the custom attribute. <br>Max length: 100 |
 | description   string | The description of the custom attribute. <br>Max length: 500 |
-| dataType   enum:string | The type of custom attribute. Possible values: `list`, `text`, `paragraph`, `numeric`. |
+| dataType   string | The type of custom attribute. Possible values: `list`, `text`, `paragraph`, `numeric`. Note that additional values may be added in the future. |
 | metadata   object | The metadata object; only relevant for `list` custom attributes. |
 | list   object | The list object. |
 | options   array: object | The options object. |

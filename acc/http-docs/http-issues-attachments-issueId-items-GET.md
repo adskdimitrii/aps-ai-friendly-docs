@@ -20,7 +20,7 @@ For details about downloading an attachment, see the [Download Issue Attachment]
 
 | Method and URI | GET https://developer.api.autodesk.com/construction/issues/v1/projects/{projectId}/attachments/{issueId}/items |
 | --- | --- |
-| Authentication Context | User context required |
+| Authentication Context | User-delegated only (accepts only three-legged access tokens) |
 | Required OAuth Scopes | `data:read` |
 | Data Format | JSON |
 
@@ -62,7 +62,7 @@ Expand all
 | attachmentId   string: UUID | The unique identifier for the attachment, set by the client when creating the attachment reference. This can be any unique GUID, but it is recommended to use the OSS storage GUID. |
 | displayName   string | The human-readable display name for the attachment, including the file extension (for example, `.pdf`, `.jpg`, `.dwg`). This name appears in the Forma web UI and is used when downloading the file from the issue. |
 | fileName   string | The unique filename of the attachment, as stored in Autodesk Forma Data Management (OSS). This is the name assigned to the uploaded file in the system, typically formatted as {attachmentId}.{fileExtension}. |
-| attachmentType   enum:string | The type of attachment. For issue attachments, this value is always `issue-attachment`. Will always be: `issue-attachment` |
+| attachmentType   string | The type of attachment. For issue attachments, this value is always `issue-attachment`. Note that additional values may be added in the future. |
 | storageUrn   string | The Object Storage Service (OSS) URN identifying where the attachment file is stored in Autodesk’s cloud infrastructure. Use this value when downloading the file (see the Download Issue Attachment </en/docs/acc/v1/tutorials/issues/download-issue-attachments/>_ tutorial). |
 | fileSize   int | The size of the file in bytes. |
 | fileType   string | The file extension (without the dot), for example `pdf` or `jpg`. |

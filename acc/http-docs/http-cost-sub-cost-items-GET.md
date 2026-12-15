@@ -46,9 +46,9 @@ For more information about cost and sub cost items, see the [Help documentation]
 
 | filter[type]   enum:string | The type of the value to break down. Possible values: `estimated`, `proposed`, `submitted`, `approved`, `committed` |
 | --- | --- |
-| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
 | limit   int | The maximum number of records returned per page. Default: `100`. A page may contain fewer records than the limit if there are fewer matching items or if it is the last page of results. |
-| sort   string | Defines the sort order for the results. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name desc` sorts the results by name in descending order. |
+| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
+| sort   string | Field to sort sub cost item results by. Only fields stored at the sub cost item database level are supported. Allowed values: `name`, `position`, `value`, `createdAt`, `updatedAt`. Multiple comma separated attributes are supported. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name,createdAt desc`. |
 
 ### Response
 
@@ -90,6 +90,7 @@ Expand all
 | unitPrice   number,string,null | The price per individual unit of the sub cost item. |
 | unit   string | The unit of measurement for the sub cost item. This value is configured in the `Unit of measure` settings for the project. Common units include `ea` (Each), `gal` (Gallon), and various volume, length, and time measurements. <br>Max length: 1024 |
 | value   number,string,null | The total value of the sub cost item, calculated as `quantity` * `unitPrice`. |
+| sovId   string,null | Not relevant |
 | createdAt   datetime: ISO 8601 | The date and time that the item was created, in ISO 8601 format. |
 | updatedAt   datetime: ISO 8601 | The date and time that the item was last updated, in ISO 8601 format. |
 
@@ -129,6 +130,7 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
       "unitPrice": "1000.0000",
       "unit": "ea",
       "value": "1000.0000",
+      "sovId": "8f127780-96d6-11e8-81a8-cd51c63a9484",
       "createdAt": "2019-01-06T01:24:22.678Z",
       "updatedAt": "2019-09-05T01:00:12.989Z"
     }

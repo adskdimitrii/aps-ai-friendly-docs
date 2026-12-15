@@ -27,7 +27,7 @@ To make a data request, you’ll have to provide request parameter values that c
 
 `projectId` specifies which project to extract data from. Usage depends on the permissions level of the authenticated user:
 :   * Executive Overview permissions — (optional) If neither `projectId` or `projectIdList` is specified, the request will apply to all projects in the user’s account/hub.
-      * Project Administrator permissions — (required) If neither `projectId` or [``](#id1)projectIdList` is specified, the request will fail.
+      * Project Administrator permissions — (required) If neither `projectId` or `projectIdList` is specified, the request will fail.
 
 - `projectIdList` specifies the list of projects to extract data from. `projectId` can be omitted if `projectIdList` is used. If both are provided, `projectIdList` takes precedence. The user needs to have either Executive Overview permission, or Project Administrator permission in all the projects provided in the list. Otherwise, the request will fail.
 - `projectStatus` specifies the scope of the projects based on the project status. Use `active` if only data extraction from active projects is required.

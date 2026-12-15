@@ -46,11 +46,12 @@ Retrieves the expense items and subitems of the specified expenses for a given p
 | --- | --- |
 | filter[id]   array: string: uuid | Returns only the items that are identified by the provided list of item IDs. Separate multiple IDs with commas. For example, `filter[id]=id1,id2`. |
 | filter[lastModifiedSince]   string | Returns only items that were modified since the specified date and time, in ISO 8601 format. For example, `filter[lastModifiedSince]=2020-03-01T13:00:00Z`. |
-| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
 | limit   int | The maximum number of records returned per page. Default: `100`. A page may contain fewer records than the limit if there are fewer matching items or if it is the last page of results. |
-| sort   string | Defines the sort order for the results. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name desc` sorts the results by name in descending order. |
-| filter[externalSystem]   string | The name of the external ERP system. Use this name to identify or search within the integrated system. For example, `filter[externalSystem]=Sage300`. <br>Max length: 255 |
-| filter[externalId]   array: string | The ID of the item in the external ERP system. Use this ID to track or look up data in an integrated ERP system. For example, `filter[externalId]=id1,id2`. |
+| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
+| sort   string | Sorts expense item results by an expense-item-level field in ascending or descending order. Supported fields: `id`, `contractId`, `budgetId`, `number`, `name`, `description`, `scope`, `quantity`, `unit`, `unitPrice`, `amount`, `note`, `exchangeRate`, `originalExchangeRate`, `createdAt`, `updatedAt`, `integrationState`, `integrationStateChangedAt`, `integrationStateChangedBy`, `externalSystem`, `externalId`, `lastSyncTime`, `externalMessage`. Multiple comma separated attributes are supported. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name,createdAt desc`. |
+| filter[externalSystem]   string | Filters results to only include items from the specified external ERP system. Use this to identify or search for items synchronized from a particular integrated system. For example, `filter[externalSystem]=Sage300`. <br>Max length: 255 |
+| filter[externalId]   array: string | Filters results to only include items identified by the specified external ERP system IDs. Use this ID to track or correlate data with an integrated ERP system. Separate multiple IDs with commas. For example, `filter[externalId]=id1,id2`. |
+| filter[segmentCode]   array: string | Filters results to budgets or budget-linked entities (cost items, expense items, payment items) matching specified segment codes. Format each filter as `<segment name>:<segment code>`. <br>Segment names are resolved at query time to the project’s budget code structure. Matching is case-insensitive on segment name and exact on segment code; partial matches are not supported.<br>For partner integrations, use stable segment names agreed in the integration template (for example, `CSI`, `Division`, `Cost Type`).<br>Multiple codes for the same segment are combined with OR. For example, `filter[segmentCode]=CSI:03,04` matches CSI code `03` or `04`. Multiple segment groups are combined with AND. For example, `filter[segmentCode]=CSI:03,04,Division:10` matches (CSI is `03` or `04`) and Division is `10`.<br>When segment names or codes contain a colon, double-URL-encode them. For example, `filter[segmentCode]=CSI:033000` or `filter[segmentCode]=Cost%253ACenter:03%253A30%253A00`.<br>On budget-linked entities, matching budget IDs are resolved first and applied as an additional `filter[budgetId]`.<br>If the project has more than one segment with the same name, this filter fails. For example, `filter[segmentCode]=CSI:001` fails when the project has two segments both named `CSI`. |
 
 ### Response
 
@@ -96,6 +97,9 @@ Expand all
 | exchangeRate   number,string,null | The exchange rate that applies to the expense item’s base currency price. For example, provide the value `0.7455` for a foreign currency that’s worth `0.7455` of your base currency. Default:`1`. It’s also `1` if multi-currency is not enabled. |
 | originalExchangeRate   number,string,null | The original exchange rate from the expense item’s associated contract. Default:`1`. It’s also `1` if multi-currency is not enabled. |
 | realizedGainOrLoss   number,string,null | The gain or loss on the expense item, calculated as follows:`amount * exchangeRate / originalExchangeRate - amount` |
+| customColumns   object | Not relevant |
+| budget   object | Not relevant |
+| contract   object | Not relevant |
 | externalId   string | The identifier assigned to an item in its original external ERP system. Use this ID to track and look up data within the integrated system. Note that this value comes from the item’s ID in the external system. <br>Max length: 255 |
 | externalSystem   string | The name of the external ERP system integrated with Cost Management. Use this name to identify and search for data within the integrated system. <br>Max length: 255 |
 | externalMessage   string | A message generated by the external ERP system that explains the sync status of the integration. For example, common values include `success` or `fail` to indicate the result of the integration operation. <br>Max length: 255 |
@@ -146,6 +150,10 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
       "exchangeRate": "1.0000",
       "originalExchangeRate": "1.0000",
       "realizedGainOrLoss": "1000.0000",
+      "customColumns": {
+        "budget": {},
+        "contract": {}
+      },
       "externalId": "10010-99-AB",
       "externalSystem": "Sage300",
       "externalMessage": "Success.",

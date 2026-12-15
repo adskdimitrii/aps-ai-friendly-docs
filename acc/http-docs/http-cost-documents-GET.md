@@ -44,7 +44,7 @@ Gets generated documents.
 
 | associationId*   array: string | The object ID of the item is associated to. For example, ID of the budget, contract or cost item. Use comma separated string for multiple IDs. |
 | --- | --- |
-| associationType*   enum:string | The type of the item is associated to. Possible values `Budget`, `Contract`, `CostItem`, `FormInstance`, `Payment`, `BudgetPayment`, `Expense`, `OCO`, `SCO`. |
+| associationType*   enum:string | The type of item that is associated with the instance. Possible values include `Budget`, `Contract`, `CostItem`, `FormInstance`, `Payment`, `BudgetPayment`, `Expense`, and various change order types (`OCO`, `SCO`, `RFQ`, `RCO`, `PCO`). |
 | filter[latest]   boolean | Filter to get only the latest version of a document if it has been generated multiple times. For example, filter[latest]=true. This is deprecated as we’ll always response the latest document. |
 | filter[signed]   boolean | Filter to get only documents that have been signed. For example, filter[signed]=true. This is deprecated. |
 

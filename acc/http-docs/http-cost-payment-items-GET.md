@@ -46,9 +46,11 @@ Retrieves payment items in the given project based on `associationId` and `payme
 | --- | --- |
 | filter[paymentId]   array: string: uuid | Return only the payment items that are associated with the payments identified by the provided list of payment IDs. Separate multiple IDs with commas. For example, `filter[id]=id1,id2`. |
 | filter[associationType]   array: string | Return only the payment items that are associated with the type of original entities specified. For example, `filter[associationType]=SOV,SCO`. Possible values for cost payment: `SOV,SCO,CostItem,MaterialsOnSite`, and budget payments: `MainContractItem,OCO,CostItem,SubCostItem,MaterialsOnSite`. |
-| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
+| filter[budgetId]   array: string: uuid | Returns only tracking item instances that belong to the budgets identified by the provided list of budget IDs (separated with commas). For example, `filter[budgetId]=id1,id2`. Note that you can return the instances that are not linked to any budget using `filter[budgetId]=blank`. To find budget IDs, call [GET budgets](http-cost-budgets-GET.md) and inspect `results.id` in the response. |
+| filter[segmentCode]   array: string | Filters results to budgets or budget-linked entities (cost items, expense items, payment items) matching specified segment codes. Format each filter as `<segment name>:<segment code>`. <br>Segment names are resolved at query time to the project’s budget code structure. Matching is case-insensitive on segment name and exact on segment code; partial matches are not supported.<br>For partner integrations, use stable segment names agreed in the integration template (for example, `CSI`, `Division`, `Cost Type`).<br>Multiple codes for the same segment are combined with OR. For example, `filter[segmentCode]=CSI:03,04` matches CSI code `03` or `04`. Multiple segment groups are combined with AND. For example, `filter[segmentCode]=CSI:03,04,Division:10` matches (CSI is `03` or `04`) and Division is `10`.<br>When segment names or codes contain a colon, double-URL-encode them. For example, `filter[segmentCode]=CSI:033000` or `filter[segmentCode]=Cost%253ACenter:03%253A30%253A00`.<br>On budget-linked entities, matching budget IDs are resolved first and applied as an additional `filter[budgetId]`.<br>If the project has more than one segment with the same name, this filter fails. For example, `filter[segmentCode]=CSI:001` fails when the project has two segments both named `CSI`. |
 | limit   int | The maximum number of records returned per page. Default: `100`. A page may contain fewer records than the limit if there are fewer matching items or if it is the last page of results. |
-| sort   string | Defines the sort order for the results. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name desc` sorts the results by name in descending order. |
+| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
+| sort   string | Sorts results by one or more fields. Each field can be sorted in `asc` (ascending, default) or `desc` (descending) order. Multiple comma-separated fields are supported. For example, `sort=name,createdAt desc`. |
 
 ### Response
 
@@ -98,6 +100,11 @@ Expand all
 | budgetTransfersQuantity   number | Not relevant |
 | budgetTransfersUnitPrice   number,string,null | Not relevant |
 | budgetTransfers   number,string,null | Not relevant |
+| changeOrdersQuantity   number | Not relevant |
+| changeOrdersUnit   string,null | Not relevant |
+| changeOrdersUnitPrice   number,string,null | Not relevant |
+| changeOrders   number,string,null | Not relevant |
+| changeOrdersForeignCurrency   number,string,null | Not relevant |
 | previousQuantity   number | The quantity of total work completed prior to this period. |
 | previousUnitPrice   number,string,null | The unit price of total work completed prior to this period. |
 | previousAmount   number,string,null | The amount of total work completed prior to this period. |
@@ -128,6 +135,8 @@ Expand all
 | previousCompletedWorkRetained   number,string,null | Not relevant |
 | previousCompletedWorkRetainedForeignCurrency   number,string,null | Not relevant |
 | completedWorkRetainedPercent   number | Not relevant |
+| completedWorkRetainedPercentBase   number | Not relevant |
+| completedWorkRetainedPercentRoundingAdjust   number,string,null | Not relevant |
 | completedWorkRetained   number,string,null | Not relevant |
 | completedWorkReleased   number,string,null | The retained amount of total work completed released in this period. |
 | completedWorkRetentionPercent   number | The percentage of total work completed retained in this application. |
@@ -138,6 +147,8 @@ Expand all
 | previousMaterialsRetained   number,string,null | Not relevant |
 | previousMaterialsRetainedForeignCurrency   number,string,null | Not relevant |
 | materialsRetainedPercent   number | Not relevant |
+| materialsRetainedPercentBase   number | Not relevant |
+| materialsRetainedPercentRoundingAdjust   number,string,null | Not relevant |
 | materialsRetained   number,string,null | The amount of the materials (stored or billed) retained in this application. |
 | materialsReleased   number,string,null | The retained amount of the materials (stored or billed) released in this period. |
 | materialsOnStoreReleased   number,string,null | The retained amount of the materials (stored or billed) released in this period. This parameter is deprecated, use materialsReleased. |
@@ -178,6 +189,8 @@ Expand all
 | canDelete   boolean | Indicate if this payment item can be deleted. |
 | isPrivate   boolean,null | Indicate if this payment item should be exposed to owner. This is only for budget payment. |
 | aggregateBy   string,null | The aggregate type to budget Payment application. Possible values: `workCompleted`, `workCompletedPercentage` |
+| linkedSOVId   string,null | Not relevant |
+| bridgeInfo   object,null | Not relevant |
 | createdAt   datetime: ISO 8601 | The date and time that the item was created, in ISO 8601 format. |
 | updatedAt   datetime: ISO 8601 | The date and time that the item was last updated, in ISO 8601 format. |
 | externalId   string | The identifier assigned to an item in its original external ERP system. Use this ID to track and look up data within the integrated system. Note that this value comes from the item’s ID in the external system. <br>Max length: 255 |
@@ -218,7 +231,7 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
       "budgetId": "48934441-e392-49d7-bf58-8dea43d413ae",
       "budgetCode": "847200010330000SUB",
       "budgetFormattedCode": "8472-0001.03.30.00.0.SUB",
-      "associationType": "Contract",
+      "associationType": "SOV",
       "associationId": "18d97ae0-9484-11e8-a7ec-7ddae203e404",
       "name": "INSURANCE",
       "description": "The description of the payment item.",
@@ -232,6 +245,11 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
       "budgetTransfersQuantity": 100,
       "budgetTransfersUnitPrice": "1000.0000",
       "budgetTransfers": "1000.0000",
+      "changeOrdersQuantity": 100,
+      "changeOrdersUnit": "ea",
+      "changeOrdersUnitPrice": "1000.0000",
+      "changeOrders": "1000.0000",
+      "changeOrdersForeignCurrency": "1000.0000",
       "previousQuantity": 2000,
       "previousUnitPrice": "1000.0000",
       "previousAmount": "1000.0000",
@@ -262,6 +280,8 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
       "previousCompletedWorkRetained": "1000.0000",
       "previousCompletedWorkRetainedForeignCurrency": "1000.0000",
       "completedWorkRetainedPercent": 0.3,
+      "completedWorkRetainedPercentBase": 0.1,
+      "completedWorkRetainedPercentRoundingAdjust": "1000.0000",
       "completedWorkRetained": "1000.0000",
       "completedWorkReleased": "1000.0000",
       "completedWorkRetentionPercent": "0.3",
@@ -272,6 +292,8 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
       "previousMaterialsRetained": "1000.0000",
       "previousMaterialsRetainedForeignCurrency": "1000.0000",
       "materialsRetainedPercent": 0.1,
+      "materialsRetainedPercentBase": 0.1,
+      "materialsRetainedPercentRoundingAdjust": "1000.0000",
       "materialsRetained": "1000.0000",
       "materialsReleased": "1000.0000",
       "materialsOnStoreReleased": "1000.0000",
@@ -312,6 +334,8 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
       "canDelete": true,
       "isPrivate": false,
       "aggregateBy": "workCompleted",
+      "linkedSOVId": "8f127780-96d6-11e8-81a8-cd51c63a9484",
+      "bridgeInfo": "",
       "createdAt": "2019-01-06T01:24:22.678Z",
       "updatedAt": "2019-09-05T01:00:12.989Z",
       "externalId": "10010-99-AB",

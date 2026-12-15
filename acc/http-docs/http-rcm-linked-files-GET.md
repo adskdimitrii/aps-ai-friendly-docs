@@ -24,6 +24,8 @@ For details on how to use this endpoint, see the [Download RVT Files from a Publ
 
 Note that for a 3-legged OAuth flow or for a 2-legged OAuth flow with user impersonation (`x-user-id`), the user must have at least `download` permission to the Revit (RVT) cloud model.
 
+Additionally, to retrieve metadata and download URLs for linked Revit files, the user must have at least download permission to each linked model. Linked models for which the user lacks permission are omitted from the response, which returns only the files the user is authorized to access.
+
 ## [Resource Information](#resource-information)
 
 | Method and URI | GET https://developer.api.autodesk.com/construction/rcm/v1/projects/{projectId}/published-versions/{versionId}/linked-files |

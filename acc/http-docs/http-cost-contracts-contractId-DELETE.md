@@ -37,7 +37,7 @@ Deletes a contract item specified by ID.
 
 | containerId   string: UUID | The ID of the project (the container ID is the same as the project ID). To obtain the project ID, see [GET projects](http-admin-accounts-accountidprojects-GET.md). |
 | --- | --- |
-| contractId   array: string: uuid | The contract ID. |
+| contractId   array: string: uuid | One or more contract identifiers, separated by commas. For example, `id1,id2,id3`. |
 
 ### Response
 

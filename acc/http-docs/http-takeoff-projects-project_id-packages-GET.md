@@ -104,9 +104,9 @@ curl -v 'https://developer.api.autodesk.com/construction/takeoff/v1/projects/:pr
 ```
 {
   "pagination": {
-    "limit": 100,
-    "nextUrl": "https://developer.api.autodesk.com/construction/takeoff/v1/resources?limit=100&offset=200",
-    "offset": 100
+    "limit": 2,
+    "nextUrl": "https://developer.api.autodesk.com/construction/takeoff/v1/resources?limit=2&offset=0",
+    "offset": 0
   },
   "results": [
     {

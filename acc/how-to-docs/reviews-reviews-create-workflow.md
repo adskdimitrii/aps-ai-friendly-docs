@@ -19,10 +19,11 @@ Approval workflows control the sequence of steps that files must pass through be
 - Find the project ID for the project you want to create an approval workflow in by following the [Retrieve a Forma Hub ID and Project ID](getting-started-retrieve-account-and-project-id.md) tutorial. In this example, assume the project ID is `9ba6681e-1952-4d54-aac4-9de6d9858dd4`.
 - Verify that you have access to the relevant Forma hub, project, and folders.
   * If you need to obtain the URNs of folders, follow the [Export Files From the Forma Files Tool](https://aps.autodesk.com/en/docs/acc/v1/tutorials/files/export-pdf-files/) tutorial to get the URNs you need.
+- If you plan to use `attachedAttributes` in your workflow, retrieve the custom attribute definition IDs first. Call [GET custom-attribute-definitions](../http-docs/http-customattributes-custom-attribute-definitions-GET.md) using the project ID, and note the `id` field from each definition — these are the values you will use in `attachedAttributes`.
 
 ## [Step 1: Prepare the Workflow Payload](#step-1-prepare-the-workflow-payload)
 
-Before creating an approval workflow, you must prepare a JSON-formatted payload that defines the workflow’s steps and options. This payload will be used in Step 2 when you call [POST Workflow](../http-docs/http-reviews-createworkflow-POST.md).
+Before creating an approval workflow, you must prepare a JSON-formatted payload that defines the workflow’s steps, options, and any custom attributes you want to attach. Use `attachedAttributes` to specify the custom attributes and `updateAttributesOptions` to control how they are applied after the review is complete. This payload will be used in Step 2 when you call [POST Workflow](../http-docs/http-reviews-createworkflow-POST.md).
 
 The steps must follow a specific order:
 * The Initiator step must come first.
@@ -80,7 +81,22 @@ The following example shows a minimal approval workflow with only one Initiator 
     }
   ],
   "additionalOptions": {
-    "allowInitiatorToEdit": true
+    "initiatorEditPermissions": [
+      "APPROVERS",
+      "CLOSED_REVIEW_TITLE",
+      "START_OWN_REVIEW"
+    ],
+    "approverEditPermissions": [
+      "APPROVERS"
+    ]
+  },
+  "attachedAttributes": [
+    { "id": 10272, "required": false }
+  ],
+  "updateAttributesOptions": {
+    "enableAttachedAttributes": true,
+    "updateSourceAndCopiedFiles": false,
+    "allowApproverToUpdateRejectedFiles": false
   },
   "copyFilesOptions": {
     "enabled": true,
@@ -182,7 +198,24 @@ Reviewer steps can be **Single** or **Multiple**, depending on the `groupReview`
     }
   ],
   "additionalOptions": {
-    "allowInitiatorToEdit": false
+    "initiatorEditPermissions": [
+      "REVIEWER_ASSIGNMENTS_AND_DURATION",
+      "APPROVERS",
+      "CLOSED_REVIEW_TITLE",
+      "START_OWN_REVIEW"
+    ],
+    "approverEditPermissions": [
+      "APPROVERS"
+    ]
+  },
+  "attachedAttributes": [
+    { "id": 10272, "required": true },
+    { "id": 10273, "required": false }
+  ],
+  "updateAttributesOptions": {
+    "enableAttachedAttributes": true,
+    "updateSourceAndCopiedFiles": false,
+    "allowApproverToUpdateRejectedFiles": false
   },
   "copyFilesOptions": {
     "enabled": true,
@@ -198,10 +231,17 @@ Reviewer steps can be **Single** or **Multiple**, depending on the `groupReview`
 
 Show More
 
-### Notes
+Note the following about the fields in the payload.
 
-- **Step order is required** — The workflow must start with `INITIATOR`, end with `APPROVER`, and place any `REVIEWER` steps in between in execution order.
-- **Initiator is required** — The `INITIATOR` step is not shown in the UI diagram but must be included in the payload to control who can create reviews.
+`steps`: The workflow must start with the `INITIATOR` step, end with the `APPROVER` step, and place any `REVIEWER` steps in between in execution order. The `INITIATOR` step is not shown in the web interface diagram, but you must include it in the payload because it controls who can create reviews.
+
+`additionalOptions.initiatorEditPermissions`: Controls what initiators can edit when starting a review. To preserve the legacy behavior of allowing initiators to edit reviewer assignments and step durations, set it to `REVIEWER_ASSIGNMENTS_AND_DURATION`. Additional permissions include `APPROVERS` (edit approver candidates), `CLOSED_REVIEW_TITLE` (rename closed reviews), and `START_OWN_REVIEW` (start their own reviews). The `allowInitiatorToEdit` field remains available for backward compatibility but is deprecated.
+
+`additionalOptions.approverEditPermissions`: Controls what approvers can modify during an active review. Setting it to `APPROVERS` allows approvers to delegate by modifying the approver candidate list for their step.
+
+`attachedAttributes`: Includes custom attributes in the workflow definition. The `id` values must match project-level custom attribute definitions. To retrieve valid IDs, call [GET custom-attribute-definitions](../http-docs/http-customattributes-custom-attribute-definitions-GET.md) with the project ID.
+
+`updateAttributesOptions`: Controls how the attached attributes are applied after the review completes. These options apply only when the workflow includes a copy action and `enableAttachedAttributes` is `true`. `allowApproverToUpdateRejectedFiles` applies only when both `enableAttachedAttributes` and `updateSourceAndCopiedFiles` are `true`.
 
 ## [Step 2: Create an Approval Workflow](#step-2-create-an-approval-workflow)
 
@@ -275,7 +315,26 @@ curl 'https://developer.api.autodesk.com/construction/reviews/v1/projects/9ba668
     "additionalApprovalStatusOptions": [
       { "label": "Approved with comments", "value": "APPROVED" }
     ],
-    "additionalOptions": { "allowInitiatorToEdit": true },
+    "additionalOptions": {
+      "initiatorEditPermissions": [
+        "REVIEWER_ASSIGNMENTS_AND_DURATION",
+        "APPROVERS",
+        "CLOSED_REVIEW_TITLE",
+        "START_OWN_REVIEW"
+      ],
+      "approverEditPermissions": [
+        "APPROVERS"
+      ]
+    },
+    "attachedAttributes": [
+      { "id": 10272, "required": true },
+      { "id": 10273, "required": false }
+    ],
+    "updateAttributesOptions": {
+      "enableAttachedAttributes": true,
+      "updateSourceAndCopiedFiles": false,
+      "allowApproverToUpdateRejectedFiles": false
+    },
     "copyFilesOptions": {
       "enabled": true,
       "allowOverride": true,
@@ -310,9 +369,26 @@ Show More
     { "name": "Structural Design Approver", "type": "APPROVER", "id": "Lane_Z76ZdpGSm5", ... }
   ],
   "copyFilesOptions": { "enabled": true, "allowOverride": true, "condition": "ANY", ... },
-  "additionalOptions": { "allowInitiatorToEdit": true },
-  "attachedAttributes": [],
-  "updateAttributesOptions": { "enableAttachedAttributes": false, "updateSourceAndCopiedFiles": false },
+  "additionalOptions": {
+    "initiatorEditPermissions": [
+      "REVIEWER_ASSIGNMENTS_AND_DURATION",
+      "APPROVERS",
+      "CLOSED_REVIEW_TITLE",
+      "START_OWN_REVIEW"
+    ],
+    "approverEditPermissions": [
+      "APPROVERS"
+    ]
+  },
+  "attachedAttributes": [
+    { "id": 10272, "required": true },
+    { "id": 10273, "required": false }
+  ],
+  "updateAttributesOptions": {
+    "enableAttachedAttributes": true,
+    "updateSourceAndCopiedFiles": false,
+    "allowApproverToUpdateRejectedFiles": false
+  },
   "createdAt": "2024-07-07T09:21:17.577Z",
   "updatedAt": "2025-01-07T08:43:10.189Z"
 }
@@ -321,9 +397,9 @@ Show More
 
 Show More
 
-After the workflow is created, its settings can also be updated in the Reviews section of the web interface.
+The response returns the new workflow with `status` set to `ACTIVE`. After the workflow is created, you can also update its settings in the Reviews section of the web interface.
 
-The `id` of each step in the response is automatically generated and must be used when calling [POST review](../http-docs/http-reviews-createreview-POST.md).
+Note the workflow ID (`id`) - `4e609369-e950-4097-b7d3-e6cf1c3c5415`. You use it in Step 3. The `id` of each step (`steps[].id`) is generated automatically, and you must use these IDs when you call [POST review](../http-docs/http-reviews-createreview-POST.md).
 
 ## [Step 3: Retrieve an Approval Workflow](#step-3-retrieve-an-approval-workflow)
 
@@ -360,9 +436,26 @@ curl 'https://developer.api.autodesk.com/construction/reviews/v1/projects/9ba668
     { "name": "Structural Design Approver", "type": "APPROVER", "id": "Lane_Z76ZdpGSm5", ... }
   ],
   "copyFilesOptions": { "enabled": true, "allowOverride": true, "condition": "ANY", ... },
-  "additionalOptions": { "allowInitiatorToEdit": true },
-  "attachedAttributes": [],
-  "updateAttributesOptions": { "enableAttachedAttributes": false, "updateSourceAndCopiedFiles": false },
+  "additionalOptions": {
+    "initiatorEditPermissions": [
+      "REVIEWER_ASSIGNMENTS_AND_DURATION",
+      "APPROVERS",
+      "CLOSED_REVIEW_TITLE",
+      "START_OWN_REVIEW"
+    ],
+    "approverEditPermissions": [
+      "APPROVERS"
+    ]
+  },
+  "attachedAttributes": [
+    { "id": 10272, "required": true },
+    { "id": 10273, "required": false }
+  ],
+  "updateAttributesOptions": {
+    "enableAttachedAttributes": true,
+    "updateSourceAndCopiedFiles": false,
+    "allowApproverToUpdateRejectedFiles": false
+  },
   "createdAt": "2024-07-07T09:21:17.577Z",
   "updatedAt": "2025-01-07T08:43:10.189Z"
 }
@@ -370,6 +463,8 @@ curl 'https://developer.api.autodesk.com/construction/reviews/v1/projects/9ba668
 ```
 
 Show More
+
+The response returns the same workflow that you created in Step 2. Verify that the `steps` and `copyFilesOptions` match your payload and that `status` is `ACTIVE`.
 
 ## [Step 4 (optional): List Approval Workflows](#step-4-optional-list-approval-workflows)
 
@@ -486,12 +581,30 @@ curl 'https://developer.api.autodesk.com/construction/reviews/v1/projects/9ba668
         "disableOverrideMarkupSetting": false
       },
       "additionalOptions": {
-        "allowInitiatorToEdit": true
+        "initiatorEditPermissions": [
+          "REVIEWER_ASSIGNMENTS_AND_DURATION",
+          "APPROVERS",
+          "CLOSED_REVIEW_TITLE",
+          "START_OWN_REVIEW"
+        ],
+        "approverEditPermissions": [
+          "APPROVERS"
+        ]
       },
-      "attachedAttributes": [],
+      "attachedAttributes": [
+        {
+          "id": 10272,
+          "required": true
+        },
+        {
+          "id": 10273,
+          "required": false
+        }
+      ],
       "updateAttributesOptions": {
-        "enableAttachedAttributes": false,
-        "updateSourceAndCopiedFiles": false
+        "enableAttachedAttributes": true,
+        "updateSourceAndCopiedFiles": false,
+        "allowApproverToUpdateRejectedFiles": false
       },
       "createdAt": "2024-07-07T09:21:17.577Z",
       "updatedAt": "2025-01-07T08:43:10.189Z"
@@ -510,7 +623,6 @@ curl 'https://developer.api.autodesk.com/construction/reviews/v1/projects/9ba668
 
 Show More
 
-### Notes
+The response returns the workflows in the project one page at a time. This example uses `filter[status]` to restrict the results to workflows with a given status, such as `ACTIVE` or `INACTIVE`. To retrieve the next page of results, call the URL in `nextUrl`.
 
-- Use the `filter[status]` parameter to restrict results (e.g., `ACTIVE` or `INACTIVE`).
-- Use the `nextUrl` field to retrieve the next page of results when paginating.
+Congratulations! You have successfully created an approval workflow and retrieved it from the project.

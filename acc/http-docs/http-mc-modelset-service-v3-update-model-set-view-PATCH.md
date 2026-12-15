@@ -16,6 +16,7 @@ Updates a specific model set view.
 - If `oldDescription` or `newDescription` is supplied, the description is updated (one can be null or omitted, description can be set to null)
 - If `oldIsPrivate` and `newIsPrivate` are supplied, the privacy of the view is updated (both must be supplied)
 - If `oldDefinition` and `newDefinition` are supplied, the view definition is updated (both must be supplied)
+- If the view currently has a screenshot and both `oldScreenshotId` and `newScreenshotId` are supplied, the screenshot is updated. If the view currently does not have a screenshot and `newScreenshotId` is supplied, then the screenshot is updated (in this case, `oldScreenshotId` either should not be supplied or should be null). Screenshots cannot be removed without being replaced.
 
 If no property changes are supplied, an error is returned.
 
@@ -36,7 +37,7 @@ If no property changes are supplied, an error is returned.
 | Authorization*   string | Must be `Bearer <token>`, where `<token>` is obtained via a [three-legged](../../oauth/how-to-docs/get-3-legged-token.md) OAuth flow. |
 | --- | --- |
 | Content-Type*   string | Must be `application/json` |
-| x-ads-region   enum: string | The region to which your request should be routed. If not set, the request is routed automatically but may incur a small latency increase. <br>Possible values: `US`, `EMEA`. For the full list of supported regions, see the [Regions](https://aps.autodesk.com/en/docs/acc/v1/overview/acc-regions/) page. |
+| region   string | The region to which your request should be routed. If not set, the request is routed automatically but may incur a small latency increase. <br>For the full list of supported regions, see the [Regions](https://aps.autodesk.com/en/docs/acc/v1/overview/acc-regions/) page.<br>The API continues to support `x-ads-region` for backward compatibility. |
 
 * Required
 
@@ -55,19 +56,21 @@ If no property changes are supplied, an error is returned.
 
 Expand all
 
-| oldName   string | The current name of the view. Min length: 1 Max length: 64. |
+| oldName   string | The current name of the view. <br>Min length: `1`. Max length: `64`. |
 | --- | --- |
-| newName   string | The new name of the view. Min length: 1 Max length: 64. |
-| oldDescription   string | The current description of the view. Min length: 1 Max length: 1024. |
-| newDescription   string | The new description of the view. Min length: 1 Max length: 1024. |
+| newName   string | The new name of the view. <br>Min length: `1`. Max length: `64`. |
+| oldDescription   string | The current description of the view. <br>Min length: `1`. Max length: `1024`. |
+| newDescription   string | The new description of the view. <br>Min length: `1`. Max length: `1024`. |
 | oldIsPrivate   boolean | Determines whether the view is only accessible to its creator. |
 | newIsPrivate   boolean | Determines whether the view is only accessible to its creator. |
-| oldDefinition   array: object | The old definition of models in a model set view, which is used to track the same models through time. Min items: 1 Max items: 1000. |
-| lineageUrn*   string | The lineage URN of the seed file or document lineage to track with this view. Min length: 1 Max length: 80. |
-| viewableName   string | The name of the viewable in the Model Derivative manifest to track along the seed file lineage. This value is ignored if `lineageUrn` is the URN of a BIM360 Docs Plans folder document. Min length: 1 Max length: 430. |
-| newDefinition   array: object | The new definition of models in a model set view, which is used to track the same models through time. Min items: 1 Max items: 1000. |
-| lineageUrn*   string | The lineage URN of the seed file or document lineage to track with this view. Min length: 1 Max length: 80. |
-| viewableName   string | The name of the viewable in the Model Derivative manifest to track along the seed file lineage. This value is ignored if `lineageUrn` is the URN of a BIM360 Docs Plans folder document. Min length: 1 Max length: 430. |
+| oldDefinition   array: object | The old definition of models in a model set view, which is used to track the same models through time. <br>Min items: `1`. Max items: `1000`. |
+| lineageUrn*   string | The lineage URN of the seed file or document lineage to track with this view. <br>Min length: `1`. Max length: `256`. |
+| viewableName   string | The name of the viewable in the Model Derivative manifest to track along the seed file lineage. This value is ignored if `lineageUrn` is the URN of a BIM 360 Docs Plans folder document. <br>Min length: `1`. Max length: `430`. |
+| newDefinition   array: object | The new definition of models in a model set view, which is used to track the same models through time. <br>Min items: `1`. Max items: `1000`. |
+| lineageUrn*   string | The lineage URN of the seed file or document lineage to track with this view. <br>Min length: `1`. Max length: `256`. |
+| viewableName   string | The name of the viewable in the Model Derivative manifest to track along the seed file lineage. This value is ignored if `lineageUrn` is the URN of a BIM 360 Docs Plans folder document. <br>Min length: `1`. Max length: `430`. |
+| oldScreenshotId   string: UUID | The GUID that uniquely identifies the screenshot. |
+| newScreenshotId   string: UUID | The GUID that uniquely identifies the screenshot. |
 
 * Required
 
@@ -82,7 +85,7 @@ Expand all
 | 403   Forbidden | The user or service represented by the bearer token does not have permission to perform this operation. |
 | 404   Not Found | The requested resource could not be found. |
 | 415   Unsupported Media Type | The `Content-Type` header must be `application/json`. |
-| 429   Too Many Requests | Rate limit exceeded; wait some time before retrying. The `Retry-After` header might provide the amount of the time to wait. |
+| 429   Too Many Requests | Rate limit exceeded. Wait some time before retrying. The `Retry-After` header might provide the amount of the time to wait. |
 | 500   Internal Server Error | An unknown error occurred on the server. |
 
 ### Response
@@ -94,7 +97,12 @@ Expand all
 | jobId   string: UUID | The GUID that uniquely identifies the job. |
 | --- | --- |
 | viewId   string: UUID | The GUID that uniquely identifies the view associated with the job. |
-| status   enum: string | The current job status. Possible values: `Failed`, `Running`, `Succeeded`, `Archived`. |
+| published   object | If this view is published, the data concerning the publish destination. |
+| name   string | The name of the seed file representing the published view. <br>Min length: `1`. Max length: `64`. |
+| time   datetime: ISO 8601 | The time of the last publish operation. |
+| folderUrn   string | The URN of the folder in which the published view resides. |
+| versionUrn   string | The URN of the seed file representing the published view. |
+| status   enum: string | The current job status. <br>Possible values: `Failed`, `Running`, `Succeeded`, `Archived`. |
 | job   object | A job. |
 | operation   string | The operation associated with the job. |
 | seed   object | The JSON payload which seeded the job. |
@@ -125,6 +133,10 @@ curl -v 'https://developer.api.autodesk.com/bim360/modelset/v3/containers/f0f4f3
      -H 'Authorization: Bearer <token>' \
      -H 'Content-Type: application/json' \
      -d '{
+           "oldName": "L1 - Al disciplines",
+           "newName": "L1 - All disciplines",
+           "oldDescription": "Al discipline models for Level 1",
+           "newDescription": "All discipline models for Level 1",
            "oldIsPrivate": true,
            "newIsPrivate": false
          }'

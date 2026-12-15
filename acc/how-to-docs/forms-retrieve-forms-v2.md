@@ -78,7 +78,7 @@ The response payload includes the Form Template IDs (`data.id`).
 
 ## [Step 2: Retrieve Forms Using the v2 API Endpoint](#step-2-retrieve-forms-using-the-v2-api-endpoint)
 
-Use the project ID (`9ba6681e-1952-4d54-aac4-9de6d9858dd4`) and template ID (`2f634a22-779d-4930-9f08-8391a41fea05`) from previous step to retrieve the project’s Forms, by calling [GET v2 forms](https://aps.autodesk.com/en/docs/acc/v1/reference/http/forms-forms-(New--Beta/)-GET).
+Use the project ID (`9ba6681e-1952-4d54-aac4-9de6d9858dd4`) and template ID (`2f634a22-779d-4930-9f08-8391a41fea05`) from previous step to retrieve the project’s Forms, by calling [GET v2 forms](../http-docs/http-forms-forms-v2-GET.md).
 
 The v2 endpoint provides enhanced capabilities including:
 
@@ -102,7 +102,7 @@ curl "https://developer.api.autodesk.com/construction/forms/v2/projects/9ba6681e
 {
   "data": [
     {
-      "status": "draft",
+      "status": "inProgress",
       "id": "932da979-e537-4530-b8aa-18607ac6db37",
       "formTemplateId": "2f634a22-779d-4930-9f08-8391a41fea05",
       "formNum": 1,
@@ -130,7 +130,7 @@ curl "https://developer.api.autodesk.com/construction/forms/v2/projects/9ba6681e
           {
             "id": "cb95aceb-187a-3a8f-2e5f-502a555c03d5",
             "table": "worklogEntries",
-            "schema": "worklogEntries",
+            "schema": "6c8055d5-1301-46f6-9d18-8a2a208a277e",
             "rank": 0,
             "deleted": false,
             "columns": [
@@ -165,7 +165,7 @@ curl "https://developer.api.autodesk.com/construction/forms/v2/projects/9ba6681e
           {
             "id": "2f7e534d-d084-594b-8aa6-147cb8fbc060",
             "table": "materialsEntries",
-            "schema": "materialsEntries",
+            "schema": "2adf5ad9-d9d3-ee42-6fd8-015c34ce474d",
             "rank": 0,
             "deleted": false,
             "columns": [
@@ -251,7 +251,7 @@ The `tabularValues` array contains rows from all tables in the form:
 - **Custom tables**: Identified by their UUID schema identifier - to get detailed column values for custom tables, use the [GET table values](../http-docs/http-forms-get-table-values-GET.md) endpoint
 - Each row includes:
   * `id`: Unique identifier for the row
-  * `schema`: Table identifier (built-in alias or UUID for custom tables)
+  * `schema`: Table schema UUID
   * `columns`: Array of column values with their types (textVal, numberVal, timespanVal, etc.) - available for built-in tables
   * `rank`: Sort order
   * `deleted`: Whether the row is marked as deleted
@@ -286,7 +286,7 @@ The response will include only forms associated with the specified locations. Th
 
 The v2 API supports additional query parameters for filtering and sorting:
 
-- `statuses`: Filter by form status (draft, inReview, submitted, archived)
+- `statuses`: Filter by form status (inProgress, inReview, closed, archived)
 - `formDateMin` / `formDateMax`: Filter by form date range
 - `updatedAfter` / `updatedBefore`: Filter by update timestamp
 - `sort`: Sort results (e.g., `updatedAt desc,formNum asc`)
@@ -296,19 +296,19 @@ The v2 API supports additional query parameters for filtering and sorting:
 
 ## [Step 4 (Optional): Retrieve Custom Table Values](#step-4-optional-retrieve-custom-table-values)
 
-For custom tables, you need to use the GET table values endpoint to retrieve detailed column data. Use the form ID from Step 2 and the table’s field ID (UID).
+For custom tables, you need to use the GET table values endpoint to retrieve detailed column data. Use the form ID from Step 2 and the table schema UUID as the `fieldId` path parameter.
 
-To find the table field ID, you can:
+To find the table schema UUID, you can:
 
-1. Call [GET layouts/:layoutId](https://aps.autodesk.com/en/docs/acc/v1/reference/http/forms-layouts-layoutId-(Beta/)-GET) to get the layout structure
-2. Call [GET sections/:sectionId](https://aps.autodesk.com/en/docs/acc/v1/reference/http/forms-sections-sectionId-(Beta/)-GET) to get the table’s UID from the section items
+1. Call [GET layouts/:layoutId](../http-docs/http-forms-layouts-layoutId-GET.md) to get the layout structure
+2. Call [GET sections/:sectionId](../http-docs/http-forms-sections-sectionId-GET.md) to get the table section item’s `schema` UUID
 
-For this example, assume you have a custom table with field ID `d4b7df4c-24e8-583h-76g6-89f96e94i285`.
+For this example, assume you have a custom table with table schema UUID `ec7b2dea-9383-49d4-b22d-52e04659e28b`.
 
 ### Request
 
 ```
-curl "https://developer.api.autodesk.com/construction/forms/v1/projects/9ba6681e-1952-4d54-aac4-9de6d9858dd4/forms/932da979-e537-4530-b8aa-18607ac6db37/table/d4b7df4c-24e8-583h-76g6-89f96e94i285/values?limit=10&offset=0" -X GET \
+curl "https://developer.api.autodesk.com/construction/forms/v1/projects/9ba6681e-1952-4d54-aac4-9de6d9858dd4/forms/932da979-e537-4530-b8aa-18607ac6db37/table/ec7b2dea-9383-49d4-b22d-52e04659e28b/values?limit=10&offset=0" -X GET \
   -H "Authorization: Bearer nFRJxzCD8OOUr7hzBwbr06D76zAT" \
   -H "Content-Type: application/json"
 
@@ -322,6 +322,7 @@ curl "https://developer.api.autodesk.com/construction/forms/v1/projects/9ba6681e
     {
       "id": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
       "schema": "ec7b2dea-9383-49d4-b22d-52e04659e28b",
+      "fieldId": "ec7b2dea-9383-49d4-b22d-52e04659e28b",
       "rank": 0,
       "deleted": false,
       "columns": [
@@ -356,6 +357,7 @@ curl "https://developer.api.autodesk.com/construction/forms/v1/projects/9ba6681e
     {
       "id": "2b3c4d5e-6f7a-8b9c-0d1e-2f3a4b5c6d7e",
       "schema": "ec7b2dea-9383-49d4-b22d-52e04659e28b",
+      "fieldId": "ec7b2dea-9383-49d4-b22d-52e04659e28b",
       "rank": 1,
       "deleted": false,
       "columns": [
@@ -402,7 +404,7 @@ Show More
 
 The response includes:
 
-- **Row metadata**: `id`, `schema` (UUID for custom tables), `rank`, `deleted`
+- **Row metadata**: `id`, `schema`, `fieldId` (the same table schema UUID), `rank`, `deleted`
 - **Column details**: Each column includes `formValueId`, `columnId`, `columnName`, and the value field (`textVal`, `dateVal`, etc.)
 - **Pagination**: Use `offset` and `limit` to page through large tables
 

@@ -33,7 +33,7 @@ The response contains information about the created model set view job.
 | Authorization*   string | Must be `Bearer <token>`, where `<token>` is obtained via a [three-legged](../../oauth/how-to-docs/get-3-legged-token.md) OAuth flow. |
 | --- | --- |
 | Content-Type*   string | Must be `application/json` |
-| x-ads-region   enum: string | The region to which your request should be routed. If not set, the request is routed automatically but may incur a small latency increase. <br>Possible values: `US`, `EMEA`. For the full list of supported regions, see the [Regions](https://aps.autodesk.com/en/docs/acc/v1/overview/acc-regions/) page. |
+| region   string | The region to which your request should be routed. If not set, the request is routed automatically but may incur a small latency increase. <br>For the full list of supported regions, see the [Regions](https://aps.autodesk.com/en/docs/acc/v1/overview/acc-regions/) page.<br>The API continues to support `x-ads-region` for backward compatibility. |
 
 * Required
 
@@ -51,13 +51,14 @@ The response contains information about the created model set view job.
 
 Expand all
 
-| name*   string | The name of the model set view. Min length: 1 Max length: 64. |
+| name*   string | The name of the model set view. <br>Min length: `1`. Max length: `64`. |
 | --- | --- |
-| description   string | The description of the model set view. Min length: 1 Max length: 1024. |
+| description   string | The description of the model set view. <br>Min length: `1`. Max length: `1024`. |
 | isPrivate*   boolean | Determines whether the view is only accessible to its creator. |
-| definition*   array: object | The definition of models in a model set view, which is used to track the same models through time. Min items: 1 Max items: 1000. |
-| lineageUrn*   string | The lineage URN of the seed file or document lineage to track with this view. Min length: 1 Max length: 80. |
-| viewableName   string | The name of the viewable in the Model Derivative manifest to track along the seed file lineage. This value is ignored if `lineageUrn` is the URN of a BIM360 Docs Plans folder document. Min length: 1 Max length: 430. |
+| screenshotId   string: UUID | The GUID that uniquely identifies the screenshot. |
+| definition*   array: object | The definition of models in a model set view, which is used to track the same models through time. <br>Min items: `1`. Max items: `50`. |
+| lineageUrn*   string | The lineage URN of the seed file or document lineage to track with this view. <br>Min length: `1`. Max length: `256`. |
+| viewableName   string | The name of the viewable in the Model Derivative manifest to track along the seed file lineage. This value is ignored if `lineageUrn` is the URN of a BIM 360 Docs Plans folder document. <br>Min length: `1`. Max length: `430`. |
 | viewId   string: UUID | The GUID that uniquely identifies the view. |
 
 * Required
@@ -73,7 +74,7 @@ Expand all
 | 403   Forbidden | The user or service represented by the bearer token does not have permission to perform this operation. |
 | 404   Not Found | The requested resource could not be found. |
 | 415   Unsupported Media Type | The `Content-Type` header must be `application/json`. |
-| 429   Too Many Requests | Rate limit exceeded; wait some time before retrying. The `Retry-After` header might provide the amount of the time to wait. |
+| 429   Too Many Requests | Rate limit exceeded. Wait some time before retrying. The `Retry-After` header might provide the amount of the time to wait. |
 | 500   Internal Server Error | An unknown error occurred on the server. |
 
 ### Response
@@ -85,7 +86,12 @@ Expand all
 | jobId   string: UUID | The GUID that uniquely identifies the job. |
 | --- | --- |
 | viewId   string: UUID | The GUID that uniquely identifies the view associated with the job. |
-| status   enum: string | The current job status. Possible values: `Failed`, `Running`, `Succeeded`, `Archived`. |
+| published   object | If this view is published, the data concerning the publish destination. |
+| name   string | The name of the seed file representing the published view. <br>Min length: `1`. Max length: `64`. |
+| time   datetime: ISO 8601 | The time of the last publish operation. |
+| folderUrn   string | The URN of the folder in which the published view resides. |
+| versionUrn   string | The URN of the seed file representing the published view. |
+| status   enum: string | The current job status. <br>Possible values: `Failed`, `Running`, `Succeeded`, `Archived`. |
 | job   object | A job. |
 | operation   string | The operation associated with the job. |
 | seed   object | The JSON payload which seeded the job. |

@@ -74,7 +74,7 @@ Expand all
 | revisedCompletionDate   string,null | The revised completion date of the main contract. |
 | actualCompletionDate   string,null | The actual completion date of the main contract. |
 | closeDate   string,null | The closing date of the main contract. |
-| status   string | The status of the main contract. Possible values: `closed`, `executed`, `review`, `signed`. |
+| status   string | The status of the main contract. Possible values: `draft`, `pending`, `review`, `approved`, `signed`, `executed`, `closed`. |
 | isDefault   boolean,null | `true`: This is the default main contract. `false`: This is not the default main contract. |
 | completedWorkRetentionPercent   number,null | The completed work retention percentage of the main contract amount. |
 | materialsRetentionPercent   number,null | The materials retention percentage of the main contract amount. |
@@ -130,6 +130,8 @@ Expand all
 | architectCompanyUid   string,null | The unique ID (UUID) of the company in this hub. Detailed company information can be retrieved using this UUID by calling [GET companies/:company_id](http-companies--company_id-GET.md) in the response. |
 | notaryCompanyUid   string,null | The unique ID (UUID) of the company in this hub. Detailed company information can be retrieved using this UUID by calling [GET companies/:company_id](http-companies--company_id-GET.md) in the response. |
 | notaryContactId   string,null | The notary contact id. This is the ID of a contact managed by BIM360/Forma Admin. |
+| additionalOwners   object,null | Not relevant |
+| additionalArchitects   object,null | Not relevant |
 | additionalCollaborators   array: object | The additional collaborator company and contacts. |
 | companyId   string | The BIM360/Forma ID of the firm. |
 | companyUid   string,null | The unique ID (UUID) of the company in this hub. Detailed company information can be retrieved using this UUID by calling [GET companies/:company_id](http-companies--company_id-GET.md) in the response. |
@@ -203,7 +205,7 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
         "revisedCompletionDate": "2019-08-22",
         "actualCompletionDate": "2019-08-22",
         "closeDate": "2019-08-22",
-        "status": "open",
+        "status": "pending",
         "isDefault": true,
         "completedWorkRetentionPercent": "50",
         "materialsRetentionPercent": "50",
@@ -247,6 +249,16 @@ Show More
   "architectCompanyUid": "683904a0-47ce-4146-ac2d-a3840f00e0f4",
   "notaryCompanyUid": "683904a0-47ce-4146-ac2d-a3840f00e0f4",
   "notaryContactId": "716EF53CE6B1",
+  "additionalOwners": {
+    "ownerContractSignatoryId": "90A2FD749912",
+    "ownerChangeOrderContactId": "90A2FD749912",
+    "ownerBudgetPayAppContactId": "90A2FD749912"
+  },
+  "additionalArchitects": {
+    "architectContractSignatoryId": "90A2FD749912",
+    "architectChangeOrderContactId": "90A2FD749912",
+    "architectBudgetPayAppContactId": "90A2FD749912"
+  },
   "additionalCollaborators": [
     {
       "companyId": "GF8XKPKWM38E",

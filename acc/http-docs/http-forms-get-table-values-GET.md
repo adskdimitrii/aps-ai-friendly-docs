@@ -29,7 +29,7 @@ Custom tables support multiple column types. Each cell value uses a type-specifi
 - `timeVal`: Times (HH:MM:SS)
 - `timespanVal`: Duration in milliseconds
 
-Use [GET section](https://aps.autodesk.com/en/docs/acc/v1/reference/http/forms-sections-sectionId-(Beta/)-GET/) to see each column’s `columnType` and determine which value field to read.
+Use [GET section](http-forms-sections-sectionId-GET.md) to see each column’s `columnType` and determine which value field to read.
 
 ## [Resource Information](#resource-information)
 
@@ -54,16 +54,16 @@ Use [GET section](https://aps.autodesk.com/en/docs/acc/v1/reference/http/forms-s
 
 | projectId   string | The ID of the project. <br>Use the [Data Management API](https://aps.autodesk.com/en/docs/data/v2/) to retrieve the project ID. For more information, see the [Retrieve a Project ID](https://forge.autodesk.com/en/docs/acc/v1/tutorials/getting-started/retrieve-account-and-project-id/) tutorial. You need to convert the project ID into a project ID for the Forma API by removing the “**b.**" prefix. For example, a project ID of **b.**a4be0c34a-4ab7 translates to a project ID of a4be0c34a-4ab7. |
 | --- | --- |
-| formId   string | The unique identifier of the form. <br>Use [GET forms](https://aps.autodesk.com/en/docs/acc/v1/reference/http/forms-forms-(Deprecated/)-GET/) to retrieve the form ID. |
-| fieldId   string | The table’s schema identifier (UUID). This corresponds to the `schema` and `fieldId` fields returned in each row of the response. <br>For built-in tables, use the following UUIDs: - Work Log: `6c8055d5-1301-46f6-9d18-8a2a208a277e` - Materials: `2adf5ad9-d9d3-ee42-6fd8-015c34ce474d` - Equipment: `8af6c450-dd2a-32ae-0090-5493a9cc884e`<br>For custom tables, the schema identifier can be found in the section detail. Use [GET section](https://aps.autodesk.com/en/docs/acc/v1/reference/http/forms-sections-sectionId-(Beta/)-GET/) to retrieve the section, then look for `schema` fields on table section items. |
+| formId   string | The unique identifier of the form. <br>Use [GET forms](http-forms-forms-v2-GET.md) to retrieve the form ID. |
+| fieldId   string | The table’s schema identifier (UUID). This corresponds to the `schema` and `fieldId` fields returned in each row of the response. <br>For built-in tables, use the following UUIDs: - Work Log: `6c8055d5-1301-46f6-9d18-8a2a208a277e` - Materials: `2adf5ad9-d9d3-ee42-6fd8-015c34ce474d` - Equipment: `8af6c450-dd2a-32ae-0090-5493a9cc884e`<br>For custom tables, start with the form’s `layoutId` and use [GET layout](http-forms-layouts-layoutId-GET.md) to find the section that contains the table. Then use [GET section](http-forms-sections-sectionId-GET.md) and look for the item in `sectionItems[]` whose `type` is `table`; its `schema` value is the `fieldId`. |
 
 ### Request
 
 ## [Query String Parameters](#query-string-parameters)
 
-| offset   int | The number of records to skip before returning the result records. Defaults to 0. Increase this value in subsequent requests to continue getting results when the number of records exceeds the requested limit. |
+| offset   int | The number of records to skip before returning results. Default value: `0`. To retrieve subsequent pages, increase the offset by the number of records returned in the previous request. |
 | --- | --- |
-| limit   int | The number of records to return in a single request. Can be a number between 1 and 50. Defaults to 50. |
+| limit   int | The maximum number of results per page. Possible values: `1`-`250`. Default value: `125`. |
 
 ### Response
 
@@ -71,12 +71,12 @@ Use [GET section](https://aps.autodesk.com/en/docs/acc/v1/reference/http/forms-s
 
 | 200   OK | Table values from the form. |
 | --- | --- |
-| 400   Bad Request | The request could not be understood by the server due to malformed syntax or missing request header |
-| 401   Unauthorized | The request was not accepted because it lacked valid authentication credentials |
-| 403   Forbidden | The request was not accepted because the client is authenticated, but is not authorized to access the target resource |
+| 400   Bad Request | The request is invalid due to malformed syntax or a missing request header. |
+| 401   Unauthorized | The request lacks valid authentication credentials. |
+| 403   Forbidden | The client is authenticated but does not have permission to access the resource. |
 | 404   Not Found | The resource cannot be found. This is returned when the form does not exist, the `fieldId` does not correspond to a valid table in the form’s layout, or the user does not have access to the form. |
-| 429   Too Many Requests | The request could not be completed due to the rate limit of the target resource |
-| 500   Internal Server Error | The request could not be completed due to an internal server error |
+| 429   Too Many Requests | The request exceeds the rate limit for this resource. |
+| 500   Internal Server Error | The request failed due to an internal server error. |
 
 ### Response
 
@@ -87,15 +87,13 @@ Expand all
 | data   array: object | List of table rows. |
 | --- | --- |
 | id   string: UUID | Unique identifier for this table row. Each column value in the `columns` array references this ID via its `formValueId` field. |
-| table   enum:string | Built-in table identifier. If it is not provided, the table will be a custom table identified by the `schema` field. Possible values: `worklogEntries`, `materialsEntries`, `equipmentEntries` |
 | schema   string: UUID | The table’s schema identifier (UUID). This is the legacy field name, retained for backwards compatibility. Use `fieldId` for new integrations. <br>This value corresponds to the `fieldId` path parameter used to query this table. |
 | fieldId   string: UUID | The table’s schema identifier (UUID). This is the preferred field name that matches the `fieldId` path parameter. <br>Historically, tables were identified by a field called `schema`, which caused confusion with database schema concepts. The `fieldId` field provides a clearer name while `schema` is retained for backwards compatibility. Both fields contain the same UUID value. |
 | rank   int | The sort order in the table. |
 | deleted   boolean | Whether the table row has been deleted or not. |
 | columns   array: object | The list of cell values in this row. Each item represents the value at the intersection of this row and a specific column (i.e., a table cell). Each cell contains `formValueId` (matching this row’s `id`) and `columnId` (identifying which column). |
 | formValueId   string: UUID | The row identifier (matches the parent `TabularValueRow.id`). This is repeated in each cell to enable independent cell storage and sparse table support. Think of it as the ‘rowId’ portion of a cell’s coordinate. |
-| columnId   string: UUID | The column identifier from the form’s layout. Think of it as the ‘columnId’ portion of a cell’s coordinate. This corresponds to the `uid` of a column in the table’s `columns` array in the section detail. <br>Use [GET section](https://aps.autodesk.com/en/docs/acc/v1/reference/http/forms-sections-sectionId-(Beta/)-GET/) to retrieve the section and find column definitions with their `uid`, `columnKey`, `label`, and `columnType`. |
-| columnName   string | The name (columnKey) of the column. For built-in tables, this is one of the predefined column keys (e.g., `trade`, `headcount`, `description`). For custom tables, this is the user-defined column key. |
+| columnId   string: UUID | The column identifier from the form’s layout. Think of it as the ‘columnId’ portion of a cell’s coordinate. This corresponds to the `uid` of a column in the table’s `columns` array in the section detail. <br>Use [GET section](http-forms-sections-sectionId-GET.md) to retrieve the section and find column definitions with their `uid`, `columnKey`, `label`, and `columnType`. |
 | textVal   string | Text value. |
 | numberVal   number | Number value. |
 | integerVal   int | Integer value. |
@@ -113,11 +111,11 @@ Expand all
 | timeVal   string | Time without timezone. |
 | updatedAt   datetime: ISO 8601 | The date when the table row was last updated, UTC date and time in ISO-8601 format. |
 | updatedBy   string | User ID that last updated the table row. |
-| pagination   object | Request pagination information. |
-| offset   int | Number of items skipped. |
-| limit   int | Number of items returned per page. |
-| totalResults   int | Total number of items that can be returned. |
-| nextUrl   string | URL for the next page of items. Next page url is null on the last page. |
+| pagination   object | Pagination information. |
+| offset   int | The number of results skipped. |
+| limit   int | The maximum number of results per page. |
+| totalResults   int | The total number of results. |
+| nextUrl   string | The URL for the next page of results. The value can be `null` if it is the last page. |
 
 ## [Example](#example)
 
@@ -138,7 +136,6 @@ curl -v 'https://developer.api.autodesk.com/construction/forms/v1/projects/:proj
   "data": [
     {
       "id": "28a31f14-d963-42a3-bf98-d38b73e7aba3",
-      "table": "worklogEntries",
       "schema": "6c8055d5-1301-46f6-9d18-8a2a208a277e",
       "fieldId": "6c8055d5-1301-46f6-9d18-8a2a208a277e",
       "rank": 1,
@@ -147,7 +144,6 @@ curl -v 'https://developer.api.autodesk.com/construction/forms/v1/projects/:proj
         {
           "formValueId": "550e8400-e29b-41d4-a716-446655440001",
           "columnId": "123e4567-e89b-12d3-a456-426614174000",
-          "columnName": "trade",
           "textVal": "Plumber",
           "numberVal": 42.5,
           "integerVal": 10,

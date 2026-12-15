@@ -47,12 +47,13 @@ Returns all the budgets in a specific project.
 | filter[rootId]   array: string: uuid | Query related sub-items for the given root item ID. Separate multiple IDs with commas. For example, `filter[rootId]=id1,id2`. |
 | filter[id]   array: string: uuid | Returns only the items that are identified by the provided list of item IDs. Separate multiple IDs with commas. For example, `filter[id]=id1,id2`. |
 | filter[lastModifiedSince]   string | Returns only items that were modified since the specified date and time, in ISO 8601 format. For example, `filter[lastModifiedSince]=2020-03-01T13:00:00Z`. |
-| filter[externalSystem]   string | The name of the external ERP system. Use this name to identify or search within the integrated system. For example, `filter[externalSystem]=Sage300`. <br>Max length: 255 |
-| filter[externalId]   array: string | The ID of the item in the external ERP system. Use this ID to track or look up data in an integrated ERP system. For example, `filter[externalId]=id1,id2`. |
-| filter[code]   array: string | Returns only items that are identified by the specified codes (separated by commas). For example, `filter[code]="2703,2704"`. <br>Note that even single codes in number format must be enclosed in double quotes:`filter[code]="1"` or `filter[code]="122. 221"`. |
-| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
+| filter[externalSystem]   string | Filters results to only include items from the specified external ERP system. Use this to identify or search for items synchronized from a particular integrated system. For example, `filter[externalSystem]=Sage300`. <br>Max length: 255 |
+| filter[externalId]   array: string | Filters results to only include items identified by the specified external ERP system IDs. Use this ID to track or correlate data with an integrated ERP system. Separate multiple IDs with commas. For example, `filter[externalId]=id1,id2`. |
+| filter[code]   array: string | Filters results to only include items identified by the specified codes. Separate multiple codes with commas. For example, `filter[code]="2703,2704"`. <br>Note that codes in numeric format must be enclosed in double quotes, even if single; for example, `filter[code]="1"` or `filter[code]="122.221"`. |
+| filter[segmentCode]   array: string | Filters results to budgets or budget-linked entities (cost items, expense items, payment items) matching specified segment codes. Format each filter as `<segment name>:<segment code>`. <br>Segment names are resolved at query time to the project’s budget code structure. Matching is case-insensitive on segment name and exact on segment code; partial matches are not supported.<br>For partner integrations, use stable segment names agreed in the integration template (for example, `CSI`, `Division`, `Cost Type`).<br>Multiple codes for the same segment are combined with OR. For example, `filter[segmentCode]=CSI:03,04` matches CSI code `03` or `04`. Multiple segment groups are combined with AND. For example, `filter[segmentCode]=CSI:03,04,Division:10` matches (CSI is `03` or `04`) and Division is `10`.<br>When segment names or codes contain a colon, double-URL-encode them. For example, `filter[segmentCode]=CSI:033000` or `filter[segmentCode]=Cost%253ACenter:03%253A30%253A00`.<br>On budget-linked entities, matching budget IDs are resolved first and applied as an additional `filter[budgetId]`.<br>If the project has more than one segment with the same name, this filter fails. For example, `filter[segmentCode]=CSI:001` fails when the project has two segments both named `CSI`. |
 | limit   int | The maximum number of records returned per page. Default: `100`. A page may contain fewer records than the limit if there are fewer matching items or if it is the last page of results. |
-| sort   string | Defines the sort order for the results. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name desc` sorts the results by name in descending order. |
+| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
+| sort   string | Sorts budget results by a budget-level field in ascending or descending order. Supported fields: `id`, `mainContractItemId`, `rootId`, `parentId`, `name`, `description`, `unit`, `code`, `scope`, `plannedStartDate`, `plannedEndDate`, `actualStartDate`, `actualEndDate`, `forecastingMethod`, `quantity`, `inputQuantity`, `unitPrice`, `ratio`, `originalAmount`, `originalBudget`, `revisedBudget`, `projectedBudget`, `origCommitment`, `forecastFinalCost`, `integrationState`, `integrationStateChangedAt`, `integrationStateChangedBy`, `createdAt`, `updatedAt`, `externalSystem`, `externalId`, `lastSyncTime`, `externalMessage`. Multiple comma separated attributes are supported. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name,createdAt desc`. |
 
 ### Response
 
@@ -89,6 +90,17 @@ Expand all
 | subItems   array,null | The sub-budget in the root budget. <br>Max length: 255 |
 | budgetCode   object,null | Budget code template and budget segment codes used in the budget. Not applicable for sub-budget. |
 | codeSegmentValues   object | Not relevant |
+| classificationValues   object | Not relevant |
+| *   object | Not relevant |
+| nodeId   string: UUID | Not relevant |
+| nodeCode   string | Not relevant |
+| idPath   array: string | Not relevant |
+| codePath   array: string | Not relevant |
+| classifications   array: object | Not relevant |
+| treeId   string: UUID | Not relevant |
+| treeName   string | Not relevant |
+| nodeId   string: UUID | Not relevant |
+| nodeCode   string | Not relevant |
 | name   string | The name of the budget. <br>Max length: 1024 |
 | description   string | The detail description of the budget. <br>Max length: 2048 |
 | quantity   number | The quantity of labor, material,… planned for the budget. |
@@ -99,21 +111,23 @@ Expand all
 | originalAmount   number | Original amount of the budget, equals to `quantity` * `unitPrice` |
 | milestoneId   string,null | Not relevant |
 | internalAdjustment   number | Amount of internal transfers between budgets |
-| approvedOwnerChanges   number | The total amount of changes approved by the owner |
-| pendingOwnerChanges   number | The total amount of changes waiting for the approval by the owner |
-| originalCommitment   number | The original amount committed in the supplier contract. |
-| approvedChangeOrders   number | The total amount of changes committed to the supplier. |
-| approvedInScopeChangeOrders   number | The total amount of in-scope changes committed to the supplier. |
-| pendingChangeOrders   number | The total amount of changes not committed to the supplier. |
-| reserves   number | The total amount of changes under estimation. |
+| approvedOwnerChanges   number | The total amount of changes approved by the owner. User customizable. |
+| pendingOwnerChanges   number | The total amount of changes waiting for the approval by the owner. User customizable. |
+| originalCommitment   number | The original amount committed in the supplier contract. User customizable. |
+| approvedChangeOrders   number | The total amount of changes committed to the supplier. User customizable. |
+| approvedInScopeChangeOrders   number | The total amount of in-scope changes committed to the supplier. User customizable. |
+| pendingChangeOrders   number | The total amount of changes not committed to the supplier. User customizable. |
+| reserves   number | The total amount of changes under estimation. User customizable. |
 | actualQuantity   number | The total of the actual quantity of labor, material,… for the budget. |
 | actualUnitPrice   number,string,null | Average unit price for the actual cost of the budget. |
-| actualCost   number | The total amount of actual cost of the budget. |
+| actualCost   number | The total amount of actual cost of the budget. User customizable. |
 | mainContractId   string: UUID | Not relevant |
 | mainContractAmountSource   enum:string | Not relevant |
 | isMarkup   boolean | Not relevant |
 | contractIds   array: string | Not relevant |
 | costUnitPrice   number,string,null | Not relevant |
+| customBaseValues   object | Not relevant |
+| *   number,null | Not relevant |
 | locations   array,null | A list of the IDs of the project locations where this item applies. <br>For more information, see the Locations [Help documentation](https://aps.autodesk.com/en/docs/bim360/v1/reference/http/locations-nodes-GET/) help. |
 | locationPaths   array,null | A list of the IDs of the project locations where this item applies, along with the node paths of these locations in the project’s locations tree. <br>For more information, see the Locations [Help documentation](https://aps.autodesk.com/en/docs/bim360/v1/reference/http/locations-nodes-GET/) help. |
 | plannedStartDate   string,null | Not relevant |
@@ -121,14 +135,14 @@ Expand all
 | actualStartDate   string,null | Not relevant |
 | actualEndDate   string,null | Not relevant |
 | durationDays   number | Not relevant |
-| uncommitted   number | The amount that has been approved by owner but not committed to the supplier. This is calculated as `approvedOwnerChanges` - (`approvedChangeOrders` - `approvedInScopeChangeOrders`). |
-| revised   number | The total amount of the approved budget from the owner, equals to `originalAmount` + `internalAdjustment` + `approvedOwnerChanges`. |
-| projectedCost   number | The total amount of the project cost. For a budget, it is equal to `originalCommitment` + `approvedChangeOrders` + `pendingChangeOrders` + `reserves`. For a contract , it is equal to `awarded` + `approvedChangeOrders` + `pendingChangeOrders` + `reserves`. |
-| projectedBudget   number | The total amount of the project budget including pending changes, equals to `revised` + `pendingOwnerChanges`. |
-| forecastFinalCost   number | The total amount of the project cost including forecast adjustments, equals to `projectedCost` + `adjustmentsTotal`. |
-| forecastVariance   number | The total amount of the forecast variance, equals to `projectedBudget` - `forecastFinalCost`. |
-| forecastCostComplete   number | The total amount of the forecast cost to complete, equals to `forecastFinalCost` - `actualCost`. |
-| varianceTotal   number | The total amount of the variance of a budget, equals to `projectedBudget` - `projectedCost`. |
+| uncommitted   number | The amount approved by the owner that has not yet been committed to the supplier. Calculated as `approvedOwnerChanges` - (`approvedChangeOrders` - `approvedInScopeChangeOrders`). User customizable. |
+| revised   number | The owner’s total approved budget, calculated as `originalAmount` + `internalAdjustment` + `approvedOwnerChanges`. User customizable. |
+| projectedCost   number | The total project cost including commitments or awards, approved and pending change orders, and reserves. For budgets, calculated as `originalCommitment` + `approvedChangeOrders` + `pendingChangeOrders` + `reserves`. For contracts, calculated as `awarded` + `approvedChangeOrders` + `pendingChangeOrders` + `reserves`. User customizable. |
+| projectedBudget   number | The total project budget including pending changes and internal transfers, calculated as `revised` + pending internal budget transfers + `pendingOwnerChanges`. User customizable. |
+| forecastFinalCost   number | The total project cost with forecast adjustments applied, calculated as `projectedCost` + `adjustmentsTotal`. User customizable. |
+| forecastVariance   number | The variance between projected budget and forecast final cost, calculated as `projectedBudget` - `forecastFinalCost`. User customizable. |
+| forecastCostComplete   number | The estimated cost remaining to complete the project, calculated as `forecastFinalCost` - `actualCost`. User customizable. |
+| varianceTotal   number | The variance between projected budget and projected cost, calculated as `projectedBudget` - `projectedCost`. User customizable. |
 | externalId   string | The identifier assigned to an item in its original external ERP system. Use this ID to track and look up data within the integrated system. Note that this value comes from the item’s ID in the external system. <br>Max length: 255 |
 | externalSystem   string | The name of the external ERP system integrated with Cost Management. Use this name to identify and search for data within the integrated system. <br>Max length: 255 |
 | externalMessage   string | A message generated by the external ERP system that explains the sync status of the integration. For example, common values include `success` or `fail` to indicate the result of the integration operation. <br>Max length: 255 |
@@ -170,6 +184,15 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
       "subItems": "",
       "budgetCode": "",
       "codeSegmentValues": {},
+      "classificationValues": {},
+      "classifications": [
+        {
+          "treeId": "683904a0-47ce-4146-ac2d-a3840f00e0f4",
+          "treeName": "Cost code",
+          "nodeId": "683904a0-47ce-4146-ac2d-a3840f00e0f4",
+          "nodeCode": "A.1.1"
+        }
+      ],
       "name": "Contingency",
       "description": "Reserved for contingency",
       "quantity": 50,
@@ -197,6 +220,10 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
         "48934441-e392-49d7-bf58-8dea43d413ae"
       ],
       "costUnitPrice": "1000.0000",
+      "customBaseValues": {
+        "submittedOwnerChangesOos": 16,
+        "contingencyChanges": null
+      },
       "locations": [
         "683904a0-47ce-4146-ac2d-a3840f00e0f4"
       ],

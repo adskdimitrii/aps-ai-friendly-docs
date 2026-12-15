@@ -315,7 +315,7 @@ Show More
 
 ## [Step 4: Update the Main Form Fields](#step-4-update-the-main-form-fields)
 
-Use the project ID (`cd13503e-1265-49c3-b2da-477c57cda60c`), the form ID (`76ee8c34-1897-4720-bb4f-9ae82c9af02e`), and the relevant information field information (see Step 2) to call [PUT forms/{formId}/values:batch-update](https://aps.autodesk.com/en/docs/acc/v1/reference/http/forms-valuesbatch-update-(Deprecated/)-PUT) to update the main form fields - both tabular (`tabularValues`) and non-tabular (`customValues`).
+Use the project ID (`cd13503e-1265-49c3-b2da-477c57cda60c`), the form ID (`76ee8c34-1897-4720-bb4f-9ae82c9af02e`), and the relevant information field information (see Step 2) to call [PUT values:batch-update v2](../http-docs/http-forms-valuesbatch-update-v2-PUT.md) to update the main form fields - both tabular (`tabularValues`) and non-tabular (`customValues`).
 
 For details about attributes that are included in the main form field section of a form, see the [Help](https://help.autodesk.com/view/BUILD/ENU/?guid=Build_Forms_use_html) documentation.
 
@@ -337,7 +337,7 @@ You can update the main form fields in a number of ways. We will describe the fo
 ### Option 1: Update a preconfigured response field
 
 ```
-curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v1/projects/:projectId/forms/:formId/values:batch-update' \
+curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v2/projects/:projectId/forms/:formId/values:batch-update?includeNativeFormValues=true' \
   -H 'Content-Type: application/json' \
   -H "Authorization: Bearer nFRJxzCD8OOUr7hzBwbr06D76zAT" \
   --data-raw '{
@@ -361,82 +361,53 @@ Show More
   "assigneeType": null,
   "createdAt": "2023-03-10T22:13:03.159982+00:00",
   "createdBy": "2B86MMXDQA8N",
-  "customValues": [
-      {
-          "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
-          "itemLabel": "Preconfigured response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "toggleVal": "Yes",
-          "valueName": "toggleVal"
-      },
-      {
-          "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
-          "itemLabel": "Text response",
-          "sectionLabel": "All question types",
-          "valueName": "textVal"
-      },
-      {
-          "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
-          "itemLabel": "Number response",
-          "sectionLabel": "All question types",
-          "valueName": "numberVal"
-      },
-      {
-          "fieldId": "cad4dad2-f757-ba11-4301-b3d45af067fd",
-          "itemLabel": "Single-select response",
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "fieldId": "819a9cac-f1fe-f503-5e05-6a88a96f440d",
-          "itemLabel": "Dropdown response",
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "fieldId": "44bd91a4-0173-6b30-7259-8f38fcd21eaa",
-          "itemLabel": "Multiple-select responses",
-          "sectionLabel": "All question types",
-          "valueName": "arrayVal"
-      },
-      {
-          "fieldId": "14a92003-39d3-4d1d-fa33-824af6f5dd06",
-          "itemLabel": "Date",
-          "sectionLabel": "All question types",
-          "valueName": "dateVal"
-      },
-      {
-          "fieldId": "fa398168-8a80-06bb-06e5-f77710dd507b",
-          "itemLabel": "Signature",
-          "sectionLabel": "All question types",
-          "valueName": "svgVal"
-      }
-  ],
   "description": "Updated via API",
+  "dueDate": null,
   "formDate": "2023-03-10",
   "formNum": 1,
-  "formTemplate": {
-      "id": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
-      "name": "Example Template",
-      "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-      "status": "active",
-      "templateType": null
-  },
+  "formTemplateId": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
   "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+  "lastFetchedAt": "2023-03-10T22:13:03.159982+00:00",
+  "lastReopenedBy": null,
+  "lastStatusChanges": {
+    "inProgress": {
+      "at": "2023-03-10T22:13:03.159982+00:00",
+      "by": "2B86MMXDQA8N"
+    }
+  },
+  "lastSubmittedAt": null,
+  "lastSubmittedBy": null,
   "lastSubmitterSignature": null,
   "locationId": null,
-  "notes": null,
-  "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-  "status": "draft",
-  "tabularValues": {
-      "equipmentEntries": [],
-      "materialsEntries": [],
-      "worklogEntries": []
+  "name": "Example Template",
+  "nativeForm": {
+    "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+    "layoutId": "b7e3f1a2-c4d5-6e7f-8a9b-0c1d2e3f4a5b",
+    "version": "13.0",
+    "layoutInfo": {
+      "description": null,
+      "hasSectionAssignees": false,
+      "createIssuesAutomatically": false
+    },
+    "customValues": [
+    {
+      "deleted": false,
+      "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "toggleVal": "Yes",
+      "updatedAt": "2023-03-10T22:24:50.201013+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    }
+  ],
+    "tabularValues": []
   },
+  "notes": null,
+  "pdfFile": null,
+  "status": "inProgress",
   "updatedAt": "2023-03-10T22:24:50.201013+00:00",
+  "updatedBy": "2B86MMXDQA8N",
   "userCreatedAt": "2023-03-10T22:13:03.163068+00:00",
-  "weather": null
+  "weatherId": null
 }
 
 ```
@@ -446,7 +417,7 @@ Show More
 ### Option 2: Update a text response field
 
 ```
-curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v1/projects/:projectId/forms/:formId/values:batch-update' \
+curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v2/projects/:projectId/forms/:formId/values:batch-update?includeNativeFormValues=true' \
   -H 'Content-Type: application/json' \
   -H "Authorization: Bearer nFRJxzCD8OOUr7hzBwbr06D76zAT" \
   --data-raw '{
@@ -470,84 +441,61 @@ Show More
   "assigneeType": null,
   "createdAt": "2023-03-10T22:13:03.159982+00:00",
   "createdBy": "2B86MMXDQA8N",
-  "customValues": [
-      {
-          "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
-          "itemLabel": "Preconfigured response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "toggleVal": "Yes",
-          "valueName": "toggleVal"
-      },
-      {
-          "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
-          "itemLabel": "Text response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "textVal": "This is my response!",
-          "valueName": "textVal"
-      },
-      {
-          "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
-          "itemLabel": "Number response",
-          "sectionLabel": "All question types",
-          "valueName": "numberVal"
-      },
-      {
-          "fieldId": "cad4dad2-f757-ba11-4301-b3d45af067fd",
-          "itemLabel": "Single-select response",
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "fieldId": "819a9cac-f1fe-f503-5e05-6a88a96f440d",
-          "itemLabel": "Dropdown response",
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "fieldId": "44bd91a4-0173-6b30-7259-8f38fcd21eaa",
-          "itemLabel": "Multiple-select responses",
-          "sectionLabel": "All question types",
-          "valueName": "arrayVal"
-      },
-      {
-          "fieldId": "14a92003-39d3-4d1d-fa33-824af6f5dd06",
-          "itemLabel": "Date",
-          "sectionLabel": "All question types",
-          "valueName": "dateVal"
-      },
-      {
-          "fieldId": "fa398168-8a80-06bb-06e5-f77710dd507b",
-          "itemLabel": "Signature",
-          "sectionLabel": "All question types",
-          "valueName": "svgVal"
-      }
-  ],
   "description": "Updated via API",
+  "dueDate": null,
   "formDate": "2023-03-10",
   "formNum": 1,
-  "formTemplate": {
-      "id": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
-      "name": "Example Template",
-      "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-      "status": "active",
-      "templateType": null
-  },
+  "formTemplateId": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
   "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+  "lastFetchedAt": "2023-03-10T22:13:03.159982+00:00",
+  "lastReopenedBy": null,
+  "lastStatusChanges": {
+    "inProgress": {
+      "at": "2023-03-10T22:13:03.159982+00:00",
+      "by": "2B86MMXDQA8N"
+    }
+  },
+  "lastSubmittedAt": null,
+  "lastSubmittedBy": null,
   "lastSubmitterSignature": null,
   "locationId": null,
-  "notes": null,
-  "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-  "status": "draft",
-  "tabularValues": {
-      "equipmentEntries": [],
-      "materialsEntries": [],
-      "worklogEntries": []
+  "name": "Example Template",
+  "nativeForm": {
+    "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+    "layoutId": "b7e3f1a2-c4d5-6e7f-8a9b-0c1d2e3f4a5b",
+    "version": "13.0",
+    "layoutInfo": {
+      "description": null,
+      "hasSectionAssignees": false,
+      "createIssuesAutomatically": false
+    },
+    "customValues": [
+    {
+      "deleted": false,
+      "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "toggleVal": "Yes",
+      "updatedAt": "2023-03-10T22:24:50.201013+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "textVal": "This is my response!",
+      "updatedAt": "2023-03-10T22:27:35.202321+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    }
+  ],
+    "tabularValues": []
   },
+  "notes": null,
+  "pdfFile": null,
+  "status": "inProgress",
   "updatedAt": "2023-03-10T22:27:35.202321+00:00",
+  "updatedBy": "2B86MMXDQA8N",
   "userCreatedAt": "2023-03-10T22:13:03.163068+00:00",
-  "weather": null
+  "weatherId": null
 }
 
 ```
@@ -557,14 +505,14 @@ Show More
 ### Option 3: Update a number response field
 
 ```
-curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v1/projects/:projectId/forms/:formId/values:batch-update' \
+curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v2/projects/:projectId/forms/:formId/values:batch-update?includeNativeFormValues=true' \
   -H 'Content-Type: application/json' \
   -H "Authorization: Bearer nFRJxzCD8OOUr7hzBwbr06D76zAT" \
   --data-raw '{
     "customValues": [
       {
         "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
-        "numberVal": "42"
+        "numberVal": 42
       }
     ]
   }'
@@ -581,86 +529,69 @@ Show More
   "assigneeType": null,
   "createdAt": "2023-03-10T22:13:03.159982+00:00",
   "createdBy": "2B86MMXDQA8N",
-  "customValues": [
-      {
-          "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
-          "itemLabel": "Preconfigured response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "toggleVal": "Yes",
-          "valueName": "toggleVal"
-      },
-      {
-          "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
-          "itemLabel": "Text response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "textVal": "This is my response!",
-          "valueName": "textVal"
-      },
-      {
-          "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
-          "itemLabel": "Number response",
-          "notes": null,
-          "numberVal": 42.0,
-          "sectionLabel": "All question types",
-          "valueName": "numberVal"
-      },
-      {
-          "fieldId": "cad4dad2-f757-ba11-4301-b3d45af067fd",
-          "itemLabel": "Single-select response",
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "fieldId": "819a9cac-f1fe-f503-5e05-6a88a96f440d",
-          "itemLabel": "Dropdown response",
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "fieldId": "44bd91a4-0173-6b30-7259-8f38fcd21eaa",
-          "itemLabel": "Multiple-select responses",
-          "sectionLabel": "All question types",
-          "valueName": "arrayVal"
-      },
-      {
-          "fieldId": "14a92003-39d3-4d1d-fa33-824af6f5dd06",
-          "itemLabel": "Date",
-          "sectionLabel": "All question types",
-          "valueName": "dateVal"
-      },
-      {
-          "fieldId": "fa398168-8a80-06bb-06e5-f77710dd507b",
-          "itemLabel": "Signature",
-          "sectionLabel": "All question types",
-          "valueName": "svgVal"
-      }
-  ],
   "description": "Updated via API",
+  "dueDate": null,
   "formDate": "2023-03-10",
   "formNum": 1,
-  "formTemplate": {
-      "id": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
-      "name": "Example Template",
-      "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-      "status": "active",
-      "templateType": null
-  },
+  "formTemplateId": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
   "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+  "lastFetchedAt": "2023-03-10T22:13:03.159982+00:00",
+  "lastReopenedBy": null,
+  "lastStatusChanges": {
+    "inProgress": {
+      "at": "2023-03-10T22:13:03.159982+00:00",
+      "by": "2B86MMXDQA8N"
+    }
+  },
+  "lastSubmittedAt": null,
+  "lastSubmittedBy": null,
   "lastSubmitterSignature": null,
   "locationId": null,
-  "notes": null,
-  "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-  "status": "draft",
-  "tabularValues": {
-      "equipmentEntries": [],
-      "materialsEntries": [],
-      "worklogEntries": []
+  "name": "Example Template",
+  "nativeForm": {
+    "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+    "layoutId": "b7e3f1a2-c4d5-6e7f-8a9b-0c1d2e3f4a5b",
+    "version": "13.0",
+    "layoutInfo": {
+      "description": null,
+      "hasSectionAssignees": false,
+      "createIssuesAutomatically": false
+    },
+    "customValues": [
+    {
+      "deleted": false,
+      "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "toggleVal": "Yes",
+      "updatedAt": "2023-03-10T22:24:50.201013+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "textVal": "This is my response!",
+      "updatedAt": "2023-03-10T22:27:35.202321+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "numberVal": 42.0,
+      "updatedAt": "2023-03-10T22:29:04.053634+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    }
+  ],
+    "tabularValues": []
   },
+  "notes": null,
+  "pdfFile": null,
+  "status": "inProgress",
   "updatedAt": "2023-03-10T22:29:04.053634+00:00",
+  "updatedBy": "2B86MMXDQA8N",
   "userCreatedAt": "2023-03-10T22:13:03.163068+00:00",
-  "weather": null
+  "weatherId": null
 }
 
 ```
@@ -670,7 +601,7 @@ Show More
 ### Option 4: Update a dropdown response field
 
 ```
-curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v1/projects/:projectId/forms/:formId/values:batch-update' \
+curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v2/projects/:projectId/forms/:formId/values:batch-update?includeNativeFormValues=true' \
   -H 'Content-Type: application/json' \
   -H "Authorization: Bearer nFRJxzCD8OOUr7hzBwbr06D76zAT" \
   --data-raw '{
@@ -694,90 +625,77 @@ Show More
   "assigneeType": null,
   "createdAt": "2023-03-10T22:13:03.159982+00:00",
   "createdBy": "2B86MMXDQA8N",
-  "customValues": [
-      {
-          "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
-          "itemLabel": "Preconfigured response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "toggleVal": "Yes",
-          "valueName": "toggleVal"
-      },
-      {
-          "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
-          "itemLabel": "Text response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "textVal": "This is my response!",
-          "valueName": "textVal"
-      },
-      {
-          "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
-          "itemLabel": "Number response",
-          "notes": null,
-          "numberVal": 42.0,
-          "sectionLabel": "All question types",
-          "valueName": "numberVal"
-      },
-      {
-          "choiceVal": "Answer 2",
-          "fieldId": "cad4dad2-f757-ba11-4301-b3d45af067fd",
-          "itemLabel": "Single-select response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "choiceVal": "Answer 3",
-          "fieldId": "819a9cac-f1fe-f503-5e05-6a88a96f440d",
-          "itemLabel": "Dropdown response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "fieldId": "44bd91a4-0173-6b30-7259-8f38fcd21eaa",
-          "itemLabel": "Multiple-select responses",
-          "sectionLabel": "All question types",
-          "valueName": "arrayVal"
-      },
-      {
-          "fieldId": "14a92003-39d3-4d1d-fa33-824af6f5dd06",
-          "itemLabel": "Date",
-          "sectionLabel": "All question types",
-          "valueName": "dateVal"
-      },
-      {
-          "fieldId": "fa398168-8a80-06bb-06e5-f77710dd507b",
-          "itemLabel": "Signature",
-          "sectionLabel": "All question types",
-          "valueName": "svgVal"
-      }
-  ],
   "description": "Updated via API",
+  "dueDate": null,
   "formDate": "2023-03-10",
   "formNum": 1,
-  "formTemplate": {
-      "id": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
-      "name": "Example Template",
-      "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-      "status": "active",
-      "templateType": null
-  },
+  "formTemplateId": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
   "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+  "lastFetchedAt": "2023-03-10T22:13:03.159982+00:00",
+  "lastReopenedBy": null,
+  "lastStatusChanges": {
+    "inProgress": {
+      "at": "2023-03-10T22:13:03.159982+00:00",
+      "by": "2B86MMXDQA8N"
+    }
+  },
+  "lastSubmittedAt": null,
+  "lastSubmittedBy": null,
   "lastSubmitterSignature": null,
   "locationId": null,
-  "notes": null,
-  "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-  "status": "draft",
-  "tabularValues": {
-      "equipmentEntries": [],
-      "materialsEntries": [],
-      "worklogEntries": []
+  "name": "Example Template",
+  "nativeForm": {
+    "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+    "layoutId": "b7e3f1a2-c4d5-6e7f-8a9b-0c1d2e3f4a5b",
+    "version": "13.0",
+    "layoutInfo": {
+      "description": null,
+      "hasSectionAssignees": false,
+      "createIssuesAutomatically": false
+    },
+    "customValues": [
+    {
+      "deleted": false,
+      "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "toggleVal": "Yes",
+      "updatedAt": "2023-03-10T22:24:50.201013+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "textVal": "This is my response!",
+      "updatedAt": "2023-03-10T22:27:35.202321+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "numberVal": 42.0,
+      "updatedAt": "2023-03-10T22:29:04.053634+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "819a9cac-f1fe-f503-5e05-6a88a96f440d",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "choiceVal": "Answer 3",
+      "updatedAt": "2023-03-10T22:30:55.129012+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    }
+  ],
+    "tabularValues": []
   },
-  "updatedAt": "2023-03-10T22:31:43.644546+00:00",
+  "notes": null,
+  "pdfFile": null,
+  "status": "inProgress",
+  "updatedAt": "2023-03-10T22:30:55.129012+00:00",
+  "updatedBy": "2B86MMXDQA8N",
   "userCreatedAt": "2023-03-10T22:13:03.163068+00:00",
-  "weather": null
+  "weatherId": null
 }
 
 ```
@@ -787,7 +705,7 @@ Show More
 ### Option 5: Update a multiple-select response field
 
 ```
-curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v1/projects/:projectId/forms/:formId/values:batch-update' \
+curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v2/projects/:projectId/forms/:formId/values:batch-update?includeNativeFormValues=true' \
   -H 'Content-Type: application/json' \
   -H "Authorization: Bearer nFRJxzCD8OOUr7hzBwbr06D76zAT" \
   --data-raw '{
@@ -811,92 +729,85 @@ Show More
   "assigneeType": null,
   "createdAt": "2023-03-10T22:13:03.159982+00:00",
   "createdBy": "2B86MMXDQA8N",
-  "customValues": [
-      {
-          "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
-          "itemLabel": "Preconfigured response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "toggleVal": "Yes",
-          "valueName": "toggleVal"
-      },
-      {
-          "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
-          "itemLabel": "Text response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "textVal": "This is my response!",
-          "valueName": "textVal"
-      },
-      {
-          "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
-          "itemLabel": "Number response",
-          "notes": null,
-          "numberVal": 42.0,
-          "sectionLabel": "All question types",
-          "valueName": "numberVal"
-      },
-      {
-          "choiceVal": "Answer 2",
-          "fieldId": "cad4dad2-f757-ba11-4301-b3d45af067fd",
-          "itemLabel": "Single-select response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "choiceVal": "Answer 3",
-          "fieldId": "819a9cac-f1fe-f503-5e05-6a88a96f440d",
-          "itemLabel": "Dropdown response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "arrayVal": "['Answer 2', 'Answer 3']",
-          "fieldId": "44bd91a4-0173-6b30-7259-8f38fcd21eaa",
-          "itemLabel": "Multiple-select responses",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "arrayVal"
-      },
-      {
-          "fieldId": "14a92003-39d3-4d1d-fa33-824af6f5dd06",
-          "itemLabel": "Date",
-          "sectionLabel": "All question types",
-          "valueName": "dateVal"
-      },
-      {
-          "fieldId": "fa398168-8a80-06bb-06e5-f77710dd507b",
-          "itemLabel": "Signature",
-          "sectionLabel": "All question types",
-          "valueName": "svgVal"
-      }
-  ],
   "description": "Updated via API",
+  "dueDate": null,
   "formDate": "2023-03-10",
   "formNum": 1,
-  "formTemplate": {
-      "id": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
-      "name": "Example Template",
-      "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-      "status": "active",
-      "templateType": null
-  },
+  "formTemplateId": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
   "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+  "lastFetchedAt": "2023-03-10T22:13:03.159982+00:00",
+  "lastReopenedBy": null,
+  "lastStatusChanges": {
+    "inProgress": {
+      "at": "2023-03-10T22:13:03.159982+00:00",
+      "by": "2B86MMXDQA8N"
+    }
+  },
+  "lastSubmittedAt": null,
+  "lastSubmittedBy": null,
   "lastSubmitterSignature": null,
   "locationId": null,
-  "notes": null,
-  "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-  "status": "draft",
-  "tabularValues": {
-      "equipmentEntries": [],
-      "materialsEntries": [],
-      "worklogEntries": []
+  "name": "Example Template",
+  "nativeForm": {
+    "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+    "layoutId": "b7e3f1a2-c4d5-6e7f-8a9b-0c1d2e3f4a5b",
+    "version": "13.0",
+    "layoutInfo": {
+      "description": null,
+      "hasSectionAssignees": false,
+      "createIssuesAutomatically": false
+    },
+    "customValues": [
+    {
+      "deleted": false,
+      "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "toggleVal": "Yes",
+      "updatedAt": "2023-03-10T22:24:50.201013+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "textVal": "This is my response!",
+      "updatedAt": "2023-03-10T22:27:35.202321+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "numberVal": 42.0,
+      "updatedAt": "2023-03-10T22:29:04.053634+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "819a9cac-f1fe-f503-5e05-6a88a96f440d",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "choiceVal": "Answer 3",
+      "updatedAt": "2023-03-10T22:30:55.129012+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "arrayVal": ["Answer 2", "Answer 3"],
+      "deleted": false,
+      "fieldId": "44bd91a4-0173-6b30-7259-8f38fcd21eaa",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "updatedAt": "2023-03-10T22:32:01.455920+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    }
+  ],
+    "tabularValues": []
   },
-  "updatedAt": "2023-03-10T22:33:29.619130+00:00",
+  "notes": null,
+  "pdfFile": null,
+  "status": "inProgress",
+  "updatedAt": "2023-03-10T22:32:01.455920+00:00",
+  "updatedBy": "2B86MMXDQA8N",
   "userCreatedAt": "2023-03-10T22:13:03.163068+00:00",
-  "weather": null
+  "weatherId": null
 }
 
 ```
@@ -906,7 +817,7 @@ Show More
 ### Option 6: Update a date field
 
 ```
-curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v1/projects/:projectId/forms/:formId/values:batch-update' \
+curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v2/projects/:projectId/forms/:formId/values:batch-update?includeNativeFormValues=true' \
   -H 'Content-Type: application/json' \
   -H "Authorization: Bearer nFRJxzCD8OOUr7hzBwbr06D76zAT" \
   --data-raw '{
@@ -930,94 +841,93 @@ Show More
   "assigneeType": null,
   "createdAt": "2023-03-10T22:13:03.159982+00:00",
   "createdBy": "2B86MMXDQA8N",
-  "customValues": [
-      {
-          "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
-          "itemLabel": "Preconfigured response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "toggleVal": "Yes",
-          "valueName": "toggleVal"
-      },
-      {
-          "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
-          "itemLabel": "Text response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "textVal": "This is my response!",
-          "valueName": "textVal"
-      },
-      {
-          "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
-          "itemLabel": "Number response",
-          "notes": null,
-          "numberVal": 42.0,
-          "sectionLabel": "All question types",
-          "valueName": "numberVal"
-      },
-      {
-          "choiceVal": "Answer 2",
-          "fieldId": "cad4dad2-f757-ba11-4301-b3d45af067fd",
-          "itemLabel": "Single-select response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "choiceVal": "Answer 3",
-          "fieldId": "819a9cac-f1fe-f503-5e05-6a88a96f440d",
-          "itemLabel": "Dropdown response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "arrayVal": "['Answer 2', 'Answer 3']",
-          "fieldId": "44bd91a4-0173-6b30-7259-8f38fcd21eaa",
-          "itemLabel": "Multiple-select responses",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "arrayVal"
-      },
-      {
-          "dateVal": "1999-12-31",
-          "fieldId": "14a92003-39d3-4d1d-fa33-824af6f5dd06",
-          "itemLabel": "Date",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "dateVal"
-      },
-      {
-          "fieldId": "fa398168-8a80-06bb-06e5-f77710dd507b",
-          "itemLabel": "Signature",
-          "sectionLabel": "All question types",
-          "valueName": "svgVal"
-      }
-  ],
   "description": "Updated via API",
+  "dueDate": null,
   "formDate": "2023-03-10",
   "formNum": 1,
-  "formTemplate": {
-      "id": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
-      "name": "Example Template",
-      "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-      "status": "active",
-      "templateType": null
-  },
+  "formTemplateId": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
   "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+  "lastFetchedAt": "2023-03-10T22:13:03.159982+00:00",
+  "lastReopenedBy": null,
+  "lastStatusChanges": {
+    "inProgress": {
+      "at": "2023-03-10T22:13:03.159982+00:00",
+      "by": "2B86MMXDQA8N"
+    }
+  },
+  "lastSubmittedAt": null,
+  "lastSubmittedBy": null,
   "lastSubmitterSignature": null,
   "locationId": null,
-  "notes": null,
-  "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-  "status": "draft",
-  "tabularValues": {
-      "equipmentEntries": [],
-      "materialsEntries": [],
-      "worklogEntries": []
+  "name": "Example Template",
+  "nativeForm": {
+    "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+    "layoutId": "b7e3f1a2-c4d5-6e7f-8a9b-0c1d2e3f4a5b",
+    "version": "13.0",
+    "layoutInfo": {
+      "description": null,
+      "hasSectionAssignees": false,
+      "createIssuesAutomatically": false
+    },
+    "customValues": [
+    {
+      "deleted": false,
+      "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "toggleVal": "Yes",
+      "updatedAt": "2023-03-10T22:24:50.201013+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "textVal": "This is my response!",
+      "updatedAt": "2023-03-10T22:27:35.202321+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "numberVal": 42.0,
+      "updatedAt": "2023-03-10T22:29:04.053634+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "819a9cac-f1fe-f503-5e05-6a88a96f440d",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "choiceVal": "Answer 3",
+      "updatedAt": "2023-03-10T22:30:55.129012+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "arrayVal": ["Answer 2", "Answer 3"],
+      "deleted": false,
+      "fieldId": "44bd91a4-0173-6b30-7259-8f38fcd21eaa",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "updatedAt": "2023-03-10T22:32:01.455920+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "14a92003-39d3-4d1d-fa33-824af6f5dd06",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "dateVal": "1999-12-31",
+      "updatedAt": "2023-03-10T22:34:52.302199+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    }
+  ],
+    "tabularValues": []
   },
-  "updatedAt": "2023-03-10T22:35:09.886283+00:00",
+  "notes": null,
+  "pdfFile": null,
+  "status": "inProgress",
+  "updatedAt": "2023-03-10T22:34:52.302199+00:00",
+  "updatedBy": "2B86MMXDQA8N",
   "userCreatedAt": "2023-03-10T22:13:03.163068+00:00",
-  "weather": null
+  "weatherId": null
 }
 
 ```
@@ -1045,7 +955,7 @@ Note: the full SVG spec is not supported just simple paths.
 We can also pass the `name` parameter to provide a text format of the signature.
 
 ```
-curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v1/projects/:projectId/forms/:formId/values:batch-update' \
+curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v2/projects/:projectId/forms/:formId/values:batch-update?includeNativeFormValues=true' \
   -H 'Content-Type: application/json' \
   -H "Authorization: Bearer nFRJxzCD8OOUr7hzBwbr06D76zAT" \
   --data-raw '{
@@ -1070,97 +980,102 @@ Show More
   "assigneeType": null,
   "createdAt": "2023-03-10T22:13:03.159982+00:00",
   "createdBy": "2B86MMXDQA8N",
-  "customValues": [
-      {
-          "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
-          "itemLabel": "Preconfigured response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "toggleVal": "Yes",
-          "valueName": "toggleVal"
-      },
-      {
-          "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
-          "itemLabel": "Text response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "textVal": "This is my response!",
-          "valueName": "textVal"
-      },
-      {
-          "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
-          "itemLabel": "Number response",
-          "notes": null,
-          "numberVal": 42.0,
-          "sectionLabel": "All question types",
-          "valueName": "numberVal"
-      },
-      {
-          "choiceVal": "Answer 2",
-          "fieldId": "cad4dad2-f757-ba11-4301-b3d45af067fd",
-          "itemLabel": "Single-select response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "choiceVal": "Answer 3",
-          "fieldId": "819a9cac-f1fe-f503-5e05-6a88a96f440d",
-          "itemLabel": "Dropdown response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "arrayVal": "['Answer 2', 'Answer 3']",
-          "fieldId": "44bd91a4-0173-6b30-7259-8f38fcd21eaa",
-          "itemLabel": "Multiple-select responses",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "arrayVal"
-      },
-      {
-          "dateVal": "1999-12-31",
-          "fieldId": "14a92003-39d3-4d1d-fa33-824af6f5dd06",
-          "itemLabel": "Date",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "dateVal"
-      },
-      {
-          "fieldId": "fa398168-8a80-06bb-06e5-f77710dd507b",
-          "itemLabel": "Signature",
-          "name": "Jane Doe",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "svgVal": "PHN2ZyBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDU1MCAyMDAiIHdpZHRoPSI1NTAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTSA3OC4wMDAsNDYuNTAwIEMgNzguMDAwLDQ5LjAwMCA3OC4wMDAsNDkuMDAwIDc4LjAwMCw1MS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDUxLjUwMCBDIDc4LjAwMCw1NS4wMDAgNzguMDAwLDU1LjAwMCA3OC4wMDAsNTguNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc4LjAwMCw1OC41MDAgQyA3OC4wMDAsNjEuMDAwIDc4LjAwMCw2MS4wMDAgNzguMDAwLDYzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA3OC4wMDAsNjMuNTAwIEMgNzguMDAwLDY3LjAwMCA3OC4wMDAsNjcuMDAwIDc4LjAwMCw3MC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDcwLjUwMCBDIDc4LjAwMCw3NC4wMDAgNzguMDAwLDc0LjAwMCA3OC4wMDAsNzcuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc4LjAwMCw3Ny41MDAgQyA3OC4wMDAsODAuNTAwIDc4LjAwMCw4MC41MDAgNzguMDAwLDgzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA3OC4wMDAsODMuNTAwIEMgNzguMDAwLDg3LjAwMCA3OC4wMDAsODcuMDAwIDc4LjAwMCw5MC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDkwLjUwMCBDIDc4LjAwMCw5My4wMDAgNzguMDAwLDkzLjAwMCA3OC4wMDAsOTUuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc4LjAwMCw5NS41MDAgQyA3OC4wMDAsOTguMDAwIDc4LjAwMCw5OC4wMDAgNzguMDAwLDEwMC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDEwMC41MDAgQyA3OC4wMDAsMTAzLjAwMCA3OC4wMDAsMTAzLjAwMCA3OC4wMDAsMTA1LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA3OC4wMDAsMTA1LjUwMCBDIDc4LjAwMCwxMTAuMDAwIDc4LjMxOSwxMTAuMDMyIDc4LjAwMCwxMTQuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc4LjAwMCwxMTQuNTAwIEMgNzcuODE5LDExNy4wMzIgNzcuNTAwLDExNy4wMDAgNzcuMDAwLDExOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzcuMDAwLDExOS41MDAgQyA3Ni41MDAsMTIyLjAwMCA3Ni41MDAsMTIyLjAwMCA3Ni4wMDAsMTI0LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA3Ni4wMDAsMTI0LjUwMCBDIDc1LjUwMCwxMjcuMDAwIDc1LjQxOSwxMjYuOTg2IDc1LjAwMCwxMjkuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc1LjAwMCwxMjkuNTAwIEMgNzQuNDE5LDEzMi45ODYgNzQuNTgxLDEzMy4wMTQgNzQuMDAwLDEzNi41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTExLjAwMCw1MS41MDAgQyAxMTEuMDAwLDU0LjAwMCAxMTEuMDAwLDU0LjAwMCAxMTEuMDAwLDU2LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMTEuMDAwLDU2LjUwMCBDIDExMS4wMDAsNTkuMDAwIDExMS4wMDAsNTkuMDAwIDExMS4wMDAsNjEuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDExMS4wMDAsNjEuNTAwIEMgMTExLjAwMCw2NS4wMDAgMTExLjAwMCw2NS4wMDAgMTExLjAwMCw2OC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTExLjAwMCw2OC41MDAgQyAxMTEuMDAwLDk0LjUwMCAxMTEuMDAwLDk0LjUwMCAxMTEuMDAwLDEyMC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTExLjAwMCwxMjAuNTAwIEMgMTExLjAwMCwxMjMuMDAwIDExMS4wMDAsMTIzLjAwMCAxMTEuMDAwLDEyNS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTExLjAwMCwxMjUuNTAwIEMgMTExLjAwMCwxMjguMDAwIDExMS4wMDAsMTI4LjAwMCAxMTEuMDAwLDEzMC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDkzLjUwMCBDIDgwLjUwMCw5My41MDAgODAuNTAwLDkzLjUwMCA4My4wMDAsOTMuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDgzLjAwMCw5My41MDAgQyA4NS41MDAsOTMuNTAwIDg1LjUwMCw5My41MDAgODguMDAwLDkzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA4OC4wMDAsOTMuNTAwIEMgOTAuNTAwLDkzLjUwMCA5MC41MDAsOTMuNTAwIDkzLjAwMCw5My41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gOTMuMDAwLDkzLjUwMCBDIDk1LjUwMCw5My41MDAgOTUuNTAwLDkzLjUwMCA5OC4wMDAsOTMuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDk4LjAwMCw5My41MDAgQyAxMDAuNTAwLDkzLjUwMCAxMDAuNTA3LDkzLjY1NiAxMDMuMDAwLDkzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMjQuMDAwLDEwOS41MDAgQyAxMjcuNTAwLDEwOS41MDAgMTI3LjUwMCwxMDkuNTAwIDEzMS4wMDAsMTA5LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzEuMDAwLDEwOS41MDAgQyAxMzQuNTAwLDEwOS41MDAgMTM0LjUwMCwxMDkuNTAwIDEzOC4wMDAsMTA5LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzguMDAwLDEwOS41MDAgQyAxNDEuMDAwLDEwOS41MDAgMTQxLjAwMCwxMDkuNTAwIDE0NC4wMDAsMTA5LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNDQuMDAwLDEwOS41MDAgQyAxNDYuNTAwLDEwOS41MDAgMTQ2LjU5MywxMDkuOTgxIDE0OS4wMDAsMTA5LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNDkuMDAwLDEwOS41MDAgQyAxNTEuNTkzLDEwOC45ODEgMTUxLjkyNiwxMDkuMDU2IDE1NC4wMDAsMTA3LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNTQuMDAwLDEwNy41MDAgQyAxNTUuOTI2LDEwNi4wNTYgMTU2LjMxOCwxMDUuNzczIDE1Ny4wMDAsMTAzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNTcuMDAwLDEwMy41MDAgQyAxNTcuODE4LDEwMC43NzMgMTU4LjAyOSwxMDAuMDc0IDE1Ny4wMDAsOTcuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDE1Ny4wMDAsOTcuNTAwIEMgMTU2LjAyOSw5NS4wNzQgMTU1LjM2MSw5NC45MTYgMTUzLjAwMCw5My41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTUzLjAwMCw5My41MDAgQyAxNTAuMzYxLDkxLjkxNiAxNTAuMDQ1LDkyLjMzMCAxNDcuMDAwLDkxLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNDcuMDAwLDkxLjUwMCBDIDE0NC41NDUsOTAuODMwIDE0NC4yNzIsODkuOTk1IDE0Mi4wMDAsOTAuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDE0Mi4wMDAsOTAuNTAwIEMgMTM5Ljc3Miw5MC45OTUgMTM4LjY5Myw5MS4xODkgMTM4LjAwMCw5My41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTM4LjAwMCw5My41MDAgQyAxMzQuMTkzLDEwNi4xODkgMTM0LjI1NCwxMDcuMTIzIDEzMy4wMDAsMTIwLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzMuMDAwLDEyMC41MDAgQyAxMzIuNzU0LDEyMy4xMjMgMTMzLjQ0NCwxMjMuNDI2IDEzNS4wMDAsMTI1LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzUuMDAwLDEyNS41MDAgQyAxMzYuNDQ0LDEyNy40MjYgMTM2Ljg2NSwxMjcuMjE5IDEzOS4wMDAsMTI4LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzkuMDAwLDEyOC41MDAgQyAxNDEuODY1LDEzMC4yMTkgMTQxLjk0OSwxMzAuMTEzIDE0NS4wMDAsMTMxLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNDUuMDAwLDEzMS41MDAgQyAxNDcuNDQ5LDEzMi42MTMgMTQ3LjQwNywxMzIuOTgxIDE1MC4wMDAsMTMzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNTAuMDAwLDEzMy41MDAgQyAxNTIuNDA3LDEzMy45ODEgMTUyLjc1MCwxMzQuMjUwIDE1NS4wMDAsMTMzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDY4LjUwMCBDIDE4NC4wMDAsNzUuNTAwIDE4NC4wMDAsNzUuNTAwIDE4NC4wMDAsODIuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDE4NC4wMDAsODIuNTAwIEMgMTg0LjAwMCw4NS4wMDAgMTg0LjAwMCw4NS4wMDAgMTg0LjAwMCw4Ny41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTg0LjAwMCw4Ny41MDAgQyAxODQuMDAwLDkxLjAwMCAxODQuMDAwLDkxLjAwMCAxODQuMDAwLDk0LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDk0LjUwMCBDIDE4NC4wMDAsOTcuNTAwIDE4NC4wMDAsOTcuNTAwIDE4NC4wMDAsMTAwLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDEwMC41MDAgQyAxODQuMDAwLDEwMy4wMDAgMTg0LjAwMCwxMDMuMDAwIDE4NC4wMDAsMTA1LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDEwNS41MDAgQyAxODQuMDAwLDEwOC4wMDAgMTg0LjAwMCwxMDguMDAwIDE4NC4wMDAsMTEwLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDExMC41MDAgQyAxODQuMDAwLDExMy4wMDAgMTg0LjAwMCwxMTMuMDAwIDE4NC4wMDAsMTE1LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDExNS41MDAgQyAxODQuMDAwLDExOC41MDAgMTg0LjAwMCwxMTguNTAwIDE4NC4wMDAsMTIxLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDEyMS41MDAgQyAxODQuMDAwLDEyNS4wMDAgMTg0LjAwMCwxMjUuMDAwIDE4NC4wMDAsMTI4LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAyMDguMDAwLDcyLjUwMCBDIDIwOC4wMDAsNzYuMDAwIDIwOC4wMDAsNzYuMDAwIDIwOC4wMDAsNzkuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDIwOC4wMDAsNzkuNTAwIEMgMjA4LjAwMCw4Mi4wMDAgMjA4LjAwMCw4Mi4wMDAgMjA4LjAwMCw4NC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCw4NC41MDAgQyAyMDguMDAwLDg4LjUwMCAyMDguMDAwLDg4LjUwMCAyMDguMDAwLDkyLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAyMDguMDAwLDkyLjUwMCBDIDIwOC4wMDAsOTUuMDAwIDIwOC4wMDAsOTUuMDAwIDIwOC4wMDAsOTcuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDIwOC4wMDAsOTcuNTAwIEMgMjA4LjAwMCwxMDEuMDAwIDIwOC4wMDAsMTAxLjAwMCAyMDguMDAwLDEwNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCwxMDQuNTAwIEMgMjA4LjAwMCwxMDcuMDAwIDIwOC4wMDAsMTA3LjAwMCAyMDguMDAwLDEwOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCwxMDkuNTAwIEMgMjA4LjAwMCwxMTIuMDAwIDIwOC4wMDAsMTEyLjAwMCAyMDguMDAwLDExNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCwxMTQuNTAwIEMgMjA4LjAwMCwxMTcuMDAwIDIwOC4yNDgsMTE3LjAyNSAyMDguMDAwLDExOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCwxMTkuNTAwIEMgMjA3Ljc0OCwxMjIuMDI1IDIwNy41MDAsMTIyLjAwMCAyMDcuMDAwLDEyNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI3LjAwMCwxMDMuNTAwIEMgMjI2LjUwMCwxMDYuNTAwIDIyNi41NDQsMTA2LjUwOCAyMjYuMDAwLDEwOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI2LjAwMCwxMDkuNTAwIEMgMjI1LjU0NCwxMTIuMDA4IDIyNS41MDAsMTEyLjAwMCAyMjUuMDAwLDExNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI1LjAwMCwxMTQuNTAwIEMgMjI0LjUwMCwxMTcuMDAwIDIyNC4yNTIsMTE2Ljk3NSAyMjQuMDAwLDExOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI0LjAwMCwxMTkuNTAwIEMgMjIzLjc1MiwxMjEuOTc1IDIyMy4yNTAsMTIyLjI1MCAyMjQuMDAwLDEyNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI0LjAwMCwxMjQuNTAwIEMgMjI0Ljc1MCwxMjYuNzUwIDIyNS4wMDAsMTI3LjUwMCAyMjcuMDAwLDEyOC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI3LjAwMCwxMjguNTAwIEMgMjI5LjAwMCwxMjkuNTAwIDIyOS41MDAsMTI4LjUwMCAyMzIuMDAwLDEyOC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjMyLjAwMCwxMjguNTAwIEMgMjM0LjUwMCwxMjguNTAwIDIzNC41MDAsMTI4LjUwMCAyMzcuMDAwLDEyOC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjM3LjAwMCwxMjguNTAwIEMgMjM5LjUwMCwxMjguNTAwIDIzOS41OTMsMTI4Ljk4MSAyNDIuMDAwLDEyOC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjQyLjAwMCwxMjguNTAwIEMgMjQ0LjU5MywxMjcuOTgxIDI0NC44MDUsMTI3Ljk2MyAyNDcuMDAwLDEyNi41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjQ3LjAwMCwxMjYuNTAwIEMgMjQ5LjMwNSwxMjQuOTYzIDI0OS40NjMsMTI0LjgwNSAyNTEuMDAwLDEyMi41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjUxLjAwMCwxMjIuNTAwIEMgMjUyLjQ2MywxMjAuMzA1IDI1NC42NjQsMTE5LjI0MyAyNTMuMDAwLDExNy41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjUzLjAwMCwxMTcuNTAwIEMgMjQ0LjE2NCwxMDguMjQzIDI0MS40OTEsMTA2LjQ1OCAyMzAuMDAwLDEwMC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjwvc3ZnPg==",
-          "valueName": "svgVal"
-      }
-  ],
   "description": "Updated via API",
+  "dueDate": null,
   "formDate": "2023-03-10",
   "formNum": 1,
-  "formTemplate": {
-      "id": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
-      "name": "Example Template",
-      "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-      "status": "active",
-      "templateType": null
-  },
+  "formTemplateId": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
   "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+  "lastFetchedAt": "2023-03-10T22:13:03.159982+00:00",
+  "lastReopenedBy": null,
+  "lastStatusChanges": {
+    "inProgress": {
+      "at": "2023-03-10T22:13:03.159982+00:00",
+      "by": "2B86MMXDQA8N"
+    }
+  },
+  "lastSubmittedAt": null,
+  "lastSubmittedBy": null,
   "lastSubmitterSignature": null,
   "locationId": null,
-  "notes": null,
-  "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-  "status": "draft",
-  "tabularValues": {
-      "equipmentEntries": [],
-      "materialsEntries": [],
-      "worklogEntries": []
+  "name": "Example Template",
+  "nativeForm": {
+    "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+    "layoutId": "b7e3f1a2-c4d5-6e7f-8a9b-0c1d2e3f4a5b",
+    "version": "13.0",
+    "layoutInfo": {
+      "description": null,
+      "hasSectionAssignees": false,
+      "createIssuesAutomatically": false
+    },
+    "customValues": [
+    {
+      "deleted": false,
+      "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "toggleVal": "Yes",
+      "updatedAt": "2023-03-10T22:24:50.201013+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "textVal": "This is my response!",
+      "updatedAt": "2023-03-10T22:27:35.202321+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "numberVal": 42.0,
+      "updatedAt": "2023-03-10T22:29:04.053634+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "819a9cac-f1fe-f503-5e05-6a88a96f440d",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "choiceVal": "Answer 3",
+      "updatedAt": "2023-03-10T22:30:55.129012+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "arrayVal": ["Answer 2", "Answer 3"],
+      "deleted": false,
+      "fieldId": "44bd91a4-0173-6b30-7259-8f38fcd21eaa",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "updatedAt": "2023-03-10T22:32:01.455920+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "14a92003-39d3-4d1d-fa33-824af6f5dd06",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "dateVal": "1999-12-31",
+      "updatedAt": "2023-03-10T22:34:52.302199+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "fa398168-8a80-06bb-06e5-f77710dd507b",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "name": "Jone Doe",
+      "svgVal": "PHN2ZyBoZWlnaHQ9IjIwMCI+...",
+      "updatedAt": "2023-03-10T22:50:22.987654+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    }
+  ],
+    "tabularValues": []
   },
-  "updatedAt": "2023-03-10T22:47:01.419140+00:00",
+  "notes": null,
+  "pdfFile": null,
+  "status": "inProgress",
+  "updatedAt": "2023-03-10T22:50:22.987654+00:00",
+  "updatedBy": "2B86MMXDQA8N",
   "userCreatedAt": "2023-03-10T22:13:03.163068+00:00",
-  "weather": null
+  "weatherId": null
 }
 
 ```
@@ -1172,13 +1087,13 @@ Show More
 Create a new UUID to identify each new row, for this example we will use `` e76fe3f4-f587-4309-92c4-6a6f14b9e1bd` ``
 
 ```
-curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v1/projects/:projectId/forms/:formId/values:batch-update' \
+curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v2/projects/:projectId/forms/:formId/values:batch-update?includeNativeFormValues=true' \
   -H 'Content-Type: application/json' \
   -H "Authorization: Bearer nFRJxzCD8OOUr7hzBwbr06D76zAT" \
   --data-raw '{
   "tabularValues": [
       {
-          "table": "worklogEntries",
+          "schema": "worklogEntries",
           "id": "e76fe3f4-f587-4309-92c4-6a6f14b9e1bd",
           "columns": [
               {
@@ -1214,104 +1129,118 @@ Show More
   "assigneeType": null,
   "createdAt": "2023-03-10T22:13:03.159982+00:00",
   "createdBy": "2B86MMXDQA8N",
-  "customValues": [
-      {
-          "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
-          "itemLabel": "Preconfigured response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "toggleVal": "Yes",
-          "valueName": "toggleVal"
-      },
-      {
-          "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
-          "itemLabel": "Text response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "textVal": "This is my response!",
-          "valueName": "textVal"
-      },
-      {
-          "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
-          "itemLabel": "Number response",
-          "notes": null,
-          "numberVal": 42.0,
-          "sectionLabel": "All question types",
-          "valueName": "numberVal"
-      },
-      {
-          "choiceVal": "Answer 2",
-          "fieldId": "cad4dad2-f757-ba11-4301-b3d45af067fd",
-          "itemLabel": "Single-select response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "choiceVal": "Answer 3",
-          "fieldId": "819a9cac-f1fe-f503-5e05-6a88a96f440d",
-          "itemLabel": "Dropdown response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "arrayVal": "['Answer 2', 'Answer 3']",
-          "fieldId": "44bd91a4-0173-6b30-7259-8f38fcd21eaa",
-          "itemLabel": "Multiple-select responses",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "arrayVal"
-      },
-      {
-          "dateVal": "1999-12-31",
-          "fieldId": "14a92003-39d3-4d1d-fa33-824af6f5dd06",
-          "itemLabel": "Date",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "dateVal"
-      },
-      {
-          "fieldId": "fa398168-8a80-06bb-06e5-f77710dd507b",
-          "itemLabel": "Signature",
-          "name": "Jone Doe",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "svgVal": "PHN2ZyBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDU1MCAyMDAiIHdpZHRoPSI1NTAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTSA3OC4wMDAsNDYuNTAwIEMgNzguMDAwLDQ5LjAwMCA3OC4wMDAsNDkuMDAwIDc4LjAwMCw1MS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDUxLjUwMCBDIDc4LjAwMCw1NS4wMDAgNzguMDAwLDU1LjAwMCA3OC4wMDAsNTguNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc4LjAwMCw1OC41MDAgQyA3OC4wMDAsNjEuMDAwIDc4LjAwMCw2MS4wMDAgNzguMDAwLDYzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA3OC4wMDAsNjMuNTAwIEMgNzguMDAwLDY3LjAwMCA3OC4wMDAsNjcuMDAwIDc4LjAwMCw3MC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDcwLjUwMCBDIDc4LjAwMCw3NC4wMDAgNzguMDAwLDc0LjAwMCA3OC4wMDAsNzcuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc4LjAwMCw3Ny41MDAgQyA3OC4wMDAsODAuNTAwIDc4LjAwMCw4MC41MDAgNzguMDAwLDgzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA3OC4wMDAsODMuNTAwIEMgNzguMDAwLDg3LjAwMCA3OC4wMDAsODcuMDAwIDc4LjAwMCw5MC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDkwLjUwMCBDIDc4LjAwMCw5My4wMDAgNzguMDAwLDkzLjAwMCA3OC4wMDAsOTUuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc4LjAwMCw5NS41MDAgQyA3OC4wMDAsOTguMDAwIDc4LjAwMCw5OC4wMDAgNzguMDAwLDEwMC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDEwMC41MDAgQyA3OC4wMDAsMTAzLjAwMCA3OC4wMDAsMTAzLjAwMCA3OC4wMDAsMTA1LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA3OC4wMDAsMTA1LjUwMCBDIDc4LjAwMCwxMTAuMDAwIDc4LjMxOSwxMTAuMDMyIDc4LjAwMCwxMTQuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc4LjAwMCwxMTQuNTAwIEMgNzcuODE5LDExNy4wMzIgNzcuNTAwLDExNy4wMDAgNzcuMDAwLDExOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzcuMDAwLDExOS41MDAgQyA3Ni41MDAsMTIyLjAwMCA3Ni41MDAsMTIyLjAwMCA3Ni4wMDAsMTI0LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA3Ni4wMDAsMTI0LjUwMCBDIDc1LjUwMCwxMjcuMDAwIDc1LjQxOSwxMjYuOTg2IDc1LjAwMCwxMjkuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc1LjAwMCwxMjkuNTAwIEMgNzQuNDE5LDEzMi45ODYgNzQuNTgxLDEzMy4wMTQgNzQuMDAwLDEzNi41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTExLjAwMCw1MS41MDAgQyAxMTEuMDAwLDU0LjAwMCAxMTEuMDAwLDU0LjAwMCAxMTEuMDAwLDU2LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMTEuMDAwLDU2LjUwMCBDIDExMS4wMDAsNTkuMDAwIDExMS4wMDAsNTkuMDAwIDExMS4wMDAsNjEuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDExMS4wMDAsNjEuNTAwIEMgMTExLjAwMCw2NS4wMDAgMTExLjAwMCw2NS4wMDAgMTExLjAwMCw2OC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTExLjAwMCw2OC41MDAgQyAxMTEuMDAwLDk0LjUwMCAxMTEuMDAwLDk0LjUwMCAxMTEuMDAwLDEyMC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTExLjAwMCwxMjAuNTAwIEMgMTExLjAwMCwxMjMuMDAwIDExMS4wMDAsMTIzLjAwMCAxMTEuMDAwLDEyNS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTExLjAwMCwxMjUuNTAwIEMgMTExLjAwMCwxMjguMDAwIDExMS4wMDAsMTI4LjAwMCAxMTEuMDAwLDEzMC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDkzLjUwMCBDIDgwLjUwMCw5My41MDAgODAuNTAwLDkzLjUwMCA4My4wMDAsOTMuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDgzLjAwMCw5My41MDAgQyA4NS41MDAsOTMuNTAwIDg1LjUwMCw5My41MDAgODguMDAwLDkzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA4OC4wMDAsOTMuNTAwIEMgOTAuNTAwLDkzLjUwMCA5MC41MDAsOTMuNTAwIDkzLjAwMCw5My41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gOTMuMDAwLDkzLjUwMCBDIDk1LjUwMCw5My41MDAgOTUuNTAwLDkzLjUwMCA5OC4wMDAsOTMuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDk4LjAwMCw5My41MDAgQyAxMDAuNTAwLDkzLjUwMCAxMDAuNTA3LDkzLjY1NiAxMDMuMDAwLDkzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMjQuMDAwLDEwOS41MDAgQyAxMjcuNTAwLDEwOS41MDAgMTI3LjUwMCwxMDkuNTAwIDEzMS4wMDAsMTA5LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzEuMDAwLDEwOS41MDAgQyAxMzQuNTAwLDEwOS41MDAgMTM0LjUwMCwxMDkuNTAwIDEzOC4wMDAsMTA5LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzguMDAwLDEwOS41MDAgQyAxNDEuMDAwLDEwOS41MDAgMTQxLjAwMCwxMDkuNTAwIDE0NC4wMDAsMTA5LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNDQuMDAwLDEwOS41MDAgQyAxNDYuNTAwLDEwOS41MDAgMTQ2LjU5MywxMDkuOTgxIDE0OS4wMDAsMTA5LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNDkuMDAwLDEwOS41MDAgQyAxNTEuNTkzLDEwOC45ODEgMTUxLjkyNiwxMDkuMDU2IDE1NC4wMDAsMTA3LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNTQuMDAwLDEwNy41MDAgQyAxNTUuOTI2LDEwNi4wNTYgMTU2LjMxOCwxMDUuNzczIDE1Ny4wMDAsMTAzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNTcuMDAwLDEwMy41MDAgQyAxNTcuODE4LDEwMC43NzMgMTU4LjAyOSwxMDAuMDc0IDE1Ny4wMDAsOTcuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDE1Ny4wMDAsOTcuNTAwIEMgMTU2LjAyOSw5NS4wNzQgMTU1LjM2MSw5NC45MTYgMTUzLjAwMCw5My41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTUzLjAwMCw5My41MDAgQyAxNTAuMzYxLDkxLjkxNiAxNTAuMDQ1LDkyLjMzMCAxNDcuMDAwLDkxLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNDcuMDAwLDkxLjUwMCBDIDE0NC41NDUsOTAuODMwIDE0NC4yNzIsODkuOTk1IDE0Mi4wMDAsOTAuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDE0Mi4wMDAsOTAuNTAwIEMgMTM5Ljc3Miw5MC45OTUgMTM4LjY5Myw5MS4xODkgMTM4LjAwMCw5My41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTM4LjAwMCw5My41MDAgQyAxMzQuMTkzLDEwNi4xODkgMTM0LjI1NCwxMDcuMTIzIDEzMy4wMDAsMTIwLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzMuMDAwLDEyMC41MDAgQyAxMzIuNzU0LDEyMy4xMjMgMTMzLjQ0NCwxMjMuNDI2IDEzNS4wMDAsMTI1LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzUuMDAwLDEyNS41MDAgQyAxMzYuNDQ0LDEyNy40MjYgMTM2Ljg2NSwxMjcuMjE5IDEzOS4wMDAsMTI4LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzkuMDAwLDEyOC41MDAgQyAxNDEuODY1LDEzMC4yMTkgMTQxLjk0OSwxMzAuMTEzIDE0NS4wMDAsMTMxLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNDUuMDAwLDEzMS41MDAgQyAxNDcuNDQ5LDEzMi42MTMgMTQ3LjQwNywxMzIuOTgxIDE1MC4wMDAsMTMzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNTAuMDAwLDEzMy41MDAgQyAxNTIuNDA3LDEzMy45ODEgMTUyLjc1MCwxMzQuMjUwIDE1NS4wMDAsMTMzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDY4LjUwMCBDIDE4NC4wMDAsNzUuNTAwIDE4NC4wMDAsNzUuNTAwIDE4NC4wMDAsODIuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDE4NC4wMDAsODIuNTAwIEMgMTg0LjAwMCw4NS4wMDAgMTg0LjAwMCw4NS4wMDAgMTg0LjAwMCw4Ny41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTg0LjAwMCw4Ny41MDAgQyAxODQuMDAwLDkxLjAwMCAxODQuMDAwLDkxLjAwMCAxODQuMDAwLDk0LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDk0LjUwMCBDIDE4NC4wMDAsOTcuNTAwIDE4NC4wMDAsOTcuNTAwIDE4NC4wMDAsMTAwLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDEwMC41MDAgQyAxODQuMDAwLDEwMy4wMDAgMTg0LjAwMCwxMDMuMDAwIDE4NC4wMDAsMTA1LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDEwNS41MDAgQyAxODQuMDAwLDEwOC4wMDAgMTg0LjAwMCwxMDguMDAwIDE4NC4wMDAsMTEwLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDExMC41MDAgQyAxODQuMDAwLDExMy4wMDAgMTg0LjAwMCwxMTMuMDAwIDE4NC4wMDAsMTE1LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDExNS41MDAgQyAxODQuMDAwLDExOC41MDAgMTg0LjAwMCwxMTguNTAwIDE4NC4wMDAsMTIxLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDEyMS41MDAgQyAxODQuMDAwLDEyNS4wMDAgMTg0LjAwMCwxMjUuMDAwIDE4NC4wMDAsMTI4LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAyMDguMDAwLDcyLjUwMCBDIDIwOC4wMDAsNzYuMDAwIDIwOC4wMDAsNzYuMDAwIDIwOC4wMDAsNzkuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDIwOC4wMDAsNzkuNTAwIEMgMjA4LjAwMCw4Mi4wMDAgMjA4LjAwMCw4Mi4wMDAgMjA4LjAwMCw4NC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCw4NC41MDAgQyAyMDguMDAwLDg4LjUwMCAyMDguMDAwLDg4LjUwMCAyMDguMDAwLDkyLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAyMDguMDAwLDkyLjUwMCBDIDIwOC4wMDAsOTUuMDAwIDIwOC4wMDAsOTUuMDAwIDIwOC4wMDAsOTcuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDIwOC4wMDAsOTcuNTAwIEMgMjA4LjAwMCwxMDEuMDAwIDIwOC4wMDAsMTAxLjAwMCAyMDguMDAwLDEwNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCwxMDQuNTAwIEMgMjA4LjAwMCwxMDcuMDAwIDIwOC4wMDAsMTA3LjAwMCAyMDguMDAwLDEwOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCwxMDkuNTAwIEMgMjA4LjAwMCwxMTIuMDAwIDIwOC4wMDAsMTEyLjAwMCAyMDguMDAwLDExNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCwxMTQuNTAwIEMgMjA4LjAwMCwxMTcuMDAwIDIwOC4yNDgsMTE3LjAyNSAyMDguMDAwLDExOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCwxMTkuNTAwIEMgMjA3Ljc0OCwxMjIuMDI1IDIwNy41MDAsMTIyLjAwMCAyMDcuMDAwLDEyNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI3LjAwMCwxMDMuNTAwIEMgMjI2LjUwMCwxMDYuNTAwIDIyNi41NDQsMTA2LjUwOCAyMjYuMDAwLDEwOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI2LjAwMCwxMDkuNTAwIEMgMjI1LjU0NCwxMTIuMDA4IDIyNS41MDAsMTEyLjAwMCAyMjUuMDAwLDExNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI1LjAwMCwxMTQuNTAwIEMgMjI0LjUwMCwxMTcuMDAwIDIyNC4yNTIsMTE2Ljk3NSAyMjQuMDAwLDExOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI0LjAwMCwxMTkuNTAwIEMgMjIzLjc1MiwxMjEuOTc1IDIyMy4yNTAsMTIyLjI1MCAyMjQuMDAwLDEyNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI0LjAwMCwxMjQuNTAwIEMgMjI0Ljc1MCwxMjYuNzUwIDIyNS4wMDAsMTI3LjUwMCAyMjcuMDAwLDEyOC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI3LjAwMCwxMjguNTAwIEMgMjI5LjAwMCwxMjkuNTAwIDIyOS41MDAsMTI4LjUwMCAyMzIuMDAwLDEyOC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjMyLjAwMCwxMjguNTAwIEMgMjM0LjUwMCwxMjguNTAwIDIzNC41MDAsMTI4LjUwMCAyMzcuMDAwLDEyOC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjM3LjAwMCwxMjguNTAwIEMgMjM5LjUwMCwxMjguNTAwIDIzOS41OTMsMTI4Ljk4MSAyNDIuMDAwLDEyOC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjQyLjAwMCwxMjguNTAwIEMgMjQ0LjU5MywxMjcuOTgxIDI0NC44MDUsMTI3Ljk2MyAyNDcuMDAwLDEyNi41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjQ3LjAwMCwxMjYuNTAwIEMgMjQ5LjMwNSwxMjQuOTYzIDI0OS40NjMsMTI0LjgwNSAyNTEuMDAwLDEyMi41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjUxLjAwMCwxMjIuNTAwIEMgMjUyLjQ2MywxMjAuMzA1IDI1NC42NjQsMTE5LjI0MyAyNTMuMDAwLDExNy41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjUzLjAwMCwxMTcuNTAwIEMgMjQ0LjE2NCwxMDguMjQzIDI0MS40OTEsMTA2LjQ1OCAyMzAuMDAwLDEwMC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjwvc3ZnPg==",
-          "valueName": "svgVal"
-      }
-  ],
   "description": "Updated via API",
+  "dueDate": null,
   "formDate": "2023-03-10",
   "formNum": 1,
-  "formTemplate": {
-      "id": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
-      "name": "Example Template",
-      "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-      "status": "active",
-      "templateType": null
-  },
+  "formTemplateId": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
   "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+  "lastFetchedAt": "2023-03-10T22:13:03.159982+00:00",
+  "lastReopenedBy": null,
+  "lastStatusChanges": {
+    "inProgress": {
+      "at": "2023-03-10T22:13:03.159982+00:00",
+      "by": "2B86MMXDQA8N"
+    }
+  },
+  "lastSubmittedAt": null,
+  "lastSubmittedBy": null,
   "lastSubmitterSignature": null,
   "locationId": null,
-  "notes": null,
-  "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-  "status": "draft",
-  "tabularValues": {
-      "worklogEntries": [
-          {
-              "deleted": false,
-              "description": "Room 302 lights",
-              "headcount": 1,
-              "id": "e76fe3f4-f587-4309-92c4-6a6f14b9e1bd",
-              "timespan": 7200000,
-              "trade": "Electrical"
-          }
-      ]
+  "name": "Example Template",
+  "nativeForm": {
+    "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+    "layoutId": "b7e3f1a2-c4d5-6e7f-8a9b-0c1d2e3f4a5b",
+    "version": "13.0",
+    "layoutInfo": {
+      "description": null,
+      "hasSectionAssignees": false,
+      "createIssuesAutomatically": false
+    },
+    "customValues": [
+    {
+      "deleted": false,
+      "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "toggleVal": "Yes",
+      "updatedAt": "2023-03-10T22:24:50.201013+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "textVal": "This is my response!",
+      "updatedAt": "2023-03-10T22:27:35.202321+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "numberVal": 42.0,
+      "updatedAt": "2023-03-10T22:29:04.053634+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "819a9cac-f1fe-f503-5e05-6a88a96f440d",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "choiceVal": "Answer 3",
+      "updatedAt": "2023-03-10T22:30:55.129012+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "arrayVal": ["Answer 2", "Answer 3"],
+      "deleted": false,
+      "fieldId": "44bd91a4-0173-6b30-7259-8f38fcd21eaa",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "updatedAt": "2023-03-10T22:32:01.455920+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "14a92003-39d3-4d1d-fa33-824af6f5dd06",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "dateVal": "1999-12-31",
+      "updatedAt": "2023-03-10T22:34:52.302199+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "fa398168-8a80-06bb-06e5-f77710dd507b",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "name": "Jone Doe",
+      "svgVal": "PHN2ZyBoZWlnaHQ9IjIwMCI+...",
+      "updatedAt": "2023-03-10T22:50:22.987654+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    }
+  ],
+    "tabularValues": [
+    {
+      "columns": [
+        {"columnName": "trade", "textVal": "Electrical"},
+        {"columnName": "timespan", "timespanVal": 7200000},
+        {"columnName": "headcount", "numberVal": 1.0},
+        {"columnName": "description", "textVal": "Room 302 lights"}
+      ],
+      "deleted": false,
+      "id": "e76fe3f4-f587-4309-92c4-6a6f14b9e1bd",
+      "rank": 0,
+      "schema": "6c8055d5-1301-46f6-9d18-8a2a208a277e",
+      "table": "worklogEntries",
+      "updatedAt": "2023-03-10T23:08:09.543333+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    }
+  ]
   },
+  "notes": null,
+  "pdfFile": null,
+  "status": "inProgress",
   "updatedAt": "2023-03-10T23:08:09.543333+00:00",
+  "updatedBy": "2B86MMXDQA8N",
   "userCreatedAt": "2023-03-10T22:13:03.163068+00:00",
-  "weather": null
+  "weatherId": null
 }
 
 ```
@@ -1323,13 +1252,13 @@ Show More
 Create a new UUID to identify each new row, for this example we will use `` d237d262-e5a6-4251-bc06-37f516dbed5c` ``
 
 ```
-curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v1/projects/:projectId/forms/:formId/values:batch-update' \
+curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v2/projects/:projectId/forms/:formId/values:batch-update?includeNativeFormValues=true' \
   -H 'Content-Type: application/json' \
   -H "Authorization: Bearer nFRJxzCD8OOUr7hzBwbr06D76zAT" \
   --data-raw '{
   "tabularValues": [
       {
-          "table": "equipmentEntries",
+          "schema": "equipmentEntries",
           "id": "d237d262-e5a6-4251-bc06-37f516dbed5c",
           "columns": [
               {
@@ -1365,114 +1294,133 @@ Show More
   "assigneeType": null,
   "createdAt": "2023-03-10T22:13:03.159982+00:00",
   "createdBy": "2B86MMXDQA8N",
-  "customValues": [
-      {
-          "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
-          "itemLabel": "Preconfigured response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "toggleVal": "Yes",
-          "valueName": "toggleVal"
-      },
-      {
-          "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
-          "itemLabel": "Text response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "textVal": "This is my response!",
-          "valueName": "textVal"
-      },
-      {
-          "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
-          "itemLabel": "Number response",
-          "notes": null,
-          "numberVal": 42.0,
-          "sectionLabel": "All question types",
-          "valueName": "numberVal"
-      },
-      {
-          "choiceVal": "Answer 2",
-          "fieldId": "cad4dad2-f757-ba11-4301-b3d45af067fd",
-          "itemLabel": "Single-select response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "choiceVal": "Answer 3",
-          "fieldId": "819a9cac-f1fe-f503-5e05-6a88a96f440d",
-          "itemLabel": "Dropdown response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "arrayVal": "['Answer 2', 'Answer 3']",
-          "fieldId": "44bd91a4-0173-6b30-7259-8f38fcd21eaa",
-          "itemLabel": "Multiple-select responses",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "arrayVal"
-      },
-      {
-          "dateVal": "1999-12-31",
-          "fieldId": "14a92003-39d3-4d1d-fa33-824af6f5dd06",
-          "itemLabel": "Date",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "dateVal"
-      },
-      {
-          "fieldId": "fa398168-8a80-06bb-06e5-f77710dd507b",
-          "itemLabel": "Signature",
-          "name": "Jane Doe",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "svgVal": "PHN2ZyBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDU1MCAyMDAiIHdpZHRoPSI1NTAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTSA3OC4wMDAsNDYuNTAwIEMgNzguMDAwLDQ5LjAwMCA3OC4wMDAsNDkuMDAwIDc4LjAwMCw1MS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDUxLjUwMCBDIDc4LjAwMCw1NS4wMDAgNzguMDAwLDU1LjAwMCA3OC4wMDAsNTguNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc4LjAwMCw1OC41MDAgQyA3OC4wMDAsNjEuMDAwIDc4LjAwMCw2MS4wMDAgNzguMDAwLDYzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA3OC4wMDAsNjMuNTAwIEMgNzguMDAwLDY3LjAwMCA3OC4wMDAsNjcuMDAwIDc4LjAwMCw3MC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDcwLjUwMCBDIDc4LjAwMCw3NC4wMDAgNzguMDAwLDc0LjAwMCA3OC4wMDAsNzcuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc4LjAwMCw3Ny41MDAgQyA3OC4wMDAsODAuNTAwIDc4LjAwMCw4MC41MDAgNzguMDAwLDgzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA3OC4wMDAsODMuNTAwIEMgNzguMDAwLDg3LjAwMCA3OC4wMDAsODcuMDAwIDc4LjAwMCw5MC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDkwLjUwMCBDIDc4LjAwMCw5My4wMDAgNzguMDAwLDkzLjAwMCA3OC4wMDAsOTUuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc4LjAwMCw5NS41MDAgQyA3OC4wMDAsOTguMDAwIDc4LjAwMCw5OC4wMDAgNzguMDAwLDEwMC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDEwMC41MDAgQyA3OC4wMDAsMTAzLjAwMCA3OC4wMDAsMTAzLjAwMCA3OC4wMDAsMTA1LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA3OC4wMDAsMTA1LjUwMCBDIDc4LjAwMCwxMTAuMDAwIDc4LjMxOSwxMTAuMDMyIDc4LjAwMCwxMTQuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc4LjAwMCwxMTQuNTAwIEMgNzcuODE5LDExNy4wMzIgNzcuNTAwLDExNy4wMDAgNzcuMDAwLDExOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzcuMDAwLDExOS41MDAgQyA3Ni41MDAsMTIyLjAwMCA3Ni41MDAsMTIyLjAwMCA3Ni4wMDAsMTI0LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA3Ni4wMDAsMTI0LjUwMCBDIDc1LjUwMCwxMjcuMDAwIDc1LjQxOSwxMjYuOTg2IDc1LjAwMCwxMjkuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc1LjAwMCwxMjkuNTAwIEMgNzQuNDE5LDEzMi45ODYgNzQuNTgxLDEzMy4wMTQgNzQuMDAwLDEzNi41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTExLjAwMCw1MS41MDAgQyAxMTEuMDAwLDU0LjAwMCAxMTEuMDAwLDU0LjAwMCAxMTEuMDAwLDU2LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMTEuMDAwLDU2LjUwMCBDIDExMS4wMDAsNTkuMDAwIDExMS4wMDAsNTkuMDAwIDExMS4wMDAsNjEuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDExMS4wMDAsNjEuNTAwIEMgMTExLjAwMCw2NS4wMDAgMTExLjAwMCw2NS4wMDAgMTExLjAwMCw2OC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTExLjAwMCw2OC41MDAgQyAxMTEuMDAwLDk0LjUwMCAxMTEuMDAwLDk0LjUwMCAxMTEuMDAwLDEyMC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTExLjAwMCwxMjAuNTAwIEMgMTExLjAwMCwxMjMuMDAwIDExMS4wMDAsMTIzLjAwMCAxMTEuMDAwLDEyNS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTExLjAwMCwxMjUuNTAwIEMgMTExLjAwMCwxMjguMDAwIDExMS4wMDAsMTI4LjAwMCAxMTEuMDAwLDEzMC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDkzLjUwMCBDIDgwLjUwMCw5My41MDAgODAuNTAwLDkzLjUwMCA4My4wMDAsOTMuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDgzLjAwMCw5My41MDAgQyA4NS41MDAsOTMuNTAwIDg1LjUwMCw5My41MDAgODguMDAwLDkzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA4OC4wMDAsOTMuNTAwIEMgOTAuNTAwLDkzLjUwMCA5MC41MDAsOTMuNTAwIDkzLjAwMCw5My41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gOTMuMDAwLDkzLjUwMCBDIDk1LjUwMCw5My41MDAgOTUuNTAwLDkzLjUwMCA5OC4wMDAsOTMuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDk4LjAwMCw5My41MDAgQyAxMDAuNTAwLDkzLjUwMCAxMDAuNTA3LDkzLjY1NiAxMDMuMDAwLDkzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMjQuMDAwLDEwOS41MDAgQyAxMjcuNTAwLDEwOS41MDAgMTI3LjUwMCwxMDkuNTAwIDEzMS4wMDAsMTA5LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzEuMDAwLDEwOS41MDAgQyAxMzQuNTAwLDEwOS41MDAgMTM0LjUwMCwxMDkuNTAwIDEzOC4wMDAsMTA5LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzguMDAwLDEwOS41MDAgQyAxNDEuMDAwLDEwOS41MDAgMTQxLjAwMCwxMDkuNTAwIDE0NC4wMDAsMTA5LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNDQuMDAwLDEwOS41MDAgQyAxNDYuNTAwLDEwOS41MDAgMTQ2LjU5MywxMDkuOTgxIDE0OS4wMDAsMTA5LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNDkuMDAwLDEwOS41MDAgQyAxNTEuNTkzLDEwOC45ODEgMTUxLjkyNiwxMDkuMDU2IDE1NC4wMDAsMTA3LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNTQuMDAwLDEwNy41MDAgQyAxNTUuOTI2LDEwNi4wNTYgMTU2LjMxOCwxMDUuNzczIDE1Ny4wMDAsMTAzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNTcuMDAwLDEwMy41MDAgQyAxNTcuODE4LDEwMC43NzMgMTU4LjAyOSwxMDAuMDc0IDE1Ny4wMDAsOTcuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDE1Ny4wMDAsOTcuNTAwIEMgMTU2LjAyOSw5NS4wNzQgMTU1LjM2MSw5NC45MTYgMTUzLjAwMCw5My41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTUzLjAwMCw5My41MDAgQyAxNTAuMzYxLDkxLjkxNiAxNTAuMDQ1LDkyLjMzMCAxNDcuMDAwLDkxLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNDcuMDAwLDkxLjUwMCBDIDE0NC41NDUsOTAuODMwIDE0NC4yNzIsODkuOTk1IDE0Mi4wMDAsOTAuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDE0Mi4wMDAsOTAuNTAwIEMgMTM5Ljc3Miw5MC45OTUgMTM4LjY5Myw5MS4xODkgMTM4LjAwMCw5My41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTM4LjAwMCw5My41MDAgQyAxMzQuMTkzLDEwNi4xODkgMTM0LjI1NCwxMDcuMTIzIDEzMy4wMDAsMTIwLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzMuMDAwLDEyMC41MDAgQyAxMzIuNzU0LDEyMy4xMjMgMTMzLjQ0NCwxMjMuNDI2IDEzNS4wMDAsMTI1LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzUuMDAwLDEyNS41MDAgQyAxMzYuNDQ0LDEyNy40MjYgMTM2Ljg2NSwxMjcuMjE5IDEzOS4wMDAsMTI4LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzkuMDAwLDEyOC41MDAgQyAxNDEuODY1LDEzMC4yMTkgMTQxLjk0OSwxMzAuMTEzIDE0NS4wMDAsMTMxLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNDUuMDAwLDEzMS41MDAgQyAxNDcuNDQ5LDEzMi42MTMgMTQ3LjQwNywxMzIuOTgxIDE1MC4wMDAsMTMzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNTAuMDAwLDEzMy41MDAgQyAxNTIuNDA3LDEzMy45ODEgMTUyLjc1MCwxMzQuMjUwIDE1NS4wMDAsMTMzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDY4LjUwMCBDIDE4NC4wMDAsNzUuNTAwIDE4NC4wMDAsNzUuNTAwIDE4NC4wMDAsODIuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDE4NC4wMDAsODIuNTAwIEMgMTg0LjAwMCw4NS4wMDAgMTg0LjAwMCw4NS4wMDAgMTg0LjAwMCw4Ny41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTg0LjAwMCw4Ny41MDAgQyAxODQuMDAwLDkxLjAwMCAxODQuMDAwLDkxLjAwMCAxODQuMDAwLDk0LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDk0LjUwMCBDIDE4NC4wMDAsOTcuNTAwIDE4NC4wMDAsOTcuNTAwIDE4NC4wMDAsMTAwLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDEwMC41MDAgQyAxODQuMDAwLDEwMy4wMDAgMTg0LjAwMCwxMDMuMDAwIDE4NC4wMDAsMTA1LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDEwNS41MDAgQyAxODQuMDAwLDEwOC4wMDAgMTg0LjAwMCwxMDguMDAwIDE4NC4wMDAsMTEwLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDExMC41MDAgQyAxODQuMDAwLDExMy4wMDAgMTg0LjAwMCwxMTMuMDAwIDE4NC4wMDAsMTE1LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDExNS41MDAgQyAxODQuMDAwLDExOC41MDAgMTg0LjAwMCwxMTguNTAwIDE4NC4wMDAsMTIxLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDEyMS41MDAgQyAxODQuMDAwLDEyNS4wMDAgMTg0LjAwMCwxMjUuMDAwIDE4NC4wMDAsMTI4LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAyMDguMDAwLDcyLjUwMCBDIDIwOC4wMDAsNzYuMDAwIDIwOC4wMDAsNzYuMDAwIDIwOC4wMDAsNzkuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDIwOC4wMDAsNzkuNTAwIEMgMjA4LjAwMCw4Mi4wMDAgMjA4LjAwMCw4Mi4wMDAgMjA4LjAwMCw4NC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCw4NC41MDAgQyAyMDguMDAwLDg4LjUwMCAyMDguMDAwLDg4LjUwMCAyMDguMDAwLDkyLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAyMDguMDAwLDkyLjUwMCBDIDIwOC4wMDAsOTUuMDAwIDIwOC4wMDAsOTUuMDAwIDIwOC4wMDAsOTcuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDIwOC4wMDAsOTcuNTAwIEMgMjA4LjAwMCwxMDEuMDAwIDIwOC4wMDAsMTAxLjAwMCAyMDguMDAwLDEwNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCwxMDQuNTAwIEMgMjA4LjAwMCwxMDcuMDAwIDIwOC4wMDAsMTA3LjAwMCAyMDguMDAwLDEwOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCwxMDkuNTAwIEMgMjA4LjAwMCwxMTIuMDAwIDIwOC4wMDAsMTEyLjAwMCAyMDguMDAwLDExNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCwxMTQuNTAwIEMgMjA4LjAwMCwxMTcuMDAwIDIwOC4yNDgsMTE3LjAyNSAyMDguMDAwLDExOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCwxMTkuNTAwIEMgMjA3Ljc0OCwxMjIuMDI1IDIwNy41MDAsMTIyLjAwMCAyMDcuMDAwLDEyNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI3LjAwMCwxMDMuNTAwIEMgMjI2LjUwMCwxMDYuNTAwIDIyNi41NDQsMTA2LjUwOCAyMjYuMDAwLDEwOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI2LjAwMCwxMDkuNTAwIEMgMjI1LjU0NCwxMTIuMDA4IDIyNS41MDAsMTEyLjAwMCAyMjUuMDAwLDExNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI1LjAwMCwxMTQuNTAwIEMgMjI0LjUwMCwxMTcuMDAwIDIyNC4yNTIsMTE2Ljk3NSAyMjQuMDAwLDExOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI0LjAwMCwxMTkuNTAwIEMgMjIzLjc1MiwxMjEuOTc1IDIyMy4yNTAsMTIyLjI1MCAyMjQuMDAwLDEyNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI0LjAwMCwxMjQuNTAwIEMgMjI0Ljc1MCwxMjYuNzUwIDIyNS4wMDAsMTI3LjUwMCAyMjcuMDAwLDEyOC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI3LjAwMCwxMjguNTAwIEMgMjI5LjAwMCwxMjkuNTAwIDIyOS41MDAsMTI4LjUwMCAyMzIuMDAwLDEyOC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjMyLjAwMCwxMjguNTAwIEMgMjM0LjUwMCwxMjguNTAwIDIzNC41MDAsMTI4LjUwMCAyMzcuMDAwLDEyOC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjM3LjAwMCwxMjguNTAwIEMgMjM5LjUwMCwxMjguNTAwIDIzOS41OTMsMTI4Ljk4MSAyNDIuMDAwLDEyOC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjQyLjAwMCwxMjguNTAwIEMgMjQ0LjU5MywxMjcuOTgxIDI0NC44MDUsMTI3Ljk2MyAyNDcuMDAwLDEyNi41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjQ3LjAwMCwxMjYuNTAwIEMgMjQ5LjMwNSwxMjQuOTYzIDI0OS40NjMsMTI0LjgwNSAyNTEuMDAwLDEyMi41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjUxLjAwMCwxMjIuNTAwIEMgMjUyLjQ2MywxMjAuMzA1IDI1NC42NjQsMTE5LjI0MyAyNTMuMDAwLDExNy41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjUzLjAwMCwxMTcuNTAwIEMgMjQ0LjE2NCwxMDguMjQzIDI0MS40OTEsMTA2LjQ1OCAyMzAuMDAwLDEwMC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjwvc3ZnPg==",
-          "valueName": "svgVal"
-      }
-  ],
   "description": "Updated via API",
+  "dueDate": null,
   "formDate": "2023-03-10",
   "formNum": 1,
-  "formTemplate": {
-      "id": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
-      "name": "Example Template",
-      "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-      "status": "active",
-      "templateType": null
-  },
+  "formTemplateId": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
   "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+  "lastFetchedAt": "2023-03-10T22:13:03.159982+00:00",
+  "lastReopenedBy": null,
+  "lastStatusChanges": {
+    "inProgress": {
+      "at": "2023-03-10T22:13:03.159982+00:00",
+      "by": "2B86MMXDQA8N"
+    }
+  },
+  "lastSubmittedAt": null,
+  "lastSubmittedBy": null,
   "lastSubmitterSignature": null,
   "locationId": null,
-  "notes": null,
-  "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-  "status": "draft",
-  "tabularValues": {
-      "equipmentEntries": [
-          {
-              "deleted": false,
-              "description": "Toyota 8FGCU25",
-              "id": "d237d262-e5a6-4251-bc06-37f516dbed5c",
-              "item": "Forklift",
-              "quantity": 1.0,
-              "timespan": 7200000
-          }
+  "name": "Example Template",
+  "nativeForm": {
+    "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+    "layoutId": "b7e3f1a2-c4d5-6e7f-8a9b-0c1d2e3f4a5b",
+    "version": "13.0",
+    "layoutInfo": {
+      "description": null,
+      "hasSectionAssignees": false,
+      "createIssuesAutomatically": false
+    },
+    "customValues": [
+    {
+      "deleted": false,
+      "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "toggleVal": "Yes",
+      "updatedAt": "2023-03-10T22:24:50.201013+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "textVal": "This is my response!",
+      "updatedAt": "2023-03-10T22:27:35.202321+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "numberVal": 42.0,
+      "updatedAt": "2023-03-10T22:29:04.053634+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "819a9cac-f1fe-f503-5e05-6a88a96f440d",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "choiceVal": "Answer 3",
+      "updatedAt": "2023-03-10T22:30:55.129012+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "arrayVal": ["Answer 2", "Answer 3"],
+      "deleted": false,
+      "fieldId": "44bd91a4-0173-6b30-7259-8f38fcd21eaa",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "updatedAt": "2023-03-10T22:32:01.455920+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "14a92003-39d3-4d1d-fa33-824af6f5dd06",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "dateVal": "1999-12-31",
+      "updatedAt": "2023-03-10T22:34:52.302199+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "fa398168-8a80-06bb-06e5-f77710dd507b",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "name": "Jone Doe",
+      "svgVal": "PHN2ZyBoZWlnaHQ9IjIwMCI+...",
+      "updatedAt": "2023-03-10T22:50:22.987654+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    }
+  ],
+    "tabularValues": [
+    {
+      "columns": [
+        {"columnName": "trade", "textVal": "Electrical"},
+        {"columnName": "timespan", "timespanVal": 7200000},
+        {"columnName": "headcount", "numberVal": 1.0},
+        {"columnName": "description", "textVal": "Room 302 lights"}
       ],
-      "worklogEntries": [
-          {
-              "deleted": false,
-              "description": "Room 302 lights",
-              "headcount": 1,
-              "id": "e76fe3f4-f587-4309-92c4-6a6f14b9e1bd",
-              "timespan": 7200000,
-              "trade": "Electrical"
-          }
-      ]
+      "deleted": false,
+      "id": "e76fe3f4-f587-4309-92c4-6a6f14b9e1bd",
+      "rank": 0,
+      "schema": "6c8055d5-1301-46f6-9d18-8a2a208a277e",
+      "table": "worklogEntries",
+      "updatedAt": "2023-03-10T23:08:09.543333+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "columns": [
+        {"columnName": "item", "textVal": "Forklift"},
+        {"columnName": "timespan", "timespanVal": 7200000},
+        {"columnName": "quantity", "numberVal": 1.0},
+        {"columnName": "description", "textVal": "Toyota 8FGCU25"}
+      ],
+      "deleted": false,
+      "id": "d237d262-e5a6-4251-bc06-37f516dbed5c",
+      "rank": 0,
+      "schema": "8af6c450-dd2a-32ae-0090-5493a9cc884e",
+      "table": "equipmentEntries",
+      "updatedAt": "2023-03-10T23:12:45.627778+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    }
+  ]
   },
+  "notes": null,
+  "pdfFile": null,
+  "status": "inProgress",
   "updatedAt": "2023-03-10T23:12:45.627778+00:00",
+  "updatedBy": "2B86MMXDQA8N",
   "userCreatedAt": "2023-03-10T22:13:03.163068+00:00",
-  "weather": null
+  "weatherId": null
 }
 
 ```
@@ -1484,13 +1432,13 @@ Show More
 Create a new UUID to identify each new row, for this example we will use `` 5b4fe828-fd45-4a9e-a660-6b70cb47c39f` ``
 
 ```
-curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v1/projects/:projectId/forms/:formId/values:batch-update' \
+curl --location --request PUT 'https://developer.api.autodesk.com/construction/forms/v2/projects/:projectId/forms/:formId/values:batch-update?includeNativeFormValues=true' \
   -H 'Content-Type: application/json' \
   -H "Authorization: Bearer nFRJxzCD8OOUr7hzBwbr06D76zAT" \
   --data-raw '{
   "tabularValues": [
       {
-          "table": "materialsEntries",
+          "schema": "materialsEntries",
           "id": "5b4fe828-fd45-4a9e-a660-6b70cb47c39f",
           "columns": [
               {
@@ -1521,135 +1469,158 @@ Show More
 ### response
 
 ```
-{{
+{
   "assigneeId": null,
   "assigneeType": null,
   "createdAt": "2023-03-10T22:13:03.159982+00:00",
   "createdBy": "2B86MMXDQA8N",
-  "customValues": [
-      {
-          "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
-          "itemLabel": "Preconfigured response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "toggleVal": "Yes",
-          "valueName": "toggleVal"
-      },
-      {
-          "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
-          "itemLabel": "Text response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "textVal": "This is my response!",
-          "valueName": "textVal"
-      },
-      {
-          "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
-          "itemLabel": "Number response",
-          "notes": null,
-          "numberVal": 42.0,
-          "sectionLabel": "All question types",
-          "valueName": "numberVal"
-      },
-      {
-          "choiceVal": "Answer 2",
-          "fieldId": "cad4dad2-f757-ba11-4301-b3d45af067fd",
-          "itemLabel": "Single-select response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "choiceVal": "Answer 3",
-          "fieldId": "819a9cac-f1fe-f503-5e05-6a88a96f440d",
-          "itemLabel": "Dropdown response",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "choiceVal"
-      },
-      {
-          "arrayVal": "['Answer 2', 'Answer 3']",
-          "fieldId": "44bd91a4-0173-6b30-7259-8f38fcd21eaa",
-          "itemLabel": "Multiple-select responses",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "arrayVal"
-      },
-      {
-          "dateVal": "1999-12-31",
-          "fieldId": "14a92003-39d3-4d1d-fa33-824af6f5dd06",
-          "itemLabel": "Date",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "valueName": "dateVal"
-      },
-      {
-          "fieldId": "fa398168-8a80-06bb-06e5-f77710dd507b",
-          "itemLabel": "Signature",
-          "name": "Jane Doe",
-          "notes": null,
-          "sectionLabel": "All question types",
-          "svgVal": "PHN2ZyBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDU1MCAyMDAiIHdpZHRoPSI1NTAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTSA3OC4wMDAsNDYuNTAwIEMgNzguMDAwLDQ5LjAwMCA3OC4wMDAsNDkuMDAwIDc4LjAwMCw1MS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDUxLjUwMCBDIDc4LjAwMCw1NS4wMDAgNzguMDAwLDU1LjAwMCA3OC4wMDAsNTguNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc4LjAwMCw1OC41MDAgQyA3OC4wMDAsNjEuMDAwIDc4LjAwMCw2MS4wMDAgNzguMDAwLDYzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA3OC4wMDAsNjMuNTAwIEMgNzguMDAwLDY3LjAwMCA3OC4wMDAsNjcuMDAwIDc4LjAwMCw3MC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDcwLjUwMCBDIDc4LjAwMCw3NC4wMDAgNzguMDAwLDc0LjAwMCA3OC4wMDAsNzcuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc4LjAwMCw3Ny41MDAgQyA3OC4wMDAsODAuNTAwIDc4LjAwMCw4MC41MDAgNzguMDAwLDgzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA3OC4wMDAsODMuNTAwIEMgNzguMDAwLDg3LjAwMCA3OC4wMDAsODcuMDAwIDc4LjAwMCw5MC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDkwLjUwMCBDIDc4LjAwMCw5My4wMDAgNzguMDAwLDkzLjAwMCA3OC4wMDAsOTUuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc4LjAwMCw5NS41MDAgQyA3OC4wMDAsOTguMDAwIDc4LjAwMCw5OC4wMDAgNzguMDAwLDEwMC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDEwMC41MDAgQyA3OC4wMDAsMTAzLjAwMCA3OC4wMDAsMTAzLjAwMCA3OC4wMDAsMTA1LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA3OC4wMDAsMTA1LjUwMCBDIDc4LjAwMCwxMTAuMDAwIDc4LjMxOSwxMTAuMDMyIDc4LjAwMCwxMTQuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc4LjAwMCwxMTQuNTAwIEMgNzcuODE5LDExNy4wMzIgNzcuNTAwLDExNy4wMDAgNzcuMDAwLDExOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzcuMDAwLDExOS41MDAgQyA3Ni41MDAsMTIyLjAwMCA3Ni41MDAsMTIyLjAwMCA3Ni4wMDAsMTI0LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA3Ni4wMDAsMTI0LjUwMCBDIDc1LjUwMCwxMjcuMDAwIDc1LjQxOSwxMjYuOTg2IDc1LjAwMCwxMjkuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDc1LjAwMCwxMjkuNTAwIEMgNzQuNDE5LDEzMi45ODYgNzQuNTgxLDEzMy4wMTQgNzQuMDAwLDEzNi41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTExLjAwMCw1MS41MDAgQyAxMTEuMDAwLDU0LjAwMCAxMTEuMDAwLDU0LjAwMCAxMTEuMDAwLDU2LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMTEuMDAwLDU2LjUwMCBDIDExMS4wMDAsNTkuMDAwIDExMS4wMDAsNTkuMDAwIDExMS4wMDAsNjEuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDExMS4wMDAsNjEuNTAwIEMgMTExLjAwMCw2NS4wMDAgMTExLjAwMCw2NS4wMDAgMTExLjAwMCw2OC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTExLjAwMCw2OC41MDAgQyAxMTEuMDAwLDk0LjUwMCAxMTEuMDAwLDk0LjUwMCAxMTEuMDAwLDEyMC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTExLjAwMCwxMjAuNTAwIEMgMTExLjAwMCwxMjMuMDAwIDExMS4wMDAsMTIzLjAwMCAxMTEuMDAwLDEyNS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTExLjAwMCwxMjUuNTAwIEMgMTExLjAwMCwxMjguMDAwIDExMS4wMDAsMTI4LjAwMCAxMTEuMDAwLDEzMC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gNzguMDAwLDkzLjUwMCBDIDgwLjUwMCw5My41MDAgODAuNTAwLDkzLjUwMCA4My4wMDAsOTMuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDgzLjAwMCw5My41MDAgQyA4NS41MDAsOTMuNTAwIDg1LjUwMCw5My41MDAgODguMDAwLDkzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSA4OC4wMDAsOTMuNTAwIEMgOTAuNTAwLDkzLjUwMCA5MC41MDAsOTMuNTAwIDkzLjAwMCw5My41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gOTMuMDAwLDkzLjUwMCBDIDk1LjUwMCw5My41MDAgOTUuNTAwLDkzLjUwMCA5OC4wMDAsOTMuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDk4LjAwMCw5My41MDAgQyAxMDAuNTAwLDkzLjUwMCAxMDAuNTA3LDkzLjY1NiAxMDMuMDAwLDkzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMjQuMDAwLDEwOS41MDAgQyAxMjcuNTAwLDEwOS41MDAgMTI3LjUwMCwxMDkuNTAwIDEzMS4wMDAsMTA5LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzEuMDAwLDEwOS41MDAgQyAxMzQuNTAwLDEwOS41MDAgMTM0LjUwMCwxMDkuNTAwIDEzOC4wMDAsMTA5LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzguMDAwLDEwOS41MDAgQyAxNDEuMDAwLDEwOS41MDAgMTQxLjAwMCwxMDkuNTAwIDE0NC4wMDAsMTA5LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNDQuMDAwLDEwOS41MDAgQyAxNDYuNTAwLDEwOS41MDAgMTQ2LjU5MywxMDkuOTgxIDE0OS4wMDAsMTA5LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNDkuMDAwLDEwOS41MDAgQyAxNTEuNTkzLDEwOC45ODEgMTUxLjkyNiwxMDkuMDU2IDE1NC4wMDAsMTA3LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNTQuMDAwLDEwNy41MDAgQyAxNTUuOTI2LDEwNi4wNTYgMTU2LjMxOCwxMDUuNzczIDE1Ny4wMDAsMTAzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNTcuMDAwLDEwMy41MDAgQyAxNTcuODE4LDEwMC43NzMgMTU4LjAyOSwxMDAuMDc0IDE1Ny4wMDAsOTcuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDE1Ny4wMDAsOTcuNTAwIEMgMTU2LjAyOSw5NS4wNzQgMTU1LjM2MSw5NC45MTYgMTUzLjAwMCw5My41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTUzLjAwMCw5My41MDAgQyAxNTAuMzYxLDkxLjkxNiAxNTAuMDQ1LDkyLjMzMCAxNDcuMDAwLDkxLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNDcuMDAwLDkxLjUwMCBDIDE0NC41NDUsOTAuODMwIDE0NC4yNzIsODkuOTk1IDE0Mi4wMDAsOTAuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDE0Mi4wMDAsOTAuNTAwIEMgMTM5Ljc3Miw5MC45OTUgMTM4LjY5Myw5MS4xODkgMTM4LjAwMCw5My41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTM4LjAwMCw5My41MDAgQyAxMzQuMTkzLDEwNi4xODkgMTM0LjI1NCwxMDcuMTIzIDEzMy4wMDAsMTIwLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzMuMDAwLDEyMC41MDAgQyAxMzIuNzU0LDEyMy4xMjMgMTMzLjQ0NCwxMjMuNDI2IDEzNS4wMDAsMTI1LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzUuMDAwLDEyNS41MDAgQyAxMzYuNDQ0LDEyNy40MjYgMTM2Ljg2NSwxMjcuMjE5IDEzOS4wMDAsMTI4LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxMzkuMDAwLDEyOC41MDAgQyAxNDEuODY1LDEzMC4yMTkgMTQxLjk0OSwxMzAuMTEzIDE0NS4wMDAsMTMxLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNDUuMDAwLDEzMS41MDAgQyAxNDcuNDQ5LDEzMi42MTMgMTQ3LjQwNywxMzIuOTgxIDE1MC4wMDAsMTMzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxNTAuMDAwLDEzMy41MDAgQyAxNTIuNDA3LDEzMy45ODEgMTUyLjc1MCwxMzQuMjUwIDE1NS4wMDAsMTMzLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDY4LjUwMCBDIDE4NC4wMDAsNzUuNTAwIDE4NC4wMDAsNzUuNTAwIDE4NC4wMDAsODIuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDE4NC4wMDAsODIuNTAwIEMgMTg0LjAwMCw4NS4wMDAgMTg0LjAwMCw4NS4wMDAgMTg0LjAwMCw4Ny41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMTg0LjAwMCw4Ny41MDAgQyAxODQuMDAwLDkxLjAwMCAxODQuMDAwLDkxLjAwMCAxODQuMDAwLDk0LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDk0LjUwMCBDIDE4NC4wMDAsOTcuNTAwIDE4NC4wMDAsOTcuNTAwIDE4NC4wMDAsMTAwLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDEwMC41MDAgQyAxODQuMDAwLDEwMy4wMDAgMTg0LjAwMCwxMDMuMDAwIDE4NC4wMDAsMTA1LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDEwNS41MDAgQyAxODQuMDAwLDEwOC4wMDAgMTg0LjAwMCwxMDguMDAwIDE4NC4wMDAsMTEwLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDExMC41MDAgQyAxODQuMDAwLDExMy4wMDAgMTg0LjAwMCwxMTMuMDAwIDE4NC4wMDAsMTE1LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDExNS41MDAgQyAxODQuMDAwLDExOC41MDAgMTg0LjAwMCwxMTguNTAwIDE4NC4wMDAsMTIxLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAxODQuMDAwLDEyMS41MDAgQyAxODQuMDAwLDEyNS4wMDAgMTg0LjAwMCwxMjUuMDAwIDE4NC4wMDAsMTI4LjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAyMDguMDAwLDcyLjUwMCBDIDIwOC4wMDAsNzYuMDAwIDIwOC4wMDAsNzYuMDAwIDIwOC4wMDAsNzkuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDIwOC4wMDAsNzkuNTAwIEMgMjA4LjAwMCw4Mi4wMDAgMjA4LjAwMCw4Mi4wMDAgMjA4LjAwMCw4NC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCw4NC41MDAgQyAyMDguMDAwLDg4LjUwMCAyMDguMDAwLDg4LjUwMCAyMDguMDAwLDkyLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMjUwIj48L3BhdGg+PHBhdGggZD0iTSAyMDguMDAwLDkyLjUwMCBDIDIwOC4wMDAsOTUuMDAwIDIwOC4wMDAsOTUuMDAwIDIwOC4wMDAsOTcuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4yNTAiPjwvcGF0aD48cGF0aCBkPSJNIDIwOC4wMDAsOTcuNTAwIEMgMjA4LjAwMCwxMDEuMDAwIDIwOC4wMDAsMTAxLjAwMCAyMDguMDAwLDEwNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCwxMDQuNTAwIEMgMjA4LjAwMCwxMDcuMDAwIDIwOC4wMDAsMTA3LjAwMCAyMDguMDAwLDEwOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCwxMDkuNTAwIEMgMjA4LjAwMCwxMTIuMDAwIDIwOC4wMDAsMTEyLjAwMCAyMDguMDAwLDExNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCwxMTQuNTAwIEMgMjA4LjAwMCwxMTcuMDAwIDIwOC4yNDgsMTE3LjAyNSAyMDguMDAwLDExOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjA4LjAwMCwxMTkuNTAwIEMgMjA3Ljc0OCwxMjIuMDI1IDIwNy41MDAsMTIyLjAwMCAyMDcuMDAwLDEyNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI3LjAwMCwxMDMuNTAwIEMgMjI2LjUwMCwxMDYuNTAwIDIyNi41NDQsMTA2LjUwOCAyMjYuMDAwLDEwOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI2LjAwMCwxMDkuNTAwIEMgMjI1LjU0NCwxMTIuMDA4IDIyNS41MDAsMTEyLjAwMCAyMjUuMDAwLDExNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI1LjAwMCwxMTQuNTAwIEMgMjI0LjUwMCwxMTcuMDAwIDIyNC4yNTIsMTE2Ljk3NSAyMjQuMDAwLDExOS41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI0LjAwMCwxMTkuNTAwIEMgMjIzLjc1MiwxMjEuOTc1IDIyMy4yNTAsMTIyLjI1MCAyMjQuMDAwLDEyNC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI0LjAwMCwxMjQuNTAwIEMgMjI0Ljc1MCwxMjYuNzUwIDIyNS4wMDAsMTI3LjUwMCAyMjcuMDAwLDEyOC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjI3LjAwMCwxMjguNTAwIEMgMjI5LjAwMCwxMjkuNTAwIDIyOS41MDAsMTI4LjUwMCAyMzIuMDAwLDEyOC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjMyLjAwMCwxMjguNTAwIEMgMjM0LjUwMCwxMjguNTAwIDIzNC41MDAsMTI4LjUwMCAyMzcuMDAwLDEyOC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjM3LjAwMCwxMjguNTAwIEMgMjM5LjUwMCwxMjguNTAwIDIzOS41OTMsMTI4Ljk4MSAyNDIuMDAwLDEyOC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjQyLjAwMCwxMjguNTAwIEMgMjQ0LjU5MywxMjcuOTgxIDI0NC44MDUsMTI3Ljk2MyAyNDcuMDAwLDEyNi41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjQ3LjAwMCwxMjYuNTAwIEMgMjQ5LjMwNSwxMjQuOTYzIDI0OS40NjMsMTI0LjgwNSAyNTEuMDAwLDEyMi41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjUxLjAwMCwxMjIuNTAwIEMgMjUyLjQ2MywxMjAuMzA1IDI1NC42NjQsMTE5LjI0MyAyNTMuMDAwLDExNy41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjxwYXRoIGQ9Ik0gMjUzLjAwMCwxMTcuNTAwIEMgMjQ0LjE2NCwxMDguMjQzIDI0MS40OTEsMTA2LjQ1OCAyMzAuMDAwLDEwMC41MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjI1MCI+PC9wYXRoPjwvc3ZnPg==",
-          "valueName": "svgVal"
-      }
-  ],
   "description": "Updated via API",
+  "dueDate": null,
   "formDate": "2023-03-10",
   "formNum": 1,
-  "formTemplate": {
-      "id": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
-      "name": "Example Template",
-      "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-      "status": "active",
-      "templateType": null
-  },
+  "formTemplateId": "a304cc08-fadb-58c8-3181-7bb06fdef93e",
   "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+  "lastFetchedAt": "2023-03-10T22:13:03.159982+00:00",
+  "lastReopenedBy": null,
+  "lastStatusChanges": {
+    "inProgress": {
+      "at": "2023-03-10T22:13:03.159982+00:00",
+      "by": "2B86MMXDQA8N"
+    }
+  },
+  "lastSubmittedAt": null,
+  "lastSubmittedBy": null,
   "lastSubmitterSignature": null,
   "locationId": null,
-  "notes": null,
-  "projectId": "cd13503e-1265-49c3-b2da-477c57cda60c",
-  "status": "draft",
-  "tabularValues": {
-      "equipmentEntries": [
-          {
-              "deleted": false,
-              "description": "Toyota 8FGCU25",
-              "id": "d237d262-e5a6-4251-bc06-37f516dbed5c",
-              "item": "Forklift",
-              "quantity": 1.0,
-              "timespan": 7200000
-          }
+  "name": "Example Template",
+  "nativeForm": {
+    "id": "76ee8c34-1897-4720-bb4f-9ae82c9af02e",
+    "layoutId": "b7e3f1a2-c4d5-6e7f-8a9b-0c1d2e3f4a5b",
+    "version": "13.0",
+    "layoutInfo": {
+      "description": null,
+      "hasSectionAssignees": false,
+      "createIssuesAutomatically": false
+    },
+    "customValues": [
+    {
+      "deleted": false,
+      "fieldId": "a184ac19-01b5-250e-43d3-56c63b61f952",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "toggleVal": "Yes",
+      "updatedAt": "2023-03-10T22:24:50.201013+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "4aa5a9fa-754c-233d-83bb-7a87654c45f0",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "textVal": "This is my response!",
+      "updatedAt": "2023-03-10T22:27:35.202321+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "c22f00f7-cb45-165e-0222-43b62b75ef82",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "numberVal": 42.0,
+      "updatedAt": "2023-03-10T22:29:04.053634+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "819a9cac-f1fe-f503-5e05-6a88a96f440d",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "choiceVal": "Answer 3",
+      "updatedAt": "2023-03-10T22:30:55.129012+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "arrayVal": ["Answer 2", "Answer 3"],
+      "deleted": false,
+      "fieldId": "44bd91a4-0173-6b30-7259-8f38fcd21eaa",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "updatedAt": "2023-03-10T22:32:01.455920+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "14a92003-39d3-4d1d-fa33-824af6f5dd06",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "dateVal": "1999-12-31",
+      "updatedAt": "2023-03-10T22:34:52.302199+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "deleted": false,
+      "fieldId": "fa398168-8a80-06bb-06e5-f77710dd507b",
+      "id": "f1a2b3c4-d5e6-7f8a-9b0c-1d2e3f4a5b6c",
+      "name": "Jone Doe",
+      "svgVal": "PHN2ZyBoZWlnaHQ9IjIwMCI+...",
+      "updatedAt": "2023-03-10T22:50:22.987654+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    }
+  ],
+    "tabularValues": [
+    {
+      "columns": [
+        {"columnName": "trade", "textVal": "Electrical"},
+        {"columnName": "timespan", "timespanVal": 7200000},
+        {"columnName": "headcount", "numberVal": 1.0},
+        {"columnName": "description", "textVal": "Room 302 lights"}
       ],
-      "materialsEntries": [
-          {
-              "deleted": false,
-              "description": "fill for pool area",
-              "id": "5b4fe828-fd45-4a9e-a660-6b70cb47c39f",
-              "item": "Sand",
-              "quantity": 2.0,
-              "unit": "tons"
-          }
+      "deleted": false,
+      "id": "e76fe3f4-f587-4309-92c4-6a6f14b9e1bd",
+      "rank": 0,
+      "schema": "6c8055d5-1301-46f6-9d18-8a2a208a277e",
+      "table": "worklogEntries",
+      "updatedAt": "2023-03-10T23:08:09.543333+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "columns": [
+        {"columnName": "item", "textVal": "Forklift"},
+        {"columnName": "timespan", "timespanVal": 7200000},
+        {"columnName": "quantity", "numberVal": 1.0},
+        {"columnName": "description", "textVal": "Toyota 8FGCU25"}
       ],
-      "worklogEntries": [
-          {
-              "deleted": false,
-              "description": "Room 302 lights",
-              "headcount": 1,
-              "id": "e76fe3f4-f587-4309-92c4-6a6f14b9e1bd",
-              "timespan": 7200000,
-              "trade": "Electrical"
-          }
-      ]
+      "deleted": false,
+      "id": "d237d262-e5a6-4251-bc06-37f516dbed5c",
+      "rank": 0,
+      "schema": "8af6c450-dd2a-32ae-0090-5493a9cc884e",
+      "table": "equipmentEntries",
+      "updatedAt": "2023-03-10T23:12:45.627778+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    },
+    {
+      "columns": [
+        {"columnName": "item", "textVal": "Sand"},
+        {"columnName": "quantity", "numberVal": 2.0},
+        {"columnName": "unit", "textVal": "tons"},
+        {"columnName": "description", "textVal": "fill for pool area"}
+      ],
+      "deleted": false,
+      "id": "5b4fe828-fd45-4a9e-a660-6b70cb47c39f",
+      "rank": 0,
+      "schema": "2adf5ad9-d9d3-ee42-6fd8-015c34ce474d",
+      "table": "materialsEntries",
+      "updatedAt": "2023-03-10T23:15:33.445091+00:00",
+      "updatedBy": "2B86MMXDQA8N"
+    }
+  ]
   },
-  "updatedAt": "2023-03-10T23:16:20.758371+00:00",
+  "notes": null,
+  "pdfFile": null,
+  "status": "inProgress",
+  "updatedAt": "2023-03-10T23:15:33.445091+00:00",
+  "updatedBy": "2B86MMXDQA8N",
   "userCreatedAt": "2023-03-10T22:13:03.163068+00:00",
-  "weather": null
+  "weatherId": null
+}
 
 ```
 
 Show More
-
-}
 
 ## [Step 5: Submit the Form](#step-5-submit-the-form)
 

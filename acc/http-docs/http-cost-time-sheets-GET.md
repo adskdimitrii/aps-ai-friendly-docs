@@ -44,16 +44,16 @@ Note that Cost API timesheets endpoints are designed only for use with a third p
 
 ## [Query String Parameters](#query-string-parameters)
 
-| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
-| --- | --- |
 | limit   int | The maximum number of records returned per page. Default: `100`. A page may contain fewer records than the limit if there are fewer matching items or if it is the last page of results. |
-| sort   string | Defines the sort order for the results. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name desc` sorts the results by name in descending order. |
-| filter[budgetCode]   string | Filter data that belong to associated budget code. For example, `filter[budgetCode]=code`. <br>To find budget codes, call [GET budgets](http-cost-budgets-GET.md) and inspect `results.code` in the response. |
-| filter[trackingItemInstanceId]   string: UUID | Filter data that belong to associated tracking item instance id. For example, `filter[trackingItemInstanceId]=id`. |
+| --- | --- |
+| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
+| sort   string | Sorts results by one or more fields. Each field can be sorted in `asc` (ascending, default) or `desc` (descending) order. Multiple comma-separated fields are supported. For example, `sort=name,createdAt desc`. |
+| filter[budgetCode]   string | Filters results to only include items associated with the specified budget code. For example, `filter[budgetCode]=code`. <br>To find available budget codes, call the GET budgets endpoint and inspect the `code` field in the response. |
+| filter[trackingItemInstanceId]   string: UUID | Filters results to only include items associated with the specified tracking item instance ID. For example, `filter[trackingItemInstanceId]=id`. |
 | filter[lastModifiedSince]   string | Returns only items that were modified since the specified date and time, in ISO 8601 format. For example, `filter[lastModifiedSince]=2020-03-01T13:00:00Z`. |
 | include   array: string | Include additional resources in the response. For example, `include=meta` will return the meta data. Possible values: `meta`. |
-| filter[startDate]   string | Filter data by its start date. This may be an ISO 8601 string or a range. Ranges can be **lowerValue..upperValue**, **lowerValue..** or **..upperValue**. The range tests are always inclusive of their endpoints. |
-| filter[endDate]   string | Filter data by its end date. This may be an ISO 8601 string or a range. Ranges can be **lowerValue..upperValue**, **lowerValue..** or **..upperValue**. The range tests are always inclusive of their endpoints. |
+| filter[startDate]   string | Filters results by start date using ISO 8601 format. Accepts a single date or a range using **lowerValue..upperValue**, **lowerValue..**, or **..upperValue** syntax. Range tests are always inclusive of their endpoints. For example, `filter[startDate]=2020-10-31T14:48:00.000Z..2020-11-01T14:48:00.000Z`. |
+| filter[endDate]   string | Filters results by end date using ISO 8601 format. Accepts a single date or a range using **lowerValue..upperValue**, **lowerValue..**, or **..upperValue** syntax. Range tests are always inclusive of their endpoints. For example, `filter[endDate]=2020-10-31T14:48:00.000Z..2020-11-01T14:48:00.000Z`. |
 
 ### Response
 

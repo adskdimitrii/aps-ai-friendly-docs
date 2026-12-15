@@ -82,10 +82,10 @@ Expand all
 | oxygenId   string | Not relevant |
 | autodeskId   string | The Autodesk ID of the user (`autodeskId`), role (`memberGroupId`), or company (`memberGroupId`). <br>To find details about users, call [GET users](http-admin-projectsprojectId-users-GET.md), to find details about companies, call [GET companies](http-projects--project_id-companies-GET.md). Note that we do not currently support finding details about roles for a project. |
 | submittalsRole   enum:string | The role of the user in Submittals. Possible values: `1` (manager). |
-| updatedBy   string | Autodesk ID of the last user who updated the record. |
-| updatedAt   datetime: ISO 8601 | When the record was last updated. |
-| createdBy   string | Autodesk ID of the user who has created the project. |
-| createdAt   datetime: ISO 8601 | When the record was created. |
+| updatedBy   string | The Autodesk ID of the last user who updated the mapping. |
+| updatedAt   datetime: ISO 8601 | The date and time when the mapping was last updated, formatted as YYYY-MM-DDTHH:mm:ss.SSSSSSZ (ISO 8601) in UTC. For example, `2024-02-11T14:14:30.225223Z`. |
+| createdBy   string | The Autodesk ID of the user who created the mapping. |
+| createdAt   datetime: ISO 8601 | The date and time when the mapping was created, formatted as YYYY-MM-DDTHH:mm:ss.SSSSSSZ (ISO 8601) in UTC. For example, `2024-02-11T14:14:30.225223Z`. |
 
 ## [Example](#example)
 

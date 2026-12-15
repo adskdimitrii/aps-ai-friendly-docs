@@ -1,4 +1,4 @@
-# projects/{projectId}/issue-attribute-mappings
+# v1/projects/{projectId}/issue-attribute-mappings
 
 Source: https://aps.autodesk.com/en/docs/acc/reference/http/issues-issue-attribute-mappings-GET/
 
@@ -8,7 +8,7 @@ Issue Attribute Mappings
 
 GET
 
-# projects/{projectId}/issue-attribute-mappings
+# v1/projects/{projectId}/issue-attribute-mappings
 
 Retrieves information about the issue custom attributes (custom fields) that are assigned to issue categories and issue types.
 
@@ -22,7 +22,7 @@ Note that this endpoint is not compatible with BIM 360 projects.
 
 | Method and URI | GET https://developer.api.autodesk.com/construction/issues/v1/projects/{projectId}/issue-attribute-mappings |
 | --- | --- |
-| Authentication Context | User context required |
+| Authentication Context | User-delegated only (accepts only three-legged access tokens) |
 | Required OAuth Scopes | `data:read` |
 | Data Format | JSON |
 
@@ -81,7 +81,7 @@ Expand all
 | id   string: UUID | The ID of the custom attribute mapping. |
 | attributeDefinitionId   string: UUID | The ID of the custom attribute definition. |
 | containerId   string: UUID | Not relevant |
-| mappedItemType   enum:string | The type of item the custom attribute is mapped to. Possible values: `issueType` - this corresponds to `Issue Category` in the UI. `issueSubtype` - this corresponds to `Issue Type` in the UI. Note that `issueSubtype`'s inherit `issueType`'s. |
+| mappedItemType   string | The type of item the custom attribute is mapped to. Possible values: `issueType` - this corresponds to `Issue Category` in the UI. `issueSubtype` - this corresponds to `Issue Type` in the UI. Note that `issueSubtype`'s inherit `issueType`'s. <br>Note that additional values may be added in the future. |
 | mappedItemId   string: UUID | The ID of the item (type, or subtype) the custom attribute is mapped to. |
 | order   int | The order that the custom attributes were mapped to the item (type, subtype). This is only relevant to non-inherited mappings. |
 | permittedActions   array: string | Not relevant |

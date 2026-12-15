@@ -4,15 +4,14 @@ Source: https://aps.autodesk.com/en/docs/acc/reference/http/document-management-
 
 ---
 
-Naming Standards (beta)
+Naming Standards
 
 GET
 
 # projects/{projectId}/naming-standards/{id}
 
 Retrieves the file naming standard for a project.
-
-You need to configure the file naming standard in the UI. For more information, see the [BIM 360 File Naming Standard](https://help.autodesk.com/view/BIM360D/ENU/?guid=Common_Data_Environment) help documentation.
+You need to configure the file naming standard in the UI. For more information, see the [File Naming Standards](https://help.autodesk.com/view/DOCS/ENU/?guid=File_Naming_Standard) help documentation.
 
 Note that the order of the objects that the endpoint returns in the response corresponds to the order of the fields that you set for the naming standard in the UI.
 
@@ -24,7 +23,7 @@ Note that we currently support one file naming standard per project.
 
 | Method and URI | GET https://developer.api.autodesk.com/bim360/docs/v1/projects/:projectId/naming-standards/:id |
 | --- | --- |
-| Authentication Context | user context optional |
+| Authentication Context | User context optional |
 | Required OAuth Scopes | `data:read` |
 | Data Format | JSON |
 
@@ -32,9 +31,8 @@ Note that we currently support one file naming standard per project.
 
 ## [Headers](#headers)
 
-| Authorization*   string | Must be `Bearer <token>`, where `<token>` is obtained via either a [two-legged](../../oauth/how-to-docs/get-2-legged-token.md) or [three-legged](../../oauth/how-to-docs/get-3-legged-token.md) OAuth flow. |
-| --- | --- |
-| x-ads-region   string | The region to which your request should be routed. If not set, the request is routed automatically but may incur a small latency increase. <br>Possible values: `US`, `EMEA`. |
+- Authorization*string Must be `Bearer <token>`, where `<token>` is a two-legged access token obtained via a [Client Credentials Grant flow](../../oauth/how-to-docs/get-2-legged-token.md), or a three-legged access token obtained via an [Authorization Code flow](../../oauth/how-to-docs/get-3-legged-token.md) or a [Secure Service Account (SSA) flow](../../ssa/tutorials-docs/getting-started-with-ssa-task3-generate-3-legged-access-token.md). The SSA flow is designed for headless server-to-server operations. While it functions like a two-legged flow (no user interaction), it is classified as three-legged because it preserves user context.
+- x-ads-regionstring The region to which your request should be routed. If not set, the request is routed automatically but may incur a small latency increase. Possible values: `US`, `EMEA`. For the full list of supported regions, see the [Regions](https://aps.autodesk.com/en/docs/acc/v1/overview/acc-regions/) page.
 
 * Required
 
@@ -42,7 +40,10 @@ Note that we currently support one file naming standard per project.
 
 ## [URI Parameters](#uri-parameters)
 
-- projectIdstring: UUID The ID of the project. This corresponds to project ID in the [Data Management API](https://aps.autodesk.com/en/docs/data/v2/). To convert a project ID in the Data Management API into a project ID in the BIM 360 API you need to remove the “**b.**" prefix. For example, a project ID of **b.**a4be0c34a-4ab7 translates to a project ID of a4be0c34a-4ab7.To learn how to find the project ID, see the [Retrieve BIM 360 Account and Project ID](../how-to-docs/getting-started-retrieve-account-and-project-id.md) tutorial.
+- projectIdstring The ID of the project. Use the [Data Management API](https://aps.autodesk.com/en/docs/data/v2/) to retrieve the project ID. For more information, see the [Retrieve Forma hub and Project ID](../how-to-docs/getting-started-retrieve-account-and-project-id.md) tutorial. You can provide the project ID with or without the `b.` prefix.
+
+- Example with prefix: `b.c0337487-5b66-422b-a284-c273b424af54`
+- Example without prefix: `c0337487-5b66-422b-a284-c273b424af54`
 - idstring: UUID The ID of the file naming standard. The file naming standard is applied to the project files folder or its subfolders. To find the ID:
 
 - For the project files folder, call [GET hubs/:hub_id/projects/:project_id/topFolders](../../data/http-docs/http-hubs-hub_id-projects-project_id-topFolders-GET.md).
@@ -57,8 +58,10 @@ The ID is under `data.attributes.extension.data.namingStandardIds`.
 | 200   OK | Successfully retrieved the file naming standard. |
 | --- | --- |
 | 400   Bad Request | The parameters of the requested operation are invalid. |
+| 401   Unauthorized | The bearer token is missing or invalid. |
 | 403   Forbidden | The user or service represented by the bearer token does not have permission to perform this operation. |
 | 404   Not Found | The file naming standard does not exist. |
+| 429   Too Many Requests | The rate limit for the endpoint has been exceeded. Retry the request after the period indicated in the Retry-After response header. |
 | 500   Internal Server Error | An unknown error occurred on the server. |
 
 ### Response

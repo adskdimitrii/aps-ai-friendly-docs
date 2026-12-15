@@ -319,7 +319,7 @@ There is no batch-create API for Assets custom attributes at this time, so each 
 
 Once the desired categories and custom attributes have been created, you can assign custom attributes to categories to specify which attributes are available to assets in the given category.
 
-To assign a custom attribute to a category, use the project ID (`f6a1e3b5-abaa-4b01-b33a-5d55f36ba047`), category ID (`124`), and custom attribute ID (`3063f212-6ce9-494e-b749-eb73b4445bf0`) to call [PUT assets/v1/projects/:projectId/categories/:categoryId/custom-attributes/:customAttributeId](https://aps.autodesk.com/en/docs/acc/v1/reference/http/assets-categories-category-id-custom-attributes-custom-attribute-id-PUT/).
+To assign a custom attribute to a category, use the project ID (`f6a1e3b5-abaa-4b01-b33a-5d55f36ba047`), category ID (`124`), and custom attribute ID (`3063f212-6ce9-494e-b749-eb73b4445bf0`) to call [PUT assets/v1/projects/:projectId/categories/:categoryId/custom-attributes/:customAttributeId](../http-docs/http-assets-categories-category-id-custom-attributes-custom-attribute-id-PUT.md).
 
 This endpoints will return the custom attributes assigned to the given category. By default this will only return the custom attributes explicitly assigned to the given category. If you wish to return the full set of custom attributes assigned to the given category, you can set the query parameter `includeInherited=true`. When `includeInherited=true` is set, an additional field will be included in the response for each returned custom attribute `inheritedFromCategoryId` which will indicate from which explicit category assignment the custom attribute is inherited from.
 

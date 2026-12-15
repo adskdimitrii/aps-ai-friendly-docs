@@ -49,13 +49,13 @@ Retrieves the requested set of expenses in the specified project.
 | filter[status]   array: string | Returns only contracts with the specified statuses. Separate multiple values with commas. For example, `filter[status]=draft,pending`. Possible values:`draft`, `pending`, `submitted`, `revise`, `sent`, `signed`, `executed`, `closed`, `inReview`. |
 | filter[mainContractId]   array: string: uuid | The Main Contract ID. Separate multiple IDs with commas. For example, `filter[mainContractId]=id1,id2`, or filter these items that are not linked to any main contract `filter[mainContractId]=blank`. |
 | filter[budgetPaymentId]   array: string: uuid | Returns only the payments associated with the budget payments (used to query the related cost payments or expenses) that are identified on this list of IDs. Separate multiple IDs with commas; for example, `filter[budgetPaymentId]=id1,id2`. |
-| filter[createdAt]   string | Filter data by its create date. This may be an ISO 8601 date string or a range. Ranges can be **lowerValue..upperValue**, **lowerValue..** or **..upperValue**. The range tests are always inclusive of their endpoints. |
+| filter[createdAt]   string | Filters results by creation date using ISO 8601 format. Accepts a single date or a range using **lowerValue..upperValue**, **lowerValue..**, or **..upperValue** syntax. Range tests are always inclusive of their endpoints. For example, `filter[createdAt]=2020-10-31T14:48:00.000Z..2020-11-01T14:48:00.000Z`. |
 | filter[lastModifiedSince]   string | Returns only items that were modified since the specified date and time, in ISO 8601 format. For example, `filter[lastModifiedSince]=2020-03-01T13:00:00Z`. |
-| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
 | limit   int | The maximum number of records returned per page. Default: `100`. A page may contain fewer records than the limit if there are fewer matching items or if it is the last page of results. |
-| sort   string | Defines the sort order for the results. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name desc` sorts the results by name in descending order. |
-| filter[externalSystem]   string | The name of the external ERP system. Use this name to identify or search within the integrated system. For example, `filter[externalSystem]=Sage300`. <br>Max length: 255 |
-| filter[externalId]   array: string | The ID of the item in the external ERP system. Use this ID to track or look up data in an integrated ERP system. For example, `filter[externalId]=id1,id2`. |
+| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
+| sort   string | Sorts expense results by an expense-level field in ascending or descending order. Supported fields: `id`, `mainContractId`, `budgetPaymentId`, `supplierId`, `supplierCompanyUid`, `supplierName`, `number`, `name`, `description`, `amount`, `status`, `term`, `referenceNumber`, `type`, `scope`, `purchasedBy`, `paymentDue`, `receivedAt`, `issuedAt`, `approvedAt`, `paidAt`, `forecastDistributionAt`, `integrationState`, `integrationStateChangedAt`, `integrationStateChangedBy`, `createdAt`, `updatedAt`, `externalSystem`, `externalId`, `lastSyncTime`, `externalMessage`. Multiple comma separated attributes are supported. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name,createdAt desc`. |
+| filter[externalSystem]   string | Filters results to only include items from the specified external ERP system. Use this to identify or search for items synchronized from a particular integrated system. For example, `filter[externalSystem]=Sage300`. <br>Max length: 255 |
+| filter[externalId]   array: string | Filters results to only include items identified by the specified external ERP system IDs. Use this ID to track or correlate data with an integrated ERP system. Separate multiple IDs with commas. For example, `filter[externalId]=id1,id2`. |
 
 ### Response
 
@@ -111,6 +111,9 @@ Expand all
 | paidAt   string,null | The date and time when the expense was paid. |
 | forecastDistributionAt   string,null | The date and time determine which distribution period this expense belongs to, after the status of `status` is set to `approved` or `paid`. |
 | aggregateBy   string,null | Not relevant |
+| customColumns   object | Not relevant |
+| budget   object | Not relevant |
+| contract   object | Not relevant |
 | externalId   string | The identifier assigned to an item in its original external ERP system. Use this ID to track and look up data within the integrated system. Note that this value comes from the item’s ID in the external system. <br>Max length: 255 |
 | externalSystem   string | The name of the external ERP system integrated with Cost Management. Use this name to identify and search for data within the integrated system. <br>Max length: 255 |
 | externalMessage   string | A message generated by the external ERP system that explains the sync status of the integration. For example, common values include `success` or `fail` to indicate the result of the integration operation. <br>Max length: 255 |
@@ -171,6 +174,10 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
       "paidAt": "2019-02-05T01:00:12.989Z",
       "forecastDistributionAt": "2019-02-05T01:00:12.989Z",
       "aggregateBy": "workCompleted",
+      "customColumns": {
+        "budget": {},
+        "contract": {}
+      },
       "externalId": "10010-99-AB",
       "externalSystem": "Sage300",
       "externalMessage": "Success.",

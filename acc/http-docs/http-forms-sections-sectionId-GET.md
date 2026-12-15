@@ -1,6 +1,6 @@
 # v2/projects/{projectId}/layouts/{layoutId}/sections/{sectionId}
 
-Source: https://aps.autodesk.com/en/docs/acc/reference/http/forms-sections-sectionId-(Beta)-GET/
+Source: https://aps.autodesk.com/en/docs/acc/reference/http/forms-sections-sectionId-GET/
 
 ---
 
@@ -46,12 +46,12 @@ Sections contain form fields, tables, and other UI elements that make up the str
 
 | 200   OK | Layout section information. |
 | --- | --- |
-| 400   Bad Request | The request could not be understood by the server due to malformed syntax or missing request header |
-| 401   Unauthorized | The request was not accepted because it lacked valid authentication credentials |
-| 403   Forbidden | The request was not accepted because the client is authenticated, but is not authorized to access the target resource |
-| 404   Not Found | The resource cannot be found |
-| 429   Too Many Requests | The request could not be completed due to the rate limit of the target resource |
-| 500   Internal Server Error | The request could not be completed due to an internal server error |
+| 400   Bad Request | The request is invalid due to malformed syntax or a missing request header. |
+| 401   Unauthorized | The request lacks valid authentication credentials. |
+| 403   Forbidden | The client is authenticated but does not have permission to access the resource. |
+| 404   Not Found | The resource cannot be found. |
+| 429   Too Many Requests | The request exceeds the rate limit for this resource. |
+| 500   Internal Server Error | The request failed due to an internal server error. |
 
 ### Response
 
@@ -79,7 +79,7 @@ Expand all
 | type   enum:string | What type of UI component should be generated for this element. Possible values: `field`, `table` |
 | size   enum:string | On a table column/Free Text field, size:large indicates multi-line text. Possible values: `normal`, `large` |
 | label   string | The field label/question text. |
-| schema   string | Identifier for the field. For tables, these are aliases. |
+| schema   string | Identifier for the field. For table section items, this is the table schema UUID used as the `fieldId` path parameter for [GET table values](http-forms-get-table-values-GET.md). |
 | valueName   enum:string | Determines the question type and value name for answering. Possible values: `arrayVal`, `choiceVal`, `dateVal`, `numberVal`, `textVal`, `toggleVal`, `svgVal` |
 | description   string | Text displayed with the question for additional context. |
 | isRequired   boolean | Determines if the question must be filled before submission. |

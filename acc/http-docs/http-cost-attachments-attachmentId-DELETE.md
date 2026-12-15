@@ -37,7 +37,7 @@ Deletes a `Attachment`
 
 | containerId   string: UUID | The ID of the project (the container ID is the same as the project ID). To obtain the project ID, see [GET projects](http-admin-accounts-accountidprojects-GET.md). |
 | --- | --- |
-| attachmentId   string | The attachment ID. |
+| attachmentId   string: UUID | The attachment ID. |
 
 ### Response
 

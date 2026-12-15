@@ -95,6 +95,8 @@ curl -X GET \
       "borderColor": "#11ff11",
       "shapeType": "SQUARE",
       "countMarkerSize": 1.5,
+      "countMarkerWidth": null,
+      "countMarkerHeight": null,
       "tool": "DISTANCE",
       "propertyDefinitions": [
         {
@@ -117,19 +119,31 @@ curl -X GET \
         }
       ],
       "primaryQuantityDefinition": {
-        "classificationCodeOne": "037000",
-        "classificationCodeTwo": "044000",
+        "classificationCodeOne": null,
+        "classificationCodeTwo": null,
         "outputName": "Exterior Wall",
         "expression": "Distance*Width*Height*1.1",
-        "unitOfMeasure": "CY"
+        "unitOfMeasure": "CY",
+        "classifications": [
+          {
+            "structureId": "7e8f9a0b-1c2d-3e4f-5a6b-7c8d9e0f1a2b",
+            "nodeId": "2f7e534d-d084-594b-8aa6-147cb8fbc060"
+          }
+        ]
       },
       "secondaryQuantityDefinitions": [
         {
-          "classificationCodeOne": "CustomAreaCode1",
-          "classificationCodeTwo": "CustomAreaCode2",
+          "classificationCodeOne": null,
+          "classificationCodeTwo": null,
           "outputName": "Custom Flooring",
           "expression": "Distance*Width",
-          "unitOfMeasure": "SF"
+          "unitOfMeasure": "SF",
+          "classifications": [
+            {
+              "structureId": "7e8f9a0b-1c2d-3e4f-5a6b-7c8d9e0f1a2b",
+              "nodeId": "ec7b2dea-9383-49d4-b22d-52e04659e28b"
+            }
+          ]
         }
       ],
       "createdAt": "2019-08-24T14:15:22Z",
@@ -172,6 +186,7 @@ curl -X GET \
       "type": "COUNT",
       "objectName": "36\" x 48\"",
       "geometry": "<path fill=\"none\" stroke=\"red\" d=\"M 10,10 h 10 m 0,10 h 10 m 0,10 h 10\">",
+      "rotationAngle": 45,
       "objectId": 1,
       "propertyValues": [
         {
@@ -183,16 +198,12 @@ curl -X GET \
       ],
       "primaryQuantity": {
         "outputName": "Bedroom Wall",
-        "classificationCodeOne": "085113",
-        "classificationCodeTwo": "011223",
         "quantity": 15,
         "unitOfMeasure": "EA"
       },
       "secondaryQuantities": [
         {
           "outputName": "Wall Paint",
-          "classificationCodeOne": "098732",
-          "classificationCodeTwo": "011665",
           "quantity": 45,
           "unitOfMeasure": "LF"
         }
@@ -217,7 +228,116 @@ Show More
 
 Below are some examples of how to obtain additional information, relating to a takeoff project, that would allow you to construct an inventory tool, similar to what appears in the UI. For more details, see the [Takeoff Inventory](https://help.autodesk.com/view/TAKEOFF/ENU/?guid=Inventory) help documentation.
 
-## [Get the Classification Systems](#get-the-classification-systems)
+## [Get the Assigned Structures](#get-the-assigned-structures)
+
+Use the project ID (`7388a640-3bff-4328-9dc2-aafe62359958`) to retrieve the classification structures (trees) assigned to the project, by calling [GET assigned-structures](../http-docs/http-takeoff-projects-project_id-assigned-structures-GET.md).
+
+### Request
+
+```
+curl -X GET \
+  "https://developer.api.autodesk.com/construction/takeoff/v1/projects/7388a640-3bff-4328-9dc2-aafe62359958/assigned-structures?limit=2" \
+  -H "Authorization: Bearer nFRJxzCD8OOUr7hzBwbr06D76zAT" \
+  -H "Content-Type: application/json"
+
+```
+
+### Response
+
+```
+{
+  "pagination": {
+    "limit": 2,
+    "nextUrl": "https://developer.api.autodesk.com/construction/takeoff/v1/resources?limit=2&offset=0",
+    "offset": 0
+  },
+  "results": [
+    {
+      "structureId": "1a07c80a-3892-40b1-8a2f-3d0b05786d70",
+      "createdAt": "2019-11-20T10:42:54.304Z",
+      "createdBy": "Z56MMDCCC6YA"
+    }
+  ]
+}
+
+```
+
+Show More
+
+The response payload includes the assigned structure (tree) IDs. This can be used with the [GET trees/{treeId}](../http-docs/http-classifications-trees-treeId-GET.md) API to find structure or tree information.
+
+### Request
+
+```
+curl -X GET \
+  "https://developer.api.autodesk.com/construction/classifications/v1/projects/7388a640-3bff-4328-9dc2-aafe62359958/trees/1a07c80a-3892-40b1-8a2f-3d0b05786d70" \
+  -H "Authorization: Bearer nFRJxzCD8OOUr7hzBwbr06D76zAT" \
+
+```
+
+### Response
+
+```
+{
+  "id": "1a07c80a-3892-40b1-8a2f-3d0b05786d70",
+  "name": "Locations",
+  "description": "Structure of places on the building site",
+  "isBasedOnAccountTree": false,
+  "treeConnectionType": "standalone",
+  "originalTreeId": "0195f158-6f95-7fb0-b008-4cde506166dd",
+  "createdAt": "2018-07-22T15:05:58.033Z",
+  "updatedAt": "2018-07-22T15:05:58.033Z",
+  "createdBy": "A3RGM375QTZ7",
+  "updatedBy": "A3RGM375QTZ7"
+}
+
+```
+
+Show More
+
+## [Get the Classifications Nodes for the Structures or Trees](#get-the-classifications-nodes-for-the-structures-or-trees)
+
+Use the project ID (`7388a640-3bff-4328-9dc2-aafe62359958`) and Assigned Structure structure ID (`1a07c80a-3892-40b1-8a2f-3d0b05786d70`) from the previous step to retrieve the tree nodes, by calling [GET trees/{treeId}/versions/tip/nodes](../http-docs/http-classifications-trees-treeId-versions-tip-nodes-GET.md).
+
+### Request
+
+```
+curl -X GET \
+  "https://developer.api.autodesk.com/construction/classifications/v1/projects/7388a640-3bff-4328-9dc2-aafe62359958/trees/1a07c80a-3892-40b1-8a2f-3d0b05786d70/versions/tip/nodes?limit=10" \
+  -H "Authorization: Bearer nFRJxzCD8OOUr7hzBwbr06D76zAT" \
+
+```
+
+### Response
+
+```
+{
+  "pagination": {
+    "limit": 10,
+    "nextUrl": "https://developer.api.autodesk.com/construction/classifications/v1/projects/{projectId}/trees/{treeId}/versions/tip/nodes?limit=10&offset=10",
+    "offset": 0
+  },
+  "results": [
+    {
+        "id": "0195f158-6f95-7fb0-b008-4cde506166de",
+        "externalId": "0195f158-6f95-7fb0-b008-4cde506166de",
+        "name": "Floor 1",
+        "nodeCode": "FLOOR-1",
+        "parentNodeId": "0195f158-6f95-7fb0-b008-4cde506166df",
+        "parentNodeExternalId": "0195f158-6f95-7fb0-b008-4cde506166df",
+        "order": 1,
+        "isDeleted": false
+    }
+  ]
+}
+
+```
+
+Show More
+
+## [Deprecated - Get the Classification Systems](#deprecated-get-the-classification-systems)
+
+This workflow has been deprecated, use the new Assigned Structures and Classifications API to get this data.
 
 Use the project ID (`7388a640-3bff-4328-9dc2-aafe62359958`) to retrieve the classification systems, by calling [GET classification-systems](../http-docs/http-takeoff-projects-project_id-classification-systems-GET.md).
 
@@ -256,7 +376,9 @@ Show More
 
 The response payload includes the classification system IDs (`results[i].id`).
 
-## [Get the Classifications for a Classification System](#get-the-classifications-for-a-classification-system)
+## [Deprecated - Get the Classifications for a Classification System](#deprecated-get-the-classifications-for-a-classification-system)
+
+This workflow has been deprecated, use the new Assigned Structures and Classifications API to get this data.
 
 Use the project ID (`7388a640-3bff-4328-9dc2-aafe62359958`) and classification system ID (`1a07c80a-3892-40b1-8a2f-3d0b05786d70`) from the previous step to retrieve the classifications, by calling [GET classifications](../http-docs/http-takeoff-projects-project_id-classification-systems-system_id-classifications-GET.md).
 

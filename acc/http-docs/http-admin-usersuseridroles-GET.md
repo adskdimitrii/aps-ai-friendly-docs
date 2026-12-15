@@ -19,7 +19,7 @@ Only users with hub admin permissions can call this endpoint. To verify a userâ€
 
 | Method and URI | GET https://developer.api.autodesk.com/construction/admin/v1/accounts/:accountId/users/:userId/roles |
 | --- | --- |
-| Authentication Context | User context optional |
+| Authentication Context | Application or user-delegated (accepts both two-legged and three-legged access tokens) |
 | Required OAuth Scopes | `account:read` |
 | Data Format | JSON |
 

@@ -67,8 +67,10 @@ Expand all
 | description   string | A description of the takeoff type. <br>Max length: 256 |
 | color   string | The color of the takeoff type as it appears on the sheet or model. <br>A color is represented by a value consisting of 6 or 8 hexadecimal digits, prefixed with a hash (#) symbol. In the 6-digit notation, the first pair of digits represent the red channel, the middle pair of digits represent the green channel and the last pair of digits represent the blue channel. The color is completely opaque.<br>The 8-digit notation follows the structure of the 6-digit notation, where the additional last 2-digits represent the alpha channel (`00` is transparent and `ff` is fully opaque). |
 | borderColor   string | The color of the takeoff type as it appears on the sheet or model. <br>A color is represented by a value consisting of 6 or 8 hexadecimal digits, prefixed with a hash (#) symbol. In the 6-digit notation, the first pair of digits represent the red channel, the middle pair of digits represent the green channel and the last pair of digits represent the blue channel. The color is completely opaque.<br>The 8-digit notation follows the structure of the 6-digit notation, where the additional last 2-digits represent the alpha channel (`00` is transparent and `ff` is fully opaque). |
-| shapeType   enum:string | The shape of the count marker. <br>A count marker is one of the takeoff tool type options that is selected in the UI when creating a takeoff type.<br>Possible values: `CIRCLE`, `TRIANGLE`, `SQUARE`, `DIAMOND`, `CHECKMARK`. |
-| countMarkerSize   number | The size of the count marker. <br>You must set this value in the UI. |
+| shapeType   enum:string | The shape of the count marker. <br>A count marker is one of the takeoff tool type options that is selected in the UI when creating a takeoff type.<br>Possible values: `CIRCLE`, `TRIANGLE`, `SQUARE`, `DIAMOND`, `CHECKMARK`, `RECTANGLE`. |
+| countMarkerSize   number | The size of the count marker. <br>Returns `null` when `shapeType` is `RECTANGLE`. For rectangles, use the height (`countMarkerHeight`) and width (`countMarkerWidth`) fields. |
+| countMarkerWidth   number | The width of the count marker. <br>Applies only to rectangles (`RECTANGLE`) and returns `null` for other shape types. Use with `countMarkerHeight` to determine the full rectangle dimensions. |
+| countMarkerHeight   number | The height of the count marker. <br>Applies only to rectangles (`RECTANGLE`) and returns `null` for other shape types. Use with `countMarkerWidth` to determine the full rectangle dimensions. |
 | tool   enum:string | The type of tool used to create takeoff items of this takeoff type. <br>Possible values: `COUNT`, `DISTANCE`, `AREA`, `SELECT`.<br>Corresponding UI names: `COUNT`, `LINEAR`, `AREA`, `BIM`. |
 | propertyDefinitions   array: object | A list of additional, user provided parameters associated with a 2D takeoff type. |
 | name   string | The name of the property. <br>Max length: 256 |
@@ -80,16 +82,22 @@ Expand all
 | mappingExpression   string | The mapping formula. |
 | primaryQuantityDefinition   object | The classification quantity details. |
 | outputName   string | A custom output name from the user. |
-| classificationCodeOne   string | The classification code selected from the first classification system. |
-| classificationCodeTwo   string | The classification code selected from the second classification system. |
+| classificationCodeOne   string | Deprecated. The classification code selected from the first classification system. |
+| classificationCodeTwo   string | Deprecated. The classification code selected from the second classification system. |
 | expression   string | The formula to calculate the quantity. |
 | unitOfMeasure   enum:string | The unit of measurement. <br>Possible values: `EA`, `IN`, `LF`, `YD`, `SI`, `SF`, `SY`, `CI`, `CF`, `CY`, `LBS`, `TON`, `MM`, `M`, `M2`, `M3`, `KG`, `T`. |
+| classifications   array: object | New. Classification assignments from the Classification Service that define what structures and nodes this quantity definition applies to. |
+| structureId   string: UUID | The ID of the classification structure (tree). Classification trees are defined in the [Classifications API](https://aps.autodesk.com/en/docs/acc/v1/reference/http/classifications/). Use the value of the `id` field returned by [GET trees/{treeId}](http-classifications-trees-treeId-GET.md). |
+| nodeId   string: UUID | The node ID. |
 | secondaryQuantityDefinitions   array: object | A list of secondary classification quantity details. |
 | outputName   string | A custom output name from the user. |
-| classificationCodeOne   string | The classification code selected from the first classification system. |
-| classificationCodeTwo   string | The classification code selected from the second classification system. |
+| classificationCodeOne   string | Deprecated. The classification code selected from the first classification system. |
+| classificationCodeTwo   string | Deprecated. The classification code selected from the second classification system. |
 | expression   string | The formula to calculate the quantity. |
 | unitOfMeasure   enum:string | The unit of measurement. <br>Possible values: `EA`, `IN`, `LF`, `YD`, `SI`, `SF`, `SY`, `CI`, `CF`, `CY`, `LBS`, `TON`, `MM`, `M`, `M2`, `M3`, `KG`, `T`. |
+| classifications   array: object | New. Classification assignments from the Classification Service that define what structures and nodes this quantity definition applies to. |
+| structureId   string: UUID | The ID of the classification structure (tree). Classification trees are defined in the [Classifications API](https://aps.autodesk.com/en/docs/acc/v1/reference/http/classifications/). Use the value of the `id` field returned by [GET trees/{treeId}](http-classifications-trees-treeId-GET.md). |
+| nodeId   string: UUID | The node ID. |
 | createdAt   datetime: ISO 8601 | The date and time when the resource was created, in the following format: `YYYY-MM-DDThh:mm:ssZ`. |
 | updatedAt   datetime: ISO 8601 | The date and time when the resource was last updated, in the following format: `YYYY-MM-DDThh:mm:ssZ`. |
 | updatedByName   string | The name of the user who last updated the resource. |

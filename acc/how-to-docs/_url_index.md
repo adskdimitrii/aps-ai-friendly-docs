@@ -4,10 +4,13 @@ Root page: https://aps.autodesk.com/en/docs/acc/v1/tutorials/getting-started/
 Config source: https://developer.doc.config.autodesk.com/bPlouYTd/acc_v1.json
 
 - https://aps.autodesk.com/en/docs/acc/tutorials/admin/admin-create-configure-projects/
+- https://aps.autodesk.com/en/docs/acc/tutorials/admin/admin-delete-projects/
 - https://aps.autodesk.com/en/docs/acc/tutorials/assets/create-assets-project-settings/
 - https://aps.autodesk.com/en/docs/acc/tutorials/assets/manage-assets/
 - https://aps.autodesk.com/en/docs/acc/tutorials/assets/retrieve-assets-data/
 - https://aps.autodesk.com/en/docs/acc/tutorials/autospecs/retrieve-smart-register/
+- https://aps.autodesk.com/en/docs/acc/tutorials/classifications/delete-node/
+- https://aps.autodesk.com/en/docs/acc/tutorials/classifications/restore-node/
 - https://aps.autodesk.com/en/docs/acc/tutorials/cost/attach-cost-file-s3/
 - https://aps.autodesk.com/en/docs/acc/tutorials/cost/cost-setup-budget-code-template/
 - https://aps.autodesk.com/en/docs/acc/tutorials/cost/cost-track-aggregated-budget-performance/
@@ -36,6 +39,7 @@ Config source: https://developer.doc.config.autodesk.com/bPlouYTd/acc_v1.json
 - https://aps.autodesk.com/en/docs/acc/tutorials/getting-started/manage-access-to-acc/
 - https://aps.autodesk.com/en/docs/acc/tutorials/getting-started/retrieve-account-and-project-id/
 - https://aps.autodesk.com/en/docs/acc/tutorials/issues/add-references-to-issues/
+- https://aps.autodesk.com/en/docs/acc/tutorials/issues/create-issue-pushpin/
 - https://aps.autodesk.com/en/docs/acc/tutorials/issues/create-issues/
 - https://aps.autodesk.com/en/docs/acc/tutorials/issues/download-issue-attachments/
 - https://aps.autodesk.com/en/docs/acc/tutorials/issues/download-issue-references/
@@ -51,6 +55,7 @@ Config source: https://developer.doc.config.autodesk.com/bPlouYTd/acc_v1.json
 - https://aps.autodesk.com/en/docs/acc/tutorials/model-properties/query-ref/
 - https://aps.autodesk.com/en/docs/acc/tutorials/relationships/relationships-create/
 - https://aps.autodesk.com/en/docs/acc/tutorials/relationships/relationships-tutorial/
+- https://aps.autodesk.com/en/docs/acc/tutorials/reviews/reviews-create-draft-workflow/
 - https://aps.autodesk.com/en/docs/acc/tutorials/reviews/reviews-create-review/
 - https://aps.autodesk.com/en/docs/acc/tutorials/reviews/reviews-create-workflow/
 - https://aps.autodesk.com/en/docs/acc/tutorials/reviews/reviews-query-review-resources/
@@ -66,4 +71,5 @@ Config source: https://developer.doc.config.autodesk.com/bPlouYTd/acc_v1.json
 - https://aps.autodesk.com/en/docs/acc/tutorials/submittals/create-submittal-item/
 - https://aps.autodesk.com/en/docs/acc/tutorials/submittals/download-submittal-attachements/
 - https://aps.autodesk.com/en/docs/acc/tutorials/submittals/submittal-transitions.rst/
+- https://aps.autodesk.com/en/docs/acc/tutorials/submittals/submittals-settings-up-new-project/
 - https://aps.autodesk.com/en/docs/acc/tutorials/takeoff/takeoff-extract-inventory/

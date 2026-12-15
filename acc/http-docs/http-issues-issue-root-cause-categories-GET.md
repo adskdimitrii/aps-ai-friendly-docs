@@ -1,4 +1,4 @@
-# projects/{projectId}/issue-root-cause-categories
+# v1/projects/{projectId}/issue-root-cause-categories
 
 Source: https://aps.autodesk.com/en/docs/acc/reference/http/issues-issue-root-cause-categories-GET/
 
@@ -8,7 +8,7 @@ Issue Root Cause Categories
 
 GET
 
-# projects/{projectId}/issue-root-cause-categories
+# v1/projects/{projectId}/issue-root-cause-categories
 
 Retrieves a list of supported root cause categories and root causes that you can allocate to an issue. For example, communication and coordination.
 
@@ -20,7 +20,7 @@ Note that this endpoint is not compatible with BIM 360 projects.
 
 | Method and URI | GET https://developer.api.autodesk.com/construction/issues/v1/projects/{projectId}/issue-root-cause-categories |
 | --- | --- |
-| Authentication Context | User context required |
+| Authentication Context | User-delegated only (accepts only three-legged access tokens) |
 | Required OAuth Scopes | `data:read` |
 | Data Format | JSON |
 

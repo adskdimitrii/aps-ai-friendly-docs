@@ -17,7 +17,7 @@ of an existing category within the tree. This endpoint does not explicitly assoc
 custom attributes with the new category.
 
 To assign a status set to a category, use [PUT categories/:categoryId/status-step-set/:statusStepSetId](http-assets-categories-category-id-status-step-set-status-step-set-id-PUT.md).
-To assign an Asset custom attribute to a category, use [PUT categories/:categoryId/custom-attributes/:customAttributeId](https://aps.autodesk.com/en/docs/acc/v1/reference/http/assets-categories-category-id-custom-attributes-custom-attribute-id-PUT/).
+To assign an Asset custom attribute to a category, use [PUT categories/:categoryId/custom-attributes/:customAttributeId](http-assets-categories-category-id-custom-attributes-custom-attribute-id-PUT.md).
 
 Note that the new category will inherit a status set and any existing custom attributes from its parent
 

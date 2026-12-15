@@ -76,6 +76,11 @@ Expand all
 | mainContractId   string: UUID | The ID of the main contract associated with this payment. |
 | budgetPaymentId   string,null | The ID of the budget payment associated with this cost payment. This field is valid only for cost payments. |
 | budgetTransferIds   array: string | Not relevant |
+| changeOrderIds   array: string | Not relevant |
+| totalApprovedChangeOrderAdditions   number,string,null | Not relevant |
+| totalApprovedChangeOrderAdditionsForeignCurrency   number,string,null | Not relevant |
+| totalApprovedChangeOrderDeductions   number,string,null | Not relevant |
+| totalApprovedChangeOrderDeductionsForeignCurrency   number,string,null | Not relevant |
 | startDate   string | The start date of this payment. |
 | endDate   string | The end date of this payment. |
 | dueDate   string | The due date of this payment. |
@@ -143,6 +148,7 @@ Expand all
 | recoupmentPercentOfCompletedWork   number,null | The recoupment percentage of the work completed in this period. |
 | aggregateBy   string,null | Not relevant |
 | canReleaseRetention   boolean | Not relevant |
+| isRetentionPercentPreserved   boolean | Not relevant |
 | hasItemRejected   boolean | Indicate if this payment has item rejected. This parameter is deprecated. |
 | hasItemReviewed   boolean | Indicate if this payment has item reviewed. This parameter is deprecated. |
 | recipients   array: object | Persons that the generated documents will be sent to. |
@@ -164,6 +170,10 @@ Expand all
 | forecastDistributionAt   string,null | The date and time determine which distribution period this payment belongs to, after the status of `status` is set to `approved` or `paid`. |
 | submittedAt   string,null | The date and time when the payment is submitted. |
 | paymentStage   enum:string | Not relevant |
+| paymentStageSource   string,null | The source of the payment stage change. Possible values: <br>`user`: The payment stage was manually set by a user. The system will not auto-set the payment stage to Final.<br>`system`: The payment stage is automatically managed by the platform. |
+| migrationStatus   enum:string | Not relevant |
+| migrationUpdatedAt   string,null | Not relevant |
+| bridgeInfo   object,null | Not relevant |
 | internalId   string,null | Not relevant |
 | internalSystem   string,null | Not relevant |
 | integrationState   string,null | The state of the item during the integration with the external ERP system (such as SignNow). An item can be a `budget`, `contract`, `main contract`, `main contract item`, `cost item`, `expense`, `expense item`, `change order`, or `schedule of value`. For more details, see [Integrate with External System](../how-to-docs/cost-integrate-with-external-system.md) tutorial. Possible values: <br>`locked`: the item is currently locked within the ERP system, preventing modifications until unlocked. To unlock and modify the item, use the relevant PATCH endpoint to set `integrationState` to `null`. For example, for a budget, call [PATCH budgets](http-cost-budgets-budgetId-PATCH.md). For a contract, call [PATCH contracts](http-cost-contracts-contractId-PATCH.md). For more details, see the [Help documentation](https://help.autodesk.com/view/BUILD/ENU/?guid=Integrated_and_Locked).<br>`integrated`: the item has been successfully added to the ERP system.<br>`failed`: the item encountered an error during the integration process and was not successfully added to the ERP system. For example, if a user tries to integrate `contracts` from an ERP system and the updates fail, the `integrationState` can be set to `failed`. Retry the sync process or analyze the issue if it continues to fail.<br>`null`: The item has not been integrated with the ERP system. This is default value.<br>For more information regarding integrations within the Cost Management system, see [Integrations in Cost Management](https://help.autodesk.com/view/BUILD/ENU/?guid=Cost_Integrations). |
@@ -203,6 +213,13 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
     "budgetTransferIds": [
       "a2e16076-d5bb-44b3-b451-fb1fb390e4fc"
     ],
+    "changeOrderIds": [
+      "a2e16076-d5bb-44b3-b451-fb1fb390e4fc"
+    ],
+    "totalApprovedChangeOrderAdditions": "1000.0000",
+    "totalApprovedChangeOrderAdditionsForeignCurrency": "1000.0000",
+    "totalApprovedChangeOrderDeductions": "1000.0000",
+    "totalApprovedChangeOrderDeductionsForeignCurrency": "1000.0000",
     "startDate": "2019-02-01",
     "endDate": "2019-02-28",
     "dueDate": "2019-02-28",
@@ -270,6 +287,7 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
     "recoupmentPercentOfCompletedWork": 0.1,
     "aggregateBy": "workCompleted",
     "canReleaseRetention": false,
+    "isRetentionPercentPreserved": false,
     "hasItemRejected": true,
     "hasItemReviewed": true,
     "recipients": [
@@ -299,6 +317,10 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
     "forecastDistributionAt": "2019-02-05T01:00:12.989Z",
     "submittedAt": "2019-02-05T01:00:12.989Z",
     "paymentStage": "Progress",
+    "paymentStageSource": "user",
+    "migrationStatus": "not_migrated",
+    "migrationUpdatedAt": "2019-02-05T01:00:12.989Z",
+    "bridgeInfo": "",
     "internalId": "123",
     "internalSystem": "GCPay",
     "integrationState": "locked",

@@ -1,6 +1,6 @@
 # v2/projects/{projectId}/forms/{formId}/values
 
-Source: https://aps.autodesk.com/en/docs/acc/reference/http/forms-custom-values-(Beta)-GET/
+Source: https://aps.autodesk.com/en/docs/acc/reference/http/forms-custom-values-GET/
 
 ---
 
@@ -10,15 +10,15 @@ GET
 
 # v2/projects/{projectId}/forms/{formId}/values
 
-Returns all form field values (custom values / question values) on the form.
+Returns all non-tabular form values on the form.
 
-This endpoint retrieves values from standard form fields such as text inputs, numbers, dates, toggles, single/multi select choices, and signatures. This excludes tabular values (table row values like work log, materials, equipment, and custom tables).
+This endpoint retrieves persisted values from standard web-form fields such as text inputs, numbers, dates, toggles, single/multi select choices, and signatures. This excludes tabular values (table row values like work log, materials, equipment, and custom tables).
 
 **Note:** Only questions that have been answered (have a value set) are returned. Unanswered questions will not appear in the response.
 
 Results are sorted by `updatedAt` in ascending order (oldest first).
 
-To retrieve tabular values, use the [GET form tabular values](http-forms-get-table-values-GET.md) endpoint instead.
+To retrieve tabular values, use the [GET table values](http-forms-get-table-values-GET.md) endpoint instead.
 
 ## [Resource Information](#resource-information)
 
@@ -42,16 +42,17 @@ To retrieve tabular values, use the [GET form tabular values](http-forms-get-tab
 ## [URI Parameters](#uri-parameters)
 
 - projectIdstring The ID of the project. Use the [Data Management API](https://aps.autodesk.com/en/docs/data/v2/) to retrieve the project ID. For more information, see the [Retrieve a Project ID](https://forge.autodesk.com/en/docs/acc/v1/tutorials/getting-started/retrieve-account-and-project-id/) tutorial. You need to convert the project ID into a project ID for the Forma API by removing the “**b.**" prefix. For example, a project ID of **b.**a4be0c34a-4ab7 translates to a project ID of a4be0c34a-4ab7.
-- formIdstring The unique identifier of the form. Use [GET forms](https://aps.autodesk.com/en/docs/acc/v1/reference/http/forms-forms-(Deprecated/)-GET/) to retrieve the form ID.
+- formIdstring The unique identifier of the form. Use [GET forms](http-forms-forms-v2-GET.md) to retrieve the form ID.
 
 ### Request
 
 ## [Query String Parameters](#query-string-parameters)
 
-| offset   int | The number of records to skip before returning the result records. Defaults to 0. Increase this value in subsequent requests to continue getting results when the number of records exceeds the requested limit. |
+| offset   int | The number of records to skip before returning results. Default value: `0`. To retrieve subsequent pages, increase the offset by the number of records returned in the previous request. |
 | --- | --- |
-| limit   int | The number of records to return in a single request. Can be a number between 1 and 50. Defaults to 50. |
-| sectionUid   string | Filter by section UID to retrieve values for a specific section only. <br>Use [GET layout](https://aps.autodesk.com/en/docs/acc/v1/reference/http/forms-layouts-layoutId-(Beta/)-GET/) to retrieve section UIDs from the form’s layout. |
+| limit   int | The number of records to return in a single request. Can be a number between 1 and 100. Defaults to 100. |
+| fieldIds   array: string: uuid | Repeat this parameter to filter the response to specific field IDs (schema UIDs). You can provide up to 100 field identifiers. |
+| sectionUid   string | Filter by section UID to retrieve values for a specific section only. <br>Use [GET layout](http-forms-layouts-layoutId-GET.md) to retrieve section UIDs from the form’s layout. |
 
 ### Response
 
@@ -59,12 +60,12 @@ To retrieve tabular values, use the [GET form tabular values](http-forms-get-tab
 
 | 200   OK | Form field values. |
 | --- | --- |
-| 400   Bad Request | The request could not be understood by the server due to malformed syntax or missing request header |
-| 401   Unauthorized | The request was not accepted because it lacked valid authentication credentials |
-| 403   Forbidden | The request was not accepted because the client is authenticated, but is not authorized to access the target resource |
-| 404   Not Found | The resource cannot be found |
-| 429   Too Many Requests | The request could not be completed due to the rate limit of the target resource |
-| 500   Internal Server Error | The request could not be completed due to an internal server error |
+| 400   Bad Request | The request is invalid due to malformed syntax or a missing request header. |
+| 401   Unauthorized | The request lacks valid authentication credentials. |
+| 403   Forbidden | The client is authenticated but does not have permission to access the resource. |
+| 404   Not Found | The resource cannot be found. |
+| 429   Too Many Requests | The request exceeds the rate limit for this resource. |
+| 500   Internal Server Error | The request failed due to an internal server error. |
 
 ### Response
 
@@ -72,12 +73,12 @@ To retrieve tabular values, use the [GET form tabular values](http-forms-get-tab
 
 Expand all
 
-| data   array: object | List of form field values (custom values / question values). |
+| data   array: object | List of non-tabular form values. |
 | --- | --- |
 | id   string: UUID | Unique identifier for the form value. |
 | fieldId   string: UUID | Unique identifier for the field (schema_uid). Use this to correlate the value with its field definition in the form layout. |
 | deleted   boolean | Indicates whether this value has been deleted. If `true`, the value was removed from the form. |
-| toggleVal   enum:string | Value for toggle/checkbox fields. This endpoint always returns normalized values: `True` (affirmative), `False` (negative), or `NA` (not applicable), regardless of the question’s modifier type (yes/no, pass/fail, plus/minus). To determine the original display format (e.g., Yes/No vs Pass/Fail), check the question’s modifier from the [GET section](https://aps.autodesk.com/en/docs/acc/v1/reference/http/forms-sections-sectionId-(Beta/)-GET/) endpoint. Possible values: `Yes`, `No`, `False`, `True`, `Minus`, `Plus`, `Fail`, `Pass`, `NA` |
+| toggleVal   enum:string | Value for toggle/checkbox fields. This endpoint always returns normalized values: `True` (affirmative), `False` (negative), or `NA` (not applicable), regardless of the question’s modifier type (yes/no, pass/fail, plus/minus). To determine the original display format (e.g., Yes/No vs Pass/Fail), check the question’s modifier from the [GET section](http-forms-sections-sectionId-GET.md) endpoint. Possible values: `Yes`, `No`, `False`, `True`, `Minus`, `Plus`, `Fail`, `Pass`, `NA` |
 | textVal   string | Value for text input fields. |
 | numberVal   number | Value for number input fields. |
 | choiceVal   string | Value for single-select dropdown or radio button fields. Contains the selected option value. |
@@ -88,11 +89,11 @@ Expand all
 | notes   string | Additional notes or comments associated with the field value. |
 | updatedAt   datetime: ISO 8601 | The date and time when the value was last updated, in UTC ISO-8601 format. |
 | updatedBy   string | The user ID (Oxygen ID) of the user who last updated this value. |
-| pagination   object | Request pagination information. |
-| offset   int | Number of items skipped. |
-| limit   int | Number of items returned per page. |
-| totalResults   int | Total number of items that can be returned. |
-| nextUrl   string | URL for the next page of items. Next page url is null on the last page. |
+| pagination   object | Pagination information. |
+| offset   int | The number of results skipped. |
+| limit   int | The maximum number of results per page. |
+| totalResults   int | The total number of results. |
+| nextUrl   string | The URL for the next page of results. The value can be `null` if it is the last page. |
 
 ## [Example](#example)
 

@@ -49,12 +49,20 @@ curl 'https://developer.api.autodesk.com/construction/reviews/v1/projects/9ba668
       "approveStatus": null,
       "reviewContent": {
         "name": "3rd Floor 3D Models (shared).pdf",
-        "customAttributes": [{
-          "id": 10272,
-          "type": "string",
-          "name": "Reference Document Number",
-          "value": "X-3910-3DWA"
-        }]
+        "customAttributes": [
+          {
+            "id": 10272,
+            "type": "string",
+            "name": "Reference Document Number",
+            "value": "X-3910-3DWA"
+          },
+          {
+            "id": 10273,
+            "type": "largeList",
+            "name": "Approval Category",
+            "value": "CAT1"
+          }
+        ]
       },
       "copiedFileVersionUrn": null
     }
@@ -131,7 +139,7 @@ Show More
 
 In this example, the file `4th Floor 3D Models.pdf` has been rejected, so `copiedFileVersionUrn` is `null`, which means it was not copied.
 
-The response shows the files that were included in the review, along with their URNs and current approval status.
+The response shows the files that were included in the review, along with their URNs and current approval status. The `reviewContent.customAttributes[].type` field indicates the type of each custom attribute. Supported values include `string`, `array`, `date`, and `largeList`. The `largeList` type represents a large dropdown list attribute. The `reviewContent.customAttributes[].id` values correspond to the custom attribute definitions that you can retrieve by calling [GET custom-attribute-definitions](../http-docs/http-customattributes-custom-attribute-definitions-GET.md).
 
 ## [Step 2: Get Workflow Snapshot for the Review](#step-2-get-workflow-snapshot-for-the-review)
 
@@ -182,7 +190,18 @@ curl 'https://developer.api.autodesk.com/construction/reviews/v1/projects/9ba668
         }
       ]
     }
-  ]
+  ],
+  "additionalOptions": {
+    "initiatorEditPermissions": [
+      "REVIEWER_ASSIGNMENTS_AND_DURATION",
+      "APPROVERS",
+      "CLOSED_REVIEW_TITLE",
+      "START_OWN_REVIEW"
+    ],
+    "approverEditPermissions": [
+      "APPROVERS"
+    ]
+  }
 }
 
 ```
@@ -250,3 +269,5 @@ curl 'https://developer.api.autodesk.com/construction/reviews/v1/projects/9ba668
 Show More
 
 The response shows the progress of each step in the review’s approval workflow, including who claimed or submitted the step, when it was completed, and any notes recorded. Results are returned in reverse chronological order, and only data for the current round of the review is included.
+
+Congratulations! You have successfully retrieved the file versions, the workflow snapshot, and the progress of a review.

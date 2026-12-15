@@ -48,10 +48,8 @@ The `Attachment:batch-create`
 
 | folderId   string: UUID | The unique identifier (UUID) of the folder named `attachment-folder` where the attachment is stored. This ID is automatically retrieved by the backend and returned in the response. |
 | --- | --- |
-| urn   string | The object version URN of the attachment in the Autodesk Forma Data Management service. |
-| pdfOssUrn   string,null | Not relevant |
-| pdfUrn   string,null | Not relevant |
-| type   enum:string | The type of attachment. Possible values: <br>`Upload`: is a locally uploaded file.<br>`DocsFile` is a file referenced from BIM 360 Docs.<br>`Reference` is a file referenced form report.<br>`Document` is for document generation.<br>Max length: 64 |
+| urn   string | The object version URN of the attachment in the Autodesk BIM 360 Forma Data Management service. |
+| type   enum:string | The type of attachment. Possible values: <br>`Upload`: is a locally uploaded file.<br>`DocsFile` is a file referenced from BIM 360 Forma Data Management.<br>`Reference` is a file referenced form report.<br>`Document` is for document generation.<br>Max length: 64 |
 | name   string | The name of the attachment. <br>Max length: 1024 |
 | replaceIfExists   boolean | Determines whether an existing attachment with a matching name should be replaced. |
 | status   string | The status of the attachment. <br>Max length: 1024 |
@@ -80,13 +78,14 @@ The `Attachment:batch-create`
 | id   string: UUID | The unique auto-generated identifier of the attachment. |
 | --- | --- |
 | folderId   string: UUID | The unique identifier (UUID) of the folder named `attachment-folder` where the attachment is stored. This ID is automatically retrieved by the backend and returned in the response. |
-| urn   string | The object version URN of the attachment in the Autodesk Forma Data Management service. |
+| urn   string | The object version URN of the attachment in the Autodesk BIM 360 Forma Data Management service. |
 | pdfOssUrn   string,null | Not relevant |
 | pdfUrn   string,null | Not relevant |
-| type   enum:string | The type of attachment. Possible values: <br>`Upload`: is a locally uploaded file.<br>`DocsFile` is a file referenced from BIM 360 Docs.<br>`Reference` is a file referenced form report.<br>`Document` is for document generation.<br>Max length: 64 |
+| type   enum:string | The type of attachment. Possible values: <br>`Upload`: is a locally uploaded file.<br>`DocsFile` is a file referenced from BIM 360 Forma Data Management.<br>`Reference` is a file referenced form report.<br>`Document` is for document generation.<br>Max length: 64 |
 | name   string | The name of the attachment. <br>Max length: 1024 |
 | replaceIfExists   boolean | Determines whether an existing attachment with a matching name should be replaced. |
 | status   string | The status of the attachment. <br>Max length: 1024 |
+| documentPackageId   string,null | Not relevant |
 | associationId   string: UUID | The object ID of the item associated with the actions, such as a budget, contract, or cost item. |
 | associationType   enum:string | The type of item to which it is associated. Possible values: `Budget`, `Contract`, `ScheduleOfValue`, `FormInstance`, `CostItem`, `Payment`, `MainContract`, `BudgetPayment`, `Expense`, `CostPayment`, `ExpenseItem`, `PaymentItem`, `OCO`, `RCO`, `SCO`, `PCO`, `RFQ`, `DistributionItem`, `BudgetTransfer`, `Fee` |
 | createdAt   datetime: ISO 8601 | The date and time that the item was created, in ISO 8601 format. |
@@ -107,8 +106,6 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
         {
           "folderId": "8E34872D-A56F-4096-B675-476F50F4EF51",
           "urn": "urn:adsk.wipprod:fs.file:vf.PMbRnoPZR2mKDhau2uw4SQ?version=1",
-          "pdfOssUrn": "urn:adsk.wipprod:fs.file:vf.PMbRnoPZR2mKDhau2uw4SQ?version=1",
-          "pdfUrn": "urn:adsk.wipprod:fs.file:vf.PMbRnoPZR2mKDhau2uw4SQ?version=1",
           "type": "Upload",
           "name": "Architecture",
           "replaceIfExists": true,
@@ -135,6 +132,7 @@ Show More
   "name": "Architecture",
   "replaceIfExists": true,
   "status": "Pending",
+  "documentPackageId": "3A7432BB-8CA5-444A-B327-EE010E1D89DF",
   "associationId": "EDC42DF6-277A-436A-A50D-EF57F35E1248",
   "associationType": "Budget",
   "createdAt": "2019-01-06T01:24:22.678Z",

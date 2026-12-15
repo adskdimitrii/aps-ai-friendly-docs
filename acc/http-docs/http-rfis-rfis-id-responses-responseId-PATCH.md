@@ -117,8 +117,6 @@ Expand all
 | updatedAt   datetime: ISO 8601 | The date and time when the RFI was last updated, in ISO 8601 format (`YYYY-MM-DDThh:mm:ss.sZ`). |
 | closedAt   datetime: ISO 8601 | The date and time when the RFI was closed, in ISO 8601 format (`YYYY-MM-DDThh:mm:ss.sZ`). |
 | closedBy   string | The Autodesk ID of the user who closed the RFI. <br>To find details about the user, call [GET users](http-admin-projectsprojectId-users-GET.md). |
-| containerId   string | The ID of the container. |
-| projectId   string | The Autodesk ID of the project the RFI belongs to. |
 | suggestedAnswer   string | A suggested answer for the RFI, typically entered by the assignee before submission of the official response. |
 | coReviewers   array: object | A list of reviewers assigned to the RFI. Each entry may represent a user, role, or company. |
 | id   string | The Autodesk ID of the reviewer. The reviewer can be a user (`autodeskId`), role (`memberGroupId`), or company (`memberGroupId`). <br>To find details about users, call [GET users](http-admin-projectsprojectId-users-GET.md), to find details about companies, call [GET companies](http-projects--project_id-companies-GET.md).<br>Note that we do not currently support finding details about roles for a project. |
@@ -348,8 +346,6 @@ Show More
     "updatedAt": "2018-07-22T15:05:58.033Z",
     "closedAt": "2018-07-22T15:05:58.033Z",
     "closedBy": "SER8KQPK2JRT",
-    "containerId": "31a3f98d-34a8-4d4c-a362-3cc9de44f89c",
-    "projectId": "31a3f98d-34a8-4d4c-a362-3cc9de44f89c",
     "suggestedAnswer": "The measurements are correct.",
     "coReviewers": [
       {

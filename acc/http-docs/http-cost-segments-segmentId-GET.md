@@ -70,7 +70,11 @@ Retrieves a segment by ID.
 | isVariableLength   boolean | Whether the segment is variable length. |
 | position   number | The order of the segment in the budget code template. |
 | sampleCode   string | A code sample for the segment used to demonstrate how the segment looks when displayed. |
+| source   string | Not relevant |
+| sourceReference   string,null | Not relevant |
+| lengthMode   string | Not relevant |
 | isLocked   boolean,null | The lock status of segment. |
+| isProjectSpecific   boolean,null | Not relevant |
 | createdAt   datetime: ISO 8601 | The date and time that the item was created, in ISO 8601 format. |
 | updatedAt   datetime: ISO 8601 | The date and time that the item was last updated, in ISO 8601 format. |
 
@@ -100,7 +104,11 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
   "isVariableLength": false,
   "position": 0,
   "sampleCode": 6656,
+  "source": "MASTER_LIST",
+  "sourceReference": "a2a9eb81-052b-4a18-9988-571e8134f98b",
+  "lengthMode": "EXACT_MATCH",
   "isLocked": false,
+  "isProjectSpecific": false,
   "createdAt": "2019-01-06T01:24:22.678Z",
   "updatedAt": "2019-09-05T01:00:12.989Z"
 }

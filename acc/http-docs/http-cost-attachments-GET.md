@@ -42,14 +42,14 @@ Retrieves all of the attachments associated with an item such as a budget, contr
 
 ## [Query String Parameters](#query-string-parameters)
 
-| filter[associationId]   array: string: uuid | The ID of the associated item, for example, the ID of a budget, contract, change order or cost item. Separate multiple IDs with commas, for example, `filter[associationId]=id1,id2`. |
+| filter[associationId]   array: string: uuid | Filters results to only include items associated with the specified entity IDs. The associated entity can be a budget, contract, change order, or cost item. Separate multiple IDs with commas. For example, `filter[associationId]=id1,id2`. |
 | --- | --- |
-| filter[associationType]   string | The type of the associated item. Possible values `Budget`, `Contract`, `CostItem`, `FormInstance`, `CostPayment`, `BudgetPayment`, `Expense`, `ExpenseItem`. For example, `filter[associationType]=Budget`. |
+| filter[associationType]   string | Filters results to only include form instances associated with the specified entity type. Possible values: `Budget`, `Contract`, `CostItem`, `FormInstance`, `CostPayment`, `BudgetPayment`, `Expense`, `ExpenseItem`. For example, `filter[associationType]=Budget`. |
 | filter[lastModifiedSince]   string | Returns only items that were modified since the specified date and time, in ISO 8601 format. For example, `filter[lastModifiedSince]=2020-03-01T13:00:00Z`. |
 | include   array: string | A list of the nested resources related to the attachment to include in the response. For example, `include=complianceRequirement` returns compliance documents related to each attachment. Possible values: `complianceRequirement`. |
-| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
 | limit   int | The maximum number of records returned per page. Default: `100`. A page may contain fewer records than the limit if there are fewer matching items or if it is the last page of results. |
-| sort   string | Defines the sort order for the results. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name desc` sorts the results by name in descending order. |
+| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
+| sort   string | Field to sort attachment results by. Only fields stored at the attachment database level are supported. Allowed values: `name`, `position`, `createdAt`, `updatedAt`. Multiple comma separated attributes are supported. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name,createdAt desc`. |
 
 ### Response
 
@@ -81,13 +81,14 @@ Expand all
 | results   array: object | A list of result objects. |
 | id   string: UUID | The unique auto-generated identifier of the attachment. |
 | folderId   string: UUID | The unique identifier (UUID) of the folder named `attachment-folder` where the attachment is stored. This ID is automatically retrieved by the backend and returned in the response. |
-| urn   string | The object version URN of the attachment in the Autodesk Forma Data Management service. |
+| urn   string | The object version URN of the attachment in the Autodesk BIM 360 Forma Data Management service. |
 | pdfOssUrn   string,null | Not relevant |
 | pdfUrn   string,null | Not relevant |
-| type   enum:string | The type of attachment. Possible values: <br>`Upload`: is a locally uploaded file.<br>`DocsFile` is a file referenced from BIM 360 Docs.<br>`Reference` is a file referenced form report.<br>`Document` is for document generation.<br>Max length: 64 |
+| type   enum:string | The type of attachment. Possible values: <br>`Upload`: is a locally uploaded file.<br>`DocsFile` is a file referenced from BIM 360 Forma Data Management.<br>`Reference` is a file referenced form report.<br>`Document` is for document generation.<br>Max length: 64 |
 | name   string | The name of the attachment. <br>Max length: 1024 |
 | replaceIfExists   boolean | Determines whether an existing attachment with a matching name should be replaced. |
 | status   string | The status of the attachment. <br>Max length: 1024 |
+| documentPackageId   string,null | Not relevant |
 | associationId   string: UUID | The object ID of the item associated with the actions, such as a budget, contract, or cost item. |
 | associationType   enum:string | The type of item to which it is associated. Possible values: `Budget`, `Contract`, `ScheduleOfValue`, `FormInstance`, `CostItem`, `Payment`, `MainContract`, `BudgetPayment`, `Expense`, `CostPayment`, `ExpenseItem`, `PaymentItem`, `OCO`, `RCO`, `SCO`, `PCO`, `RFQ`, `DistributionItem`, `BudgetTransfer`, `Fee` |
 | createdAt   datetime: ISO 8601 | The date and time that the item was created, in ISO 8601 format. |
@@ -126,6 +127,7 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
       "name": "Architecture",
       "replaceIfExists": true,
       "status": "Pending",
+      "documentPackageId": "3A7432BB-8CA5-444A-B327-EE010E1D89DF",
       "associationId": "EDC42DF6-277A-436A-A50D-EF57F35E1248",
       "associationType": "Budget",
       "createdAt": "2019-01-06T01:24:22.678Z",

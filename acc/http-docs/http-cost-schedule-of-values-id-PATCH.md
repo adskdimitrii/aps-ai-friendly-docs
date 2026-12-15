@@ -39,7 +39,7 @@ Updates the specified schedule of values (SOV) item in the given project.
 
 | containerId   string: UUID | The ID of the project (the container ID is the same as the project ID). To obtain the project ID, see [GET projects](http-admin-accounts-accountidprojects-GET.md). |
 | --- | --- |
-| id   string | The ID of the SOV item to update. |
+| id   string: UUID | The ID of the SOV item to update. |
 
 ### Request
 

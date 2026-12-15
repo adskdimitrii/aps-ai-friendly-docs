@@ -42,10 +42,10 @@ Retrieves payments in the given project based on the specified query criteria.
 
 ## [Query String Parameters](#query-string-parameters)
 
-| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
-| --- | --- |
 | limit   int | The maximum number of records returned per page. Default: `100`. A page may contain fewer records than the limit if there are fewer matching items or if it is the last page of results. |
-| sort   string | Defines the sort order for the results. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name desc` sorts the results by name in descending order. |
+| --- | --- |
+| offset   int | The number of records to skip before returning results. Used together with `limit` to paginate through results, where `offset` specifies the starting point and `limit` specifies the number of records to return. |
+| sort   string | Sorts results by one or more fields. Each field can be sorted in `asc` (ascending, default) or `desc` (descending) order. Multiple comma-separated fields are supported. For example, `sort=name,createdAt desc`. |
 | filter[associationType]   enum:string | Returns only the payments that are associated with the type of contract specified. Possible values:`Contract` for cost payments; `MainContract` for budget payments. For example, `filter[associationType]=Contract`. |
 | filter[associationId]   array: string: uuid | Returns only the payments that are associated with the provided list of contract or main contract IDs. Separate multiple IDs with commas. For example, `filter[associationId]=id1,id2`. |
 | filter[id]   array: string: uuid | Returns only the items that are identified by the provided list of item IDs. Separate multiple IDs with commas. For example, `filter[id]=id1,id2`. |
@@ -53,8 +53,8 @@ Retrieves payments in the given project based on the specified query criteria.
 | filter[status]   array: string | Returns only payments that have a status on the provided list of statuses. Separate multiple values with commas. For example, `filter[status]=draft,submitted`. Possible values:`draft`, `pendingInput`, `submitted`, `revise`, `inReview`, `accepted`, `paid`. |
 | filter[budgetPaymentId]   array: string: uuid | Returns only the payments associated with the budget payments (used to query the related cost payments or expenses) that are identified on this list of IDs. Separate multiple IDs with commas; for example, `filter[budgetPaymentId]=id1,id2`. |
 | filter[lastModifiedSince]   string | Returns only items that were modified since the specified date and time, in ISO 8601 format. For example, `filter[lastModifiedSince]=2020-03-01T13:00:00Z`. |
-| filter[externalSystem]   string | The name of the external ERP system. Use this name to identify or search within the integrated system. For example, `filter[externalSystem]=Sage300`. <br>Max length: 255 |
-| filter[externalId]   array: string | The ID of the item in the external ERP system. Use this ID to track or look up data in an integrated ERP system. For example, `filter[externalId]=id1,id2`. |
+| filter[externalSystem]   string | Filters results to only include items from the specified external ERP system. Use this to identify or search for items synchronized from a particular integrated system. For example, `filter[externalSystem]=Sage300`. <br>Max length: 255 |
+| filter[externalId]   array: string | Filters results to only include items identified by the specified external ERP system IDs. Use this ID to track or correlate data with an integrated ERP system. Separate multiple IDs with commas. For example, `filter[externalId]=id1,id2`. |
 | include   array: string | Include nested resources in the response. For example, `include=paymentReferences` will return payment references to each payment. `include=attributes` will return custom attributes which represents the “properties” in the response. Possible values: `paymentReferences`, `attributes`, `summaryCalculatedFields`, `complianceExpiration`. |
 
 ### Response
@@ -93,6 +93,11 @@ Expand all
 | mainContractId   string: UUID | The ID of the main contract associated with this payment. |
 | budgetPaymentId   string,null | The ID of the budget payment associated with this cost payment. This field is valid only for cost payments. |
 | budgetTransferIds   array: string | Not relevant |
+| changeOrderIds   array: string | Not relevant |
+| totalApprovedChangeOrderAdditions   number,string,null | Not relevant |
+| totalApprovedChangeOrderAdditionsForeignCurrency   number,string,null | Not relevant |
+| totalApprovedChangeOrderDeductions   number,string,null | Not relevant |
+| totalApprovedChangeOrderDeductionsForeignCurrency   number,string,null | Not relevant |
 | startDate   string | The start date of this payment. |
 | endDate   string | The end date of this payment. |
 | dueDate   string | The due date of this payment. |
@@ -160,6 +165,7 @@ Expand all
 | recoupmentPercentOfCompletedWork   number,null | The recoupment percentage of the work completed in this period. |
 | aggregateBy   string,null | Not relevant |
 | canReleaseRetention   boolean | Not relevant |
+| isRetentionPercentPreserved   boolean | Not relevant |
 | hasItemRejected   boolean | Indicate if this payment has item rejected. This parameter is deprecated. |
 | hasItemReviewed   boolean | Indicate if this payment has item reviewed. This parameter is deprecated. |
 | recipients   array: object | Persons that the generated documents will be sent to. |
@@ -181,6 +187,10 @@ Expand all
 | forecastDistributionAt   string,null | The date and time determine which distribution period this payment belongs to, after the status of `status` is set to `approved` or `paid`. |
 | submittedAt   string,null | The date and time when the payment is submitted. |
 | paymentStage   enum:string | Not relevant |
+| paymentStageSource   string,null | The source of the payment stage change. Possible values: <br>`user`: The payment stage was manually set by a user. The system will not auto-set the payment stage to Final.<br>`system`: The payment stage is automatically managed by the platform. |
+| migrationStatus   enum:string | Not relevant |
+| migrationUpdatedAt   string,null | Not relevant |
+| bridgeInfo   object,null | Not relevant |
 | internalId   string,null | Not relevant |
 | internalSystem   string,null | Not relevant |
 | integrationState   string,null | The state of the item during the integration with the external ERP system (such as SignNow). An item can be a `budget`, `contract`, `main contract`, `main contract item`, `cost item`, `expense`, `expense item`, `change order`, or `schedule of value`. For more details, see [Integrate with External System](../how-to-docs/cost-integrate-with-external-system.md) tutorial. Possible values: <br>`locked`: the item is currently locked within the ERP system, preventing modifications until unlocked. To unlock and modify the item, use the relevant PATCH endpoint to set `integrationState` to `null`. For example, for a budget, call [PATCH budgets](http-cost-budgets-budgetId-PATCH.md). For a contract, call [PATCH contracts](http-cost-contracts-contractId-PATCH.md). For more details, see the [Help documentation](https://help.autodesk.com/view/BUILD/ENU/?guid=Integrated_and_Locked).<br>`integrated`: the item has been successfully added to the ERP system.<br>`failed`: the item encountered an error during the integration process and was not successfully added to the ERP system. For example, if a user tries to integrate `contracts` from an ERP system and the updates fail, the `integrationState` can be set to `failed`. Retry the sync process or analyze the issue if it continues to fail.<br>`null`: The item has not been integrated with the ERP system. This is default value.<br>For more information regarding integrations within the Cost Management system, see [Integrations in Cost Management](https://help.autodesk.com/view/BUILD/ENU/?guid=Cost_Integrations). |
@@ -227,6 +237,13 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
       "budgetTransferIds": [
         "a2e16076-d5bb-44b3-b451-fb1fb390e4fc"
       ],
+      "changeOrderIds": [
+        "a2e16076-d5bb-44b3-b451-fb1fb390e4fc"
+      ],
+      "totalApprovedChangeOrderAdditions": "1000.0000",
+      "totalApprovedChangeOrderAdditionsForeignCurrency": "1000.0000",
+      "totalApprovedChangeOrderDeductions": "1000.0000",
+      "totalApprovedChangeOrderDeductionsForeignCurrency": "1000.0000",
       "startDate": "2019-02-01",
       "endDate": "2019-02-28",
       "dueDate": "2019-02-28",
@@ -294,6 +311,7 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
       "recoupmentPercentOfCompletedWork": 0.1,
       "aggregateBy": "workCompleted",
       "canReleaseRetention": false,
+      "isRetentionPercentPreserved": false,
       "hasItemRejected": true,
       "hasItemReviewed": true,
       "recipients": [
@@ -323,6 +341,10 @@ curl -v 'https://developer.api.autodesk.com/cost/v1/containers/e94b9bc8-1775-4d7
       "forecastDistributionAt": "2019-02-05T01:00:12.989Z",
       "submittedAt": "2019-02-05T01:00:12.989Z",
       "paymentStage": "Progress",
+      "paymentStageSource": "user",
+      "migrationStatus": "not_migrated",
+      "migrationUpdatedAt": "2019-02-05T01:00:12.989Z",
+      "bridgeInfo": "",
       "internalId": "123",
       "internalSystem": "GCPay",
       "integrationState": "locked",

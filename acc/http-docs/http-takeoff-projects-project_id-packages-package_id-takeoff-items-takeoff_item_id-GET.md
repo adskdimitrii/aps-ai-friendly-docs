@@ -69,6 +69,7 @@ Expand all
 | type   enum:string | The takeoff type method. <br>Possible values: `COUNT`, `DISTANCE`, `AREA`, `SELECT`.<br>Corresponding UI names: `COUNT`, `LINEAR`, `AREA`, `BIM`. |
 | objectName   string | The name of the takeoff type that the item is derived from. |
 | geometry   string | The geometry of a 2D takeoff item specified in SVG. This property is not returned for a 3D takeoff item. |
+| rotationAngle   int | The rotation angle of a count item in degrees. |
 | objectId   int | The ID of the selected BIM model element in the viewing model. |
 | propertyValues   array: object | A list of takeoff item properties used to calculate quantity. |
 | name   string | Name of the property. |
@@ -80,21 +81,21 @@ Expand all
 | String   string | A string representation of the property value. |
 | primaryQuantity   object | The quantity of a takeoff. |
 | outputName   string | A custom output name from the user. |
-| classificationCodeOne   string | The classification code selected from the first classification system. |
-| classificationCodeTwo   string | The classification code selected from the second classification system. |
+| classificationCodeOne   string | Deprecated. The classification code selected from the first classification system. |
+| classificationCodeTwo   string | Deprecated. The classification code selected from the second classification system. |
 | quantity   number | The quantity of the takeoff. |
 | unitOfMeasure   enum:string | The unit of measurement. <br>Possible values: `EA`, `IN`, `LF`, `YD`, `SI`, `SF`, `SY`, `CI`, `CF`, `CY`, `LBS`, `TON`, `MM`, `M`, `M2`, `M3`, `KG`, `T`. |
 | secondaryQuantities   array: object | A list of secondary takeoff quantities. |
 | outputName   string | A custom output name from the user. |
-| classificationCodeOne   string | The classification code selected from the first classification system. |
-| classificationCodeTwo   string | The classification code selected from the second classification system. |
+| classificationCodeOne   string | Deprecated. The classification code selected from the first classification system. |
+| classificationCodeTwo   string | Deprecated. The classification code selected from the second classification system. |
 | quantity   number | The quantity of the takeoff. |
 | unitOfMeasure   enum:string | The unit of measurement. <br>Possible values: `EA`, `IN`, `LF`, `YD`, `SI`, `SF`, `SY`, `CI`, `CF`, `CY`, `LBS`, `TON`, `MM`, `M`, `M2`, `M3`, `KG`, `T`. |
 | contentView   object | The content view reference that this item is associated with. |
 | id   string: UUID | The content view ID. |
 | version   one of | The content view version. |
-| Model identifier   string | The 3D model ID. |
-| Sheet identifier   string: UUID | The 2D sheet ID. |
+| Data Management Identifier   string | The 3D model ID, or the 2D files ID |
+| Sheet identifier   string: UUID | Deprecated. The 2D sheet’s ID |
 | locationId   string: UUID | The location ID associated with the takeoff item. <br>For more information about the location, see [GET nodes](http-locations-nodes-GET.md). |
 | createdAt   datetime: ISO 8601 | The date and time when the resource was created, in the following format: `YYYY-MM-DDThh:mm:ssZ`. |
 | updatedAt   datetime: ISO 8601 | The date and time when the resource was last updated, in the following format: `YYYY-MM-DDThh:mm:ssZ`. |
@@ -121,6 +122,7 @@ curl -v 'https://developer.api.autodesk.com/construction/takeoff/v1/projects/:pr
   "type": "COUNT",
   "objectName": "36\" x 48\"",
   "geometry": "<path fill=\"none\" stroke=\"red\" d=\"M 10,10 h 10 m 0,10 h 10 m 0,10 h 10\">",
+  "rotationAngle": 45,
   "objectId": 1,
   "propertyValues": [
     {

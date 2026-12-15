@@ -12,7 +12,7 @@ POST
 
 Retrieves the view context around a set of visual inspection issues, such as the model set and documents with which it is associated.
 
-The BIM360 Issues API can be used to obtain individual issues. See [GET issues/:issueId](https://aps.autodesk.com/en/docs/bim360/v1/reference/http/issues-v2-issues-issueId-GET/) for more information.
+The Issues API can be used to obtain individual issues. See [``](#id1)GET issues/:id </en/docs/acc/v1/reference/http/issues-issues-issueId-GET/>``_ for more information.
 
 The response contains context for the set of visual inspection issues.
 
@@ -33,7 +33,7 @@ The response contains context for the set of visual inspection issues.
 | Authorization*   string | Must be `Bearer <token>`, where `<token>` is obtained via a [three-legged](../../oauth/how-to-docs/get-3-legged-token.md) OAuth flow. |
 | --- | --- |
 | Content-Type*   string | Must be `application/json` |
-| x-ads-region   enum: string | The region to which your request should be routed. If not set, the request is routed automatically but may incur a small latency increase. <br>Possible values: `US`, `EMEA`. For the full list of supported regions, see the [Regions](https://aps.autodesk.com/en/docs/acc/v1/overview/acc-regions/) page. |
+| region   string | The region to which your request should be routed. If not set, the request is routed automatically but may incur a small latency increase. <br>For the full list of supported regions, see the [Regions](https://aps.autodesk.com/en/docs/acc/v1/overview/acc-regions/) page.<br>The API continues to support `x-ads-region` for backward compatibility. |
 
 * Required
 
@@ -48,7 +48,7 @@ The response contains context for the set of visual inspection issues.
 
 ## [Body Structure](#body-structure)
 
-| array: string: UUID*   array: string: UUID | The set of issue IDs to find the view context objects for. Min items: 1 Max items: 1. |
+| array: string: UUID*   array: string: UUID | The set of issue IDs to find the view context objects for. <br>Min items: `1`. Max items: `1`. |
 | --- | --- |
 
 * Required
@@ -64,7 +64,7 @@ The response contains context for the set of visual inspection issues.
 | 403   Forbidden | The user or service represented by the bearer token does not have permission to perform this operation. |
 | 404   Not Found | The requested resource could not be found. |
 | 415   Unsupported Media Type | The `Content-Type` header must be `application/json`. |
-| 429   Too Many Requests | Rate limit exceeded; wait some time before retrying. The `Retry-After` header might provide the amount of the time to wait. |
+| 429   Too Many Requests | Rate limit exceeded. Wait some time before retrying. The `Retry-After` header might provide the amount of the time to wait. |
 | 500   Internal Server Error | An unknown error occurred on the server. |
 
 ### Response
@@ -77,8 +77,8 @@ Expand all
 | --- | --- |
 | modelSetId   string: UUID | The ID of the model set with which inspection issue is associated. |
 | documents   array: object | The list of documents visible when the issue was created. |
-| lineageUrn   string | The lineage URN of the seed file or document lineage to track with this view. Min length: 1 Max length: 80. |
-| viewableName   string | The name of the viewable in the Model Derivative manifest to track along the seed file lineage. This value is ignored if `lineageUrn` is the URN of a BIM360 Docs Plans folder document. Min length: 1 Max length: 430. |
+| lineageUrn   string | The lineage URN of the seed file or document lineage to track with this view. <br>Min length: `1`. Max length: `256`. |
+| viewableName   string | The name of the viewable in the Model Derivative manifest to track along the seed file lineage. This value is ignored if `lineageUrn` is the URN of a BIM 360 Docs Plans folder document. <br>Min length: `1`. Max length: `430`. |
 
 ### Response
 

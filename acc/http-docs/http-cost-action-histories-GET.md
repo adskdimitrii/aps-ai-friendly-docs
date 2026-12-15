@@ -44,10 +44,10 @@ Retrieves the action history records associated with specified cost items, such 
 
 | limit   int | The maximum number of records returned per page. Default: `100`. A page may contain fewer records than the limit if there are fewer matching items or if it is the last page of results. |
 | --- | --- |
-| sort   string | Defines the sort order for the results. Each attribute can be sorted in `asc` (default) or `desc` order. For example, `sort=name desc` sorts the results by name in descending order. |
+| sort   string | Sorts results by one or more fields. Each field can be sorted in `asc` (ascending, default) or `desc` (descending) order. Multiple comma-separated fields are supported. For example, `sort=name,createdAt desc`. |
 | cursorState   string | A cursor token used for paginating results. <br>This value is returned in the response when additional pages of data are available. Pass the returned cursorState into a subsequent request to retrieve the next page of results.<br>The cursor token is an opaque string. Do not modify or parse its contents. |
 | associationId*   array: string | The object ID of the item is associated to. For example, ID of the budget, contract or cost item. Use comma separated string for multiple IDs. |
-| associationType*   enum:string | The type of the item is associated to. Possible values `Contract`, `Payment`, `BudgetPayment`, `CostPayment`, `Expense`, `PCO`, `OCO`, `SCO`, `RCO`, `RFQ`, `DistributionItem`. |
+| associationType*   enum:string | The type of item that is associated with the workflow. Possible values include `Contract`, `Payment`, `BudgetPayment`, `CostPayment`, `Expense`, various change orders (`PCO`, `OCO`, `SCO`, `RFQ`, `RCO`), `DistributionItem`, and `MainContract`. |
 | filter[type]   string | Filters the results by action history type. <br>Possible values:<br>`Approval` – actions related to approval workflows (e.g., approve, reject).<br>`Normal` – other types of non-approval actions (e.g., created, updated).<br>If not specified, both types are included.<br>Values are case-sensitive. |
 
 * Required
